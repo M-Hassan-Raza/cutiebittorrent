@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <linearGradient id="dusk" x2="0" y2="1">
+    <stop stop-color="{{ c.base }}"/>
+    <stop offset=".34" stop-color="{{ c.base | mix(c.select, 0.55) }}"/>
+    <stop offset=".48" stop-color="{{ c.base | mix(c.select, 0.78) }}"/>
+    <stop offset=".6" stop-color="{{ c.select }}"/>
+    <stop offset=".601" stop-color="{{ c.hover }}"/>
+    <stop offset="1" stop-color="{{ c.base }}"/>
+  </linearGradient>
+  <path fill="url(#dusk)" d="M0 0h1440v900H0z"/>
+  <circle cx="328" cy="356" r="38" fill="{{ c.text }}"/>
+  <path fill="{{ c.window }}" d="M1440 339C1210 354 1320 457 788 541h652z"/>
+  <path fill="{{ c.base }}" d="M0 431Q192 443 304 506T790 580H0z"/>
+  <path stroke="{{ c.accent | alpha(0.45) }}" stroke-width="2" d="M302 620h61m-42 12h25m-32 19h18"/>
+</svg>
