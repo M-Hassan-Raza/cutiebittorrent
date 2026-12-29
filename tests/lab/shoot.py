@@ -8,7 +8,7 @@ from pathlib import Path
 from playwright.sync_api import Browser, Page, Response, sync_playwright
 
 from cutie.sources import QBITTORRENT
-from tests.lab.audit import cut_off, overflowing, unreadable
+from tests.lab.audit import cut_off, overflowing, sideways, unreadable
 from tests.lab.stray import stray
 from tests.lab.webui_screens import DEVICES, SCREENS, open_app
 
@@ -90,6 +90,8 @@ def _visit(browser: Browser, target: Walk, name: str) -> list[str]:
         fits = target.line >= screen.fits_since
         if fits and screen.device not in ("tablet", "phone"):  # where every dialog scrolls
             problems.update(overflowing(page))
+        if screen.device == "phone":
+            problems.update(sideways(page))
     except Exception as error:  # one broken screen must not hide the rest
         page.screenshot(path=target.out / f"{name}.png")
         problems.add(f"could not open: {str(error).splitlines()[0]}")

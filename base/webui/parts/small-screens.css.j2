@@ -21,7 +21,12 @@
         width: auto;
     }
 
+}
+
+/* Dialogs are pages of their own, and narrow on any screen, so width alone would not mean a phone. */
+@media (max-width: 600px) and (pointer: coarse) {
     /* Forms put labels and fields side by side. Tables with headings are real tables, and stay. */
+    fieldset table:not(:has(th)),
     fieldset table:not(:has(th)) :is(tbody, tr, td) {
         display: block;
     }
@@ -31,9 +36,20 @@
         text-align: start;
     }
 
-    .mocha :is(input, select, textarea) {
+    /* Or a fieldset is never narrower than the widest thing in it. */
+    fieldset {
+        min-width: 0;
+    }
+
+    :is(input, select, textarea):not([type="checkbox"], [type="radio"]) {
         box-sizing: border-box;
         max-width: 100%;
+        min-width: 0;
+    }
+
+    /* Upstream's four columns, as a label and its choice above a number and its unit. */
+    #shareLimitsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
