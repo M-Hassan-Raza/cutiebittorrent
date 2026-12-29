@@ -1,0 +1,20 @@
+/* Carbon and silver. Square recesses with the rim picked out on active tabs. */
+QToolBar, QStatusBar, QHeaderView::section {
+    background-color: {{ c.raised }};
+}
+
+QHeaderView::section, TransferListFiltersWidget QCheckBox:enabled {
+    color: {{ c.text }};
+    font-weight: 800;
+}
+
+QTabBar::tab:selected:enabled, PropertiesWidget > QPushButton:pressed:enabled {
+    background-color: {{ c.select }};
+    color: {{ c.on_select }};
+    border-color: {{ c.text }};
+}
+
+QGroupBox {
+    background-color: transparent;
+    border-color: {{ c.outline }};
+}
