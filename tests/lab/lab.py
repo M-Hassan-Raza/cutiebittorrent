@@ -135,6 +135,7 @@ def need_swarm() -> None:
             "Start Docker Desktop (or colima, or the docker service) and run this again.\n"
             "No Docker? See https://docs.docker.com/get-started/get-docker/"
         ) from None
+    fixtures.write(FIXTURES)  # every client reads them, also when the swarm is up already
     running = docker("ps", "--format", "{{.Names}}", "--filter", f"network={NETWORK}").split()
     if not {f"{PREFIX}seeder", f"{PREFIX}feeds"} <= set(running):
         start_swarm()
@@ -142,7 +143,6 @@ def need_swarm() -> None:
 
 def start_swarm() -> None:
     """The seeder (which is also the tracker) and a web server for the RSS feed."""
-    fixtures.write(FIXTURES)
     docker("network", "create", NETWORK, check=False)
     for name in ("feeds", "seeder"):
         remove(name)
