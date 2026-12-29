@@ -13,6 +13,16 @@ body {
     font-variant-numeric: tabular-nums;
 }
 
+{% if line == "5.0" %}
+/* Later lines inherit the font by themselves. */
+input,
+button,
+select,
+textarea {
+    font-family: inherit;
+}
+
+{% endif %}
 h1,
 h2,
 h3,
