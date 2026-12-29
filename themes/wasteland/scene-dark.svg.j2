@@ -1,0 +1,176 @@
+{# The last fuel run. The cab and sun share a vertical axis for the portrait crop.
+   All distances on the salt flat converge at the break in the road, (805, 624). #}
+{% set ink = c.base | mix(c.on_accent, 0.55) %}
+{% set rust = c.select | mix(c.error, 0.12) %}
+{% set fire = c.accent | mix(c.error, 0.18) %}
+{% set sun = c.on_select %}
+{% set gold = c.warning %}
+{% set clay = c.select | mix(c.accent, 0.46) %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMax slice">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="{{ c.base }}"/><stop offset=".25" stop-color="{{ c.accent2 | mix(c.base, 0.68) }}"/>
+    <stop offset=".54" stop-color="{{ rust }}"/><stop offset=".84" stop-color="{{ fire }}"/>
+    <stop offset="1" stop-color="{{ gold }}"/>
+  </linearGradient>
+  <radialGradient id="heat">
+    <stop offset=".19" stop-color="{{ sun }}"/><stop offset=".37" stop-color="{{ gold }}"/>
+    <stop offset=".65" stop-color="{{ fire }}" stop-opacity=".58"/><stop offset="1" stop-color="{{ fire }}" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="cast" x2="0" y2="1">
+    <stop stop-color="{{ ink }}" stop-opacity=".91"/><stop offset="1" stop-color="{{ ink }}" stop-opacity=".12"/>
+  </linearGradient>
+  <linearGradient id="beam">
+    <stop stop-color="{{ gold }}" stop-opacity=".37"/><stop offset="1" stop-color="{{ gold }}" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="disc" x2="0" y2="1">
+    <stop offset=".26" stop-color="{{ sun }}"/><stop offset=".84" stop-color="{{ gold }}"/><stop offset="1" stop-color="{{ fire }}"/>
+  </linearGradient>
+  <linearGradient id="earth" x2="0" y2="1">
+    <stop stop-color="{{ gold }}"/><stop offset=".08" stop-color="{{ fire }}"/>
+    <stop offset=".38" stop-color="{{ clay }}"/><stop offset="1" stop-color="{{ ink }}"/>
+  </linearGradient>
+  <linearGradient id="oil" x2="0" y2="1">
+    <stop stop-color="{{ fire }}"/><stop offset=".22" stop-color="{{ rust }}"/><stop offset=".8" stop-color="{{ ink }}"/>
+  </linearGradient>
+  <radialGradient id="dust" cx=".54" cy=".08" r=".98">
+    <stop stop-color="{{ ink }}"/><stop offset=".62" stop-color="{{ c.window | mix(rust, 0.37) }}"/>
+    <stop offset=".94" stop-color="{{ clay }}"/><stop offset="1" stop-color="{{ fire }}"/>
+  </radialGradient>
+  {# Scalloped undercut and wind shear of the storm front. #}
+  <path id="roll" d="M0 0H510Q605 84 958 101L803 118 867 130Q730 133 733 164L783 173Q753 195 688 198Q651 226 584 224Q527 249 484 240L536 230Q456 241 414 266Q362 292 288 276Q251 306 175 293Q136 323 65 303L0 316Z"/>
+{% include "themes/wasteland/scrap.svg.j2" %}
+  <linearGradient id="steel" x2="0" y2="1">
+    <stop stop-color="{{ gold }}"/><stop offset=".06" stop-color="{{ rust }}"/><stop offset=".22" stop-color="{{ c.raised }}"/>
+    <stop offset=".58" stop-color="{{ ink }}"/><stop offset=".91" stop-color="{{ rust }}"/><stop offset="1" stop-color="{{ ink }}"/>
+  </linearGradient>
+  <g id="spray">
+    <path d="M0 0Q58-39 122-31L97-28Q180-40 188-33Q250-45 327-20L257-25Q290-17 337-17L255-12Q164-24 135-8L180-10Q128 2 0 0"/>
+    <use href="#rift" transform="translate(30 -6)scale(.54 .4)"/>
+    <use href="#grit" transform="translate(62 -22)scale(1.7 .63)"/>
+  </g>
+  <g id="pursuit" fill="{{ ink }}">
+    <path fill="url(#cast)" d="M-46 3L42 0 261 36 132 32Z"/>
+    <path d="M-43-4V-17L-19-21-12-36H12L19-21 43-17V-4ZM-46-12V4H-29V-12M46-12V4H29V-12M-28-14L-34-48-23-14M28-14L35-48 23-14"/>
+    <path d="M-15-22L-9-33H9L15-22Z" fill="{{ gold }}"/>
+    <ellipse cx="-31" cy="-12" rx="31" ry="14" fill="url(#heat)" opacity=".76"/>
+    <ellipse cx="31" cy="-12" rx="31" ry="14" fill="url(#heat)" opacity=".76"/>
+    <path fill="{{ sun }}" d="M-38-16h15v7h-15M38-16H23v7h15"/>
+  </g>
+</defs>
+<path fill="url(#sky)" d="M0 0H1600V660H0Z"/>
+<circle cx="387" cy="386" r="658" fill="url(#heat)"/>
+<circle cx="387" cy="386" r="232" fill="url(#disc)"/>
+<g fill="{{ fire }}" opacity=".48">
+  <use href="#rift" transform="translate(0 451)scale(1.2 .52)"/>
+  <use href="#rift" transform="translate(302 515)scale(2 1.3)"/>
+  <use href="#rift" transform="translate(103 541)scale(1.4 .6)"/>
+  <use href="#rift" transform="translate(0 562)scale(2 2)"/>
+</g>
+{# Dust pours down over the eastern escarpment. #}
+<g fill="url(#dust)">
+  <use href="#roll" transform="translate(1600 -78)scale(-1.25 1.76)" opacity=".45"/>
+  <use href="#roll" transform="translate(1600 -88)scale(-1.13 1.52)"/>
+  <use href="#roll" transform="translate(1600 -102)scale(-1.06 1.28)"/>
+  <use href="#roll" transform="translate(-30 -85)scale(.83 .77)" opacity=".63"/>
+</g>
+<g fill="{{ ink }}" opacity=".6">
+  <use href="#rift" transform="translate(1050 375)rotate(9)scale(1.4 1)"/>
+  <use href="#rift" transform="translate(638 192)rotate(4)"/>
+  <use href="#rift" transform="translate(-76 191)rotate(-8)scale(.8 .55)"/>
+</g>
+<circle cx="1165" cy="340" r="165" fill="url(#heat)" opacity=".22"/>
+<path transform="translate(-78 -20)scale(1 1.1)" fill="{{ sun }}" d="M1295 267L1242 327 1251 325 1218 367 1230 365 1214 386 1231 380 1237 412 1235 376 1220 381 1237 361 1224 362 1256 322 1247 323ZM1232 352L1204 366 1188 389 1205 368Z"/>
+<path fill="{{ clay }}" d="M0 444L62 440 87 513 134 535 152 565 298 613 524 598 602 578 627 553 645 507 687 505 695 533 766 589 947 601 986 555 997 534 1088 527 1142 592 1319 590 1367 481 1383 473 1390 431 1502 428 1530 502 1600 516V639H0Z"/>
+<path fill="{{ rust }}" d="M0 477L34 483 47 534 93 550 125 587 244 629H0M870 625L1086 592 1128 547 1141 488 1158 477 1163 451 1202 451 1213 460 1304 458 1328 496 1351 502 1364 530 1443 581 1600 601V640Z"/>
+<g fill="{{ c.window }}" color="{{ c.window }}">
+  <path d="M1061 621L1179 569 1222 505 1233 462 1291 459 1317 514 1343 542 1394 559 1450 597 1600 568V635Z"/>
+  <use href="#stack" transform="translate(1196 463)scale(.71)"/>
+  <use href="#stack" transform="translate(1245 468)"/>
+  <use href="#stack" transform="translate(1271 467)scale(.8)"/>
+  <path d="M1159 451V431H1203L1233 404H1278V422H1216V453M1311 476V431H1322V480" fill="none" stroke="{{ ink }}" stroke-width="5"/>
+</g>
+<path fill="{{ fire }}" d="M1159 477l5-26 31 1-25 3-6 26-15 12-5 49-10 8 8-61M1191 481l-9 30-4 2 6-29M1232 464l-9 47-44 58 36-63 8-40M1181 436h8v4h-8m12 0h6v-4h-6m49-48h7v4h-7"/>
+<circle cx="1159" cy="431" r="47" fill="url(#heat)" opacity=".56"/>
+<path fill="url(#earth)" d="M0 624H1600V960H0Z"/>
+<path fill="url(#oil)" d="M799 624H811L1420 960H194Z"/>
+<g fill="{{ gold }}" opacity=".62">
+  <path d="M800 636l-1 8h3v-8M799 651l-2 14h5v-14M796 679l-3 22h10v-22M791 729l-5 54h18v-54M781 848l-10 112h35l-1-112Z"/>
+  <path d="M687 692L228 960H204M921 690l453 270h27"/>
+</g>
+<path fill="{{ ink }}" d="M400 960L704 703 452 960M535 960L756 691 565 960M945 960L838 698 982 960M1080 960L879 700 1143 960" opacity=".33"/>
+<path d="M706 954l-28-40 20-12-86-32-28 2-16-15-87-13m132 26-25-24 8-10-30-18M883 844l34-27 26 2 56-26-2-13 49-10m-99 49 23-1 10 8 51-3" stroke="{{ ink }}" stroke-width="3" fill="none"/>
+<g fill="{{ clay }}">
+  <use href="#rift" transform="translate(868 681)scale(2 1)"/>
+  <use href="#rift" transform="translate(980 769)scale(2 2)"/>
+  <use href="#rift" transform="translate(-43 842)scale(1.52 1.3)"/>
+</g>
+<path d="M0 626H1600V960H0Z" fill="url(#scour)" opacity=".58"/>
+<ellipse cx="387" cy="617" rx="918" ry="87" fill="url(#heat)" opacity=".53"/>
+<g fill="{{ gold }}" color="{{ gold }}">
+  <use href="#spray" transform="translate(1172 642)scale(1.6 1.6)" opacity=".42"/>
+  <use href="#spray" transform="translate(1435 635)scale(-1.4 .7)" opacity=".6"/>
+  <use href="#spray" transform="translate(738 634)scale(-2 1.8)" opacity=".29"/>
+</g>
+{# Long shadows lie on the salt, behind the chase. #}
+<path fill="url(#cast)" opacity=".76" d="M925 652H948L1075 659H1045Z M1051 684H1060L1301 709H1287Z M1097 684H1105L1340 705H1326Z M1403 794H1412L1600 835V845Z M1540 811H1552L1600 822V831Z"/>
+<path fill="{{ ink }}" opacity=".38" d="M1410 794L1547 811 1600 836 1554 815 1428 799 1584 832 1584 818 1594 820 1595 838Z M1050 684L1151 688 1199 699 1146 691Z"/>
+<use href="#pursuit" transform="translate(1061 735)scale(.9)"/>
+<use href="#pursuit" transform="translate(1139 713)scale(.59)"/>
+<use href="#pursuit" transform="translate(1186 695)scale(.41)"/>
+<g fill="{{ gold }}" color="{{ fire }}" opacity=".52">
+  <use href="#spray" transform="translate(1096 734)scale(1.1 1.2)"/>
+  <use href="#spray" transform="translate(1157 717)scale(1.6 1.25)"/>
+  <use href="#rift" transform="translate(841 739)scale(1.2 .32)"/>
+</g>
+{# Broken circuit #}
+<g color="{{ ink }}">
+  <use href="#tower" transform="translate(936 653)scale(.19)" opacity=".47"/>
+  <use href="#tower" transform="translate(1077 685)scale(.42)" opacity=".7"/>
+  <use href="#tower" transform="translate(1476 804)rotate(7)scale(1.18)"/>
+  <path d="M918 587Q990 578 1037 538Q1223 566 1414 382Q1545 337 1641 191M954 587Q1051 582 1117 538Q1300 553 1637 410M923 571Q997 568 1048 504Q1230 515 1456 291Q1550 212 1611 112M949 571Q1043 578 1106 504Q1266 510 1320 414L1323 421 1333 411M1643 234Q1521 390 1565 539l-2 13m2-13 6 8M1320 414l8-8" fill="none" stroke="{{ ink }}" stroke-width="2.4"/>
+</g>
+<g fill="{{ rust }}" color="{{ rust }}">
+  <use href="#spray" transform="translate(364 642)rotate(13)scale(-1.65 2.7)" opacity=".58"/>
+  <use href="#spray" transform="translate(364 643)rotate(11)scale(-1.2 1.1)" opacity=".84"/>
+  <use href="#spray" transform="translate(383 654)rotate(12)scale(-1.4 .54)"/>
+  <use href="#spray" transform="translate(317 776)scale(-1.4 3.1)"/>
+</g>
+{# The tanker. A little reflected sky on steel, almost no colour in the chassis. #}
+<g transform="translate(406 805)" fill="{{ ink }}">
+  <path fill="url(#cast)" d="M-272-4H164L319 194H-480Z"/>
+{% set enamel = c.raised %}
+{% set trim = c.muted %}
+{% include "themes/wasteland/rig.svg.j2" %}
+  <path fill="url(#beam)" d="M169-69L419-71V-5L169-61Z"/>
+  <ellipse cx="164" cy="-65" rx="32" ry="16" fill="url(#heat)" opacity=".8"/>
+</g>
+<g fill="{{ gold }}" color="{{ gold }}">
+  <use href="#grit" transform="translate(12 710)scale(1.4 2)"/>
+  <use href="#grit" x="195" y="754"/>
+  <use href="#rift" transform="translate(-105 783)scale(1 .3)"/>
+</g>
+<g fill="{{ fire }}" color="{{ gold }}">
+  <use href="#spray" transform="translate(238 796)scale(-1.23 1.8)" opacity=".63"/>
+  <use href="#spray" transform="translate(168 779)scale(-.98 2.7)" opacity=".56"/>
+  <use href="#spray" transform="translate(533 796)scale(-.58 .47)" opacity=".5"/>
+</g>
+<use href="#spray" transform="translate(209 804)scale(-.72 .8)" fill="{{ clay }}" color="{{ gold }}" opacity=".66"/>
+<path fill="url(#cast)" d="M1272 939H1323L1441 960H1360ZM1469 885L1507 880 1600 901V915Z"/>
+<path fill="{{ ink }}" d="M0 854L186 883 233 898 307 900 420 960H0M1114 960L1231 929 1328 918 1351 901 1455 890 1501 858 1600 849V960Z"/>
+<g transform="translate(1263 826)rotate(-6)">
+  <path d="M20 0L3 127M33 0L48 114M220 0L201 97M232 0L254 96" stroke="{{ ink }}" stroke-width="10"/>
+  <path fill="{{ ink }}" d="M0 0H263V42H0Z"/>
+  <path fill="{{ clay }}" d="M0 0H263V3H0ZM26 0H59L30 42H0V36ZM95 0H128L99 42H66ZM164 0H197L168 42H135ZM233 0H263V5L237 42H204Z"/>
+  <path fill="url(#scour)" d="M0 0H263V42H0Z"/>
+  <path d="M18 20h5m206 0h5" stroke="{{ ink }}" stroke-linecap="round" stroke-width="6"/>
+  <path d="M18 18h4m207 0h4" stroke="{{ gold }}" stroke-width="2"/>
+</g>
+<path d="M0 867l128 7 11-9 39 2 9 11 82 5-15 9 75 9 73 34-248-3ZM1600 852l-66-12-47 25-105 26 38 12 145-12" fill="{{ ink }}"/>
+<g fill="{{ clay }}" color="{{ ink }}">
+  <use href="#grit" transform="translate(314 830)scale(1.7 1.4)"/>
+  <use href="#grit" transform="translate(916 903)scale(2.3 1.4)"/>
+  <use href="#rift" transform="translate(709 910)rotate(4)scale(.7 .4)" opacity=".39"/>
+</g>
+<path d="M0 0H1600V960H0Z" fill="url(#scour)" opacity=".08"/>
+</svg>

@@ -14,6 +14,22 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 
 <!-- themes: uv run cutie readme -->
 
+### Inspired by Mad Max
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/aquifer.webp" alt="Aquifer: login page and main window, light and dark"><br><b>Aquifer</b><br>Hanging gardens in a sandstone canyon, and a spring that glows once the lamps are lit.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/aquifer-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/aquifer-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/aquifer-webui.zip">WebUI</a></td>
+<td width="50%" valign="top"><img src="docs/crow-marsh.webp" alt="Crow Marsh: login page and main window, light and dark"><br><b>Crow Marsh</b><br>Still water and one amber lantern by night, and a white fog in the morning.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/crow-marsh-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/crow-marsh-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/crow-marsh-webui.zip">WebUI</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/high-chrome.webp" alt="High Chrome: login page and main window, light and dark"><br><b>High Chrome</b><br>Black grease and chrome with an oil-slick shine: bone dust by day, headlamps and a campfire by night.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/high-chrome-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/high-chrome-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/high-chrome-webui.zip">WebUI</a></td>
+<td width="50%" valign="top"><img src="docs/storm-front.webp" alt="Storm Front: login page and main window, light and dark"><br><b>Storm Front</b><br>A wall of dust with lightning inside it, and the rose-washed morning after.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/storm-front-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/storm-front-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/storm-front-webui.zip">WebUI</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/wasteland.webp" alt="Wasteland: login page and main window, light and dark"><br><b>Wasteland</b><br>Salt and rust at noon, flare orange and hot steel at sundown.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/wasteland-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/wasteland-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/wasteland-webui.zip">WebUI</a></td>
+</tr>
+</table>
+
 ### Inspired by Dune
 
 <table>
@@ -43,19 +59,6 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/scrap-mob.webp" alt="Scrap Mob: login page and main window, light and dark"><br><b>Scrap Mob</b><br>Acid green paint, yellow checks and a scrapyard on caterpillar tracks.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/scrap-mob-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/scrap-mob-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/scrap-mob-webui.zip">WebUI</a></td>
-</tr>
-</table>
-
-### Inspired by Mad Max
-
-<table>
-<tr>
-<td width="50%" valign="top"><img src="docs/aquifer.webp" alt="Aquifer: login page and main window, light and dark"><br><b>Aquifer</b><br>Hanging gardens in a sandstone canyon, and a spring that glows once the lamps are lit.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/aquifer-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/aquifer-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/aquifer-webui.zip">WebUI</a></td>
-<td width="50%" valign="top"><img src="docs/crow-marsh.webp" alt="Crow Marsh: login page and main window, light and dark"><br><b>Crow Marsh</b><br>Still water and one amber lantern by night, and a white fog in the morning.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/crow-marsh-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/crow-marsh-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/crow-marsh-webui.zip">WebUI</a></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="docs/high-chrome.webp" alt="High Chrome: login page and main window, light and dark"><br><b>High Chrome</b><br>Black grease and chrome with an oil-slick shine: bone dust by day, headlamps and a campfire by night.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/high-chrome-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/high-chrome-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/high-chrome-webui.zip">WebUI</a></td>
-<td width="50%" valign="top"><img src="docs/storm-front.webp" alt="Storm Front: login page and main window, light and dark"><br><b>Storm Front</b><br>A wall of dust with lightning inside it, and the rose-washed morning after.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/storm-front-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/storm-front-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/storm-front-webui.zip">WebUI</a></td>
 </tr>
 </table>
 

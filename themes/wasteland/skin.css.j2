@@ -1,0 +1,180 @@
+/* Wasteland: sheet metal, rivets and hazard tape. */
+
+{% set tape = c.accent | mix(c.base, 0.12) %}
+:root {
+    --tape: repeating-linear-gradient(115deg, {{ tape }} 0 9px, {{ c.base }} 9px 18px);
+    --brushed: repeating-linear-gradient(178deg, {{ c.text | alpha(0.031) }} 0 1px, transparent 1px 3px, {{ c.base | alpha(0.133) }} 3px 4px, transparent 4px 7px);
+    --edge-light: {{ c.raised | mix(c.outline, 0.35) }};
+    --edge-dark: {{ c.base }};
+}
+
+/* Tape goes on whatever has to be dealt with before you can carry on: a dialog, the login. */
+.mochaTitlebar,
+body:has(#loginform) #main {
+    --stripe: 4px;
+
+    background-image: var(--tape), var(--brushed), linear-gradient(var(--raised), transparent);
+    background-repeat: no-repeat;
+    background-size: 100% var(--stripe), cover, cover;
+}
+
+/* Buttons and headers are pressed from one sheet, lit from above. */
+:is(input[type="button"], input[type="submit"], button:not(.categoryToggle)):not(:disabled) {
+    box-shadow:
+        inset 0 1px 0 var(--edge-light),
+        inset 0 -2px 0 var(--edge-dark);
+}
+
+:is(input[type="button"], input[type="submit"], button:not(.categoryToggle)):active:not(:disabled) {
+    box-shadow: inset 0 2px 0 var(--edge-dark);
+}
+
+#main #loginButton:not(:disabled) {
+    --edge-light: {{ c.accent | mix(c.on_select, 0.35) }};
+    --edge-dark: {{ c.accent | mix(c.base, 0.35) }};
+}
+
+.dynamicTable th:not(:hover) {
+    background-image: linear-gradient(var(--raised), var(--window));
+    box-shadow: inset 0 1px 0 {{ c.line }};
+}
+
+.dynamicTable th,
+.filterTitle,
+.tab-menu,
+fieldset legend {
+    letter-spacing: 0.07em;
+}
+
+/* Low contrast chevrons keep the percentage clear, even on a full seeding bar. */
+{{ ".progressbar_wrapper" if line in ("5.0", "5.1") else "progress-bar" }} {
+    --bar-fill: repeating-linear-gradient(
+        115deg,
+        var(--bar, var(--progress)) 0 7px,
+        color-mix(in srgb, var(--bar, var(--progress)), var(--text) 13%) 7px 14px
+    );
+}
+
+/* Panels are bolted on, one rivet to a corner. */
+:is(fieldset, fieldset.settings):not(fieldset *) {
+    --rivet: radial-gradient(circle at 50% 34%, {{ c.muted }} 0.5px, {{ c.outline }} 1.4px, {{ c.base }} 2.8px, transparent 3.6px);
+
+    background-image: var(--rivet), var(--rivet), var(--rivet), var(--rivet);
+    background-position:
+        left 3px top 3px,
+        right 3px top 3px,
+        left 3px bottom 3px,
+        right 3px bottom 3px;
+    background-repeat: no-repeat;
+    background-size: 8px 8px;
+}
+
+:root.dark .tab-menu li.selected a img {
+    filter: brightness(0.17);
+}
+
+/* Orange enamel on the active plate. Keep the list itself flat as it scrolls. */
+.tab-menu li.selected a {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: inset 0 1px {{ c.accent_hover }}, inset 0 -2px {{ c.accent | mix(c.base, 0.3) }};
+    color: var(--on-accent);
+}
+
+.filterTitle,
+fieldset legend {
+    color: var(--accent-hover);
+}
+
+#mochaToolbar,
+#desktopFooterWrapper {
+    background-image: var(--brushed), linear-gradient(var(--raised), var(--window));
+    box-shadow: inset 0 1px var(--edge-light), inset 0 -1px var(--base);
+}
+
+ul.filterList li.selectedFilter > :is(a, span.link) {
+    box-shadow: inset 0 0 0 1px {{ c.select | mix(c.accent, 0.38) }};
+}
+
+body:has(#loginform) #main {
+    --stripe: 6px;
+
+    background-color: {{ c.window | alpha(0.969) }};
+    border-color: var(--outline);
+    box-shadow: inset 0 -3px var(--base), 0 18px 42px var(--shadow);
+}
+
+#main #logo img {
+    filter: grayscale(1) sepia(1);
+}
+
+#main h1,
+#main #loginButton {
+    font-family: var(--font-heading);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Keep the rig in shot on a phone. */
+@media (max-aspect-ratio: 1) {
+    body:has(#loginform) {
+        background-position: 18% bottom;
+        box-sizing: border-box;
+        padding-block-end: 10dvh;
+    }
+}
+
+/* Hold the storm front above the refinery on cinema-wide screens. */
+@media (min-aspect-ratio: 2) {
+    body:has(#loginform) {
+        background-position: center 74%;
+    }
+}
+
+/* Bleached enamel, with exposed steel at the lower lip. */
+:root:not(.dark) .tab-menu li.selected a img {
+    filter: brightness(0) invert(1);
+}
+
+:root:not(.dark) .tab-menu li.selected a {
+    box-shadow: inset 0 1px {{ c.accent | mix(c.raised, 0.32) }}, inset 0 -2px var(--accent-hover);
+}
+
+:root:not(.dark) :is(#mochaToolbar, #desktopFooterWrapper, .mochaTitlebar) {
+    --edge-light: var(--raised);
+    --brushed: repeating-linear-gradient(102deg, {{ c.outline | alpha(0.06) }} 0 1px, transparent 1px 5px);
+
+    box-shadow: inset 0 1px var(--edge-light), inset 0 -1px var(--line);
+}
+
+:root:not(.dark) body:not(:has(#loginform)) {
+    --edge-light: var(--raised);
+    --edge-dark: var(--line);
+}
+
+@media (prefers-color-scheme: light) {
+    body:has(#loginform) #main {
+        --edge-light: var(--raised);
+        --edge-dark: var(--line);
+
+        border-color: var(--muted);
+        box-shadow: inset 0 -3px var(--line), 0 12px 32px var(--shadow);
+    }
+
+    #main #loginButton:not(:disabled) {
+        --edge-light: {{ c.accent | mix(c.raised, 0.32) }};
+        --edge-dark: var(--accent-hover);
+    }
+}
+
+@media (prefers-color-scheme: light) and (min-aspect-ratio: 2) {
+    body:has(#loginform) {
+        background-position: center 60%;
+    }
+}
+
+@media (prefers-color-scheme: light) and (max-aspect-ratio: 1) {
+    body:has(#loginform) {
+        padding-block-end: 5dvh;
+    }
+}
