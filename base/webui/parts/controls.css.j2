@@ -52,7 +52,7 @@ textarea::placeholder {
 :is(input, textarea, select):not([type="checkbox"], [type="radio"], [type="range"]):focus {
     border-color: var(--accent);
     box-shadow: 0 0 0 2px var(--ring);
-    outline: none;
+    outline: 2px solid transparent; /* high-contrast modes drop the shadow, but show this */
 }
 
 :is(input, textarea, select):disabled {
@@ -113,9 +113,6 @@ input[type="checkbox"] {
 
 input[type="radio"] {
     border-radius: 50%;
-}
-
-input[type="radio"] {
     margin-bottom: 3px !important; /* the page sets it inline, which lifts the button off its line */
 }
 
@@ -209,13 +206,9 @@ pre {
     display: none;
 }
 
-/* High-contrast modes drop our tick marks and focus rings, so hand both back to the system. */
+/* High-contrast modes drop our tick marks, so the system draws its own. */
 @media (forced-colors: active) {
     :is(input[type="checkbox"], input[type="radio"], select:not([multiple])) {
         appearance: auto;
-    }
-
-    :is(input, textarea, select):focus {
-        outline: 2px solid Highlight;
     }
 }
