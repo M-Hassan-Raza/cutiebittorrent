@@ -6,20 +6,25 @@
 
 qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was inevitable.
 
-![The mascot in ten outfits, one for each theme](docs/outfits.svg)
+![The mascot in ten outfits](docs/outfits.svg)
 
 **[Download every theme](https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/cutiebittorrent-all-themes.zip)** · [Pick one](#themes) · [How to install it](#install)
 
 ## Themes
 
+<!-- themes: uv run cutie readme -->
+
+### One of a kind
+
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/mochi.webp" alt="Mochi in the qBittorrent WebUI"><br><b>Mochi</b><br>Warm cream, strawberry and matcha, with every corner rounded off.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-webui.zip">WebUI</a></td>
-<td width="50%" valign="top"><img src="docs/mochi-login.webp" alt="Mochi's login page, with three smiling mochi on green hills"><br>And this is what it does to your login page.</td>
+<td width="50%" valign="top"><img src="docs/mochi.webp" alt="Mochi: login page and main window, light and dark"><br><b>Mochi</b><br>Warm cream, strawberry and matcha, with every corner rounded off.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-webui.zip">WebUI</a></td>
 </tr>
 </table>
 
-Nine more are getting dressed. Older versions are on the [releases page](https://github.com/M-Hassan-Raza/cutiebittorrent/releases).
+<!-- /themes -->
+
+Older versions are on the [releases page](https://github.com/M-Hassan-Raza/cutiebittorrent/releases).
 
 ## Install
 

@@ -63,3 +63,10 @@ def package(out: Out = theme.ROOT / "dist") -> None:
 def notes(version: Annotated[str, typer.Argument(help="Such as 1.2.0.")]) -> None:
     """Print the notes of a release: its downloads, then what the changelog says."""
     typer.echo(release.notes(version))
+
+
+@app.command()
+def readme() -> None:
+    """Put every theme in the README's gallery."""
+    page = theme.ROOT / "README.md"
+    page.write_text(release.gallery(page.read_text(encoding="utf-8")), encoding="utf-8")
