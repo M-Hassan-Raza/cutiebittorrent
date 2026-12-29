@@ -74,6 +74,8 @@ def start(name: str, *args: str) -> None:
 
 
 def remove(name: str) -> None:
+    """Let it say goodbye first: the seeder turns away a new client at a dead one's address."""
+    docker("stop", "-t", "10", f"{PREFIX}{name}", check=False)
     docker("rm", "-f", "-v", f"{PREFIX}{name}", check=False)
 
 
