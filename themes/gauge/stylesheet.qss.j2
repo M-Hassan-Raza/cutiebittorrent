@@ -1,0 +1,15 @@
+/* Reverse the active tab. Leave the list on grey so its state icons stay legible. */
+QTabBar::tab:selected, PropertiesWidget > QPushButton:pressed {
+    background-color: {{ c.accent }};
+    color: {{ c.on_accent }};
+    border-color: {{ c.accent }};
+}
+
+QHeaderView::section {
+    color: {{ c.text }};
+    border-bottom-color: {{ c.text }};
+}
+
+QMenu, QGroupBox {
+    border-color: {{ c.outline }};
+}
