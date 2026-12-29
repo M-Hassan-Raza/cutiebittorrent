@@ -14,18 +14,6 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 
 <!-- themes: uv run cutie readme -->
 
-### Inspired by Mad Max
-
-<table>
-<tr>
-<td width="50%" valign="top"><img src="docs/aquifer.webp" alt="Aquifer: login page and main window, light and dark"><br><b>Aquifer</b><br>Hanging gardens in a sandstone canyon, and a spring that glows once the lamps are lit.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/aquifer-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/aquifer-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/aquifer-webui.zip">WebUI</a></td>
-<td width="50%" valign="top"><img src="docs/crow-marsh.webp" alt="Crow Marsh: login page and main window, light and dark"><br><b>Crow Marsh</b><br>Still water and one amber lantern by night, and a white fog in the morning.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/crow-marsh-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/crow-marsh-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/crow-marsh-webui.zip">WebUI</a></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="docs/high-chrome.webp" alt="High Chrome: login page and main window, light and dark"><br><b>High Chrome</b><br>Black grease and chrome with an oil-slick shine: bone dust by day, headlamps and a campfire by night.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/high-chrome-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/high-chrome-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/high-chrome-webui.zip">WebUI</a></td>
-</tr>
-</table>
-
 ### Inspired by Warhammer 40,000
 
 <table>
@@ -35,6 +23,19 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/oathbound.webp" alt="Oathbound: login page and main window, light and dark"><br><b>Oathbound</b><br>Bone linen, worn bronze and a moonlit watch on the cloister wall.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/oathbound-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/oathbound-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/oathbound-webui.zip">WebUI</a></td>
+<td width="50%" valign="top"><img src="docs/reliquary.webp" alt="Reliquary: login page and main window, light and dark"><br><b>Reliquary</b><br>Daybreak on alabaster and wine-red silk, candlelight on black iron and gold.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/reliquary-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/reliquary-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/reliquary-webui.zip">WebUI</a></td>
+</tr>
+</table>
+
+### Inspired by Mad Max
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/aquifer.webp" alt="Aquifer: login page and main window, light and dark"><br><b>Aquifer</b><br>Hanging gardens in a sandstone canyon, and a spring that glows once the lamps are lit.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/aquifer-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/aquifer-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/aquifer-webui.zip">WebUI</a></td>
+<td width="50%" valign="top"><img src="docs/crow-marsh.webp" alt="Crow Marsh: login page and main window, light and dark"><br><b>Crow Marsh</b><br>Still water and one amber lantern by night, and a white fog in the morning.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/crow-marsh-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/crow-marsh-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/crow-marsh-webui.zip">WebUI</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/high-chrome.webp" alt="High Chrome: login page and main window, light and dark"><br><b>High Chrome</b><br>Black grease and chrome with an oil-slick shine: bone dust by day, headlamps and a campfire by night.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/high-chrome-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/high-chrome-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/high-chrome-webui.zip">WebUI</a></td>
 </tr>
 </table>
 
