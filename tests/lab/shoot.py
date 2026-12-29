@@ -5,7 +5,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from playwright.sync_api import Browser, Page, sync_playwright
+from playwright.sync_api import Browser, Page, Response, sync_playwright
 
 from tests.lab.audit import cut_off, overflowing, unreadable
 from tests.lab.stray import stray
@@ -13,10 +13,11 @@ from tests.lab.webui_screens import DEVICES, SCREENS, open_app
 
 WORKERS = 2
 TIME_LIMIT = 480  # seconds, for a whole walk
-# Requests that fail in stock qBittorrent too.
-UPSTREAM = (
-    "hash=undefined",  # after a right click on a column heading
-    "getFreeSpaceAtPath",  # 5.2 asks for it, but only 5.3 has it: qBittorrent issue 24989
+# Requests that are meant to fail, or fail in stock qBittorrent too, and in which lines.
+REFUSED = (
+    ("auth/login", ("5.0", "5.1", "5.2", "5.3")),  # the wrong password on purpose
+    ("hash=undefined", ("5.0", "5.1", "5.2", "5.3")),  # after a right click on a column heading
+    ("getFreeSpaceAtPath", ("5.2",)),  # asked for a release too early: qBittorrent issue 24989
 )
 
 
@@ -35,8 +36,10 @@ def walk(target: Walk, only: Sequence[str] = ()) -> dict[str, list[str]]:
     names = [
         name
         for name, screen in SCREENS.items()
-        if screen.since <= target.line <= screen.until and (not only or name in only)
+        if screen.exists_in(target.line) and (not only or name in only)
     ]
+    if not names:
+        return {"nothing": [f"{target.line} has none of the screens asked for"]}
     shares = [names[i::WORKERS] for i in range(WORKERS)]
     # A worker per browser, killed at the limit: one stuck page must not stall the whole run.
     with multiprocessing.Pool(WORKERS) as pool:
@@ -57,21 +60,26 @@ def _open(browser: Browser, target: Walk, device: str) -> Page:
     return browser.new_page(device_scale_factor=2, color_scheme=target.scheme, **DEVICES[device])
 
 
+def _listen(page: Page, line: str) -> set[str]:
+    """Fills with the scripts and requests that fail from now on."""
+    page.set_default_timeout(20_000)
+    problems: set[str] = set()
+    refused = [text for text, lines in REFUSED if line in lines]
+
+    def answered(response: Response) -> None:
+        if response.status >= 400 and not any(text in response.url for text in refused):
+            problems.add(f"{response.status} {response.url}")
+
+    page.on("pageerror", lambda error: problems.add(f"script error: {error}"))
+    page.on("response", answered)
+    return problems
+
+
 def _visit(browser: Browser, target: Walk, name: str) -> list[str]:
     """Open one screen in a fresh page, so no screen inherits another's leftovers."""
     screen = SCREENS[name]
     page = _open(browser, target, screen.device)
-    page.set_default_timeout(20_000)
-    problems: set[str] = set()
-    page.on("pageerror", lambda error: problems.add(f"script error: {error}"))
-    page.on(
-        "response",
-        lambda r: (
-            r.status >= 400
-            and not any(known in r.url for known in UPSTREAM)
-            and problems.add(f"{r.status} {r.url}")
-        ),
-    )
+    problems = _listen(page, target.line)
     try:
         open_app(page, target.url)
         screen.show(page)
@@ -97,15 +105,19 @@ def login(target: Walk) -> dict[str, list[str]]:
         for device in DEVICES:
             name = f"login-{device}"
             page = _open(browser, target, device)
+            found = _listen(page, target.line)
             page.goto(target.url)
             page.wait_for_load_state("networkidle")
-            page.screenshot(path=target.out / f"{name}.png")
+            fresh = target.out / f"{name}.png"
+            page.screenshot(path=fresh)
+            found.update(unreadable(page) + stray(fresh, target.colours))
             page.locator("#username").fill("admin")
             page.locator("#password").fill("not the password")
             page.locator("#loginButton").click()
             page.wait_for_function("() => document.getElementById('error_msg').textContent !== ''")
             refused = target.out / f"{name}-refused.png"
             page.screenshot(path=refused)
-            if found := unreadable(page) + stray(refused, target.colours):
-                problems[name] = found
+            found.update(unreadable(page) + stray(refused, target.colours))
+            if found:
+                problems[name] = sorted(found)
     return problems

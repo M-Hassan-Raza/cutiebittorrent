@@ -6,12 +6,15 @@ same hash, and a file truncated at 62% is a torrent that is 62% done.
 
 import hashlib
 from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
+from email.utils import format_datetime
 from pathlib import Path
 
 import bencode2
 
 PIECE = 4 * 1024 * 1024
 MB = 1024 * 1024
+NEWEST = datetime(2026, 12, 28, 9, tzinfo=UTC)
 TRACKER = "http://seeder:9000/announce"
 
 
@@ -28,6 +31,11 @@ class Torrent:
     files: tuple[str, ...] = ()  # names inside a multi-file torrent
     broken: bool = False  # saved somewhere unwritable, so it errors
     trackers: tuple[str, ...] = (TRACKER,)
+
+    @property
+    def downloads(self) -> bool:
+        """Whether it keeps downloading from the lab's seeder."""
+        return self.seeded and self.done < 100 and not self.stopped and not self.broken
 
 
 TORRENTS = [
@@ -84,12 +92,12 @@ def layout(torrent: Torrent) -> list[tuple[str, int]]:
     total = torrent.megabytes * MB
     if not torrent.files:
         return [(torrent.name, total)]
-    share = total // len(torrent.files)
-    big = torrent.files[0].endswith(".mkv")
-    sizes = [total - 3 * MB * (len(torrent.files) - 1)] + [3 * MB] * (len(torrent.files) - 1)
+    extras = len(torrent.files) - 1
+    # A film comes with small extras; anything else is split evenly.
+    each = 3 * MB if torrent.files[0].endswith(".mkv") else total // len(torrent.files)
+    sizes = [total - each * extras] + [each] * extras
     return [
-        (f"{torrent.name}/{name}", size)
-        for name, size in zip(torrent.files, sizes if big else [share] * 9, strict=False)
+        (f"{torrent.name}/{name}", size) for name, size in zip(torrent.files, sizes, strict=True)
     ]
 
 
@@ -140,13 +148,13 @@ def write(out: Path) -> None:
         (out / f"{index:02}.torrent").write_bytes(metainfo(torrent))
     seeded = [c for t in TORRENTS if t.seeded for c in allocate(t, 100)]
     client = [c for t in TORRENTS for c in allocate(t, t.done)]
-    (out / "seeder.sh").write_text("\n".join(seeded), encoding="utf-8")
+    (out / "seeder.sh").write_text("\n".join(seeded), encoding="utf-8", newline="\n")
     unseen = Torrent("A torrent nobody has yet", 300, "", 0)
     (out / "new.torrent").write_bytes(metainfo(unseen))
-    (out / "client.sh").write_text("\n".join(client), encoding="utf-8")
+    (out / "client.sh").write_text("\n".join(client), encoding="utf-8", newline="\n")
     items = "".join(
         f"<item><title>{t.name.replace('&', '&amp;')}</title><guid>{i}</guid>"
-        f"<pubDate>Mon, {28 - i % 20} Dec 2026 09:00:00 GMT</pubDate>"
+        f"<pubDate>{format_datetime(NEWEST - timedelta(days=i))}</pubDate>"
         f"<description>&lt;h3&gt;{t.name}&lt;/h3&gt;&lt;p&gt;Fresh build, {t.megabytes} MB. "
         f'&lt;a href="http://feeds/"&gt;Release notes&lt;/a&gt;&lt;/p&gt;</description>'
         f'<enclosure url="http://feeds/{i:02}.torrent" type="application/x-bittorrent"/></item>'

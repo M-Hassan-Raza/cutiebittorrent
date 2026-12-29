@@ -32,7 +32,8 @@ namespace
         for (int i = 2; taken.contains(unique); ++i)
             unique = QStringLiteral("%1-%2").arg(name).arg(i);
         taken << unique;
-        widget->grab().save(QStringLiteral("%1/%2.png").arg(outDir, unique));
+        if (!widget->grab().save(QStringLiteral("%1/%2.png").arg(outDir, unique)))
+            qFatal("could not save %s", qPrintable(unique));
     }
 
     QMainWindow *mainWindow()
@@ -82,12 +83,12 @@ namespace
             return;
         }
 
-        const auto *tabs = dialog->findChild<QTabWidget *>();
+        auto *tabs = dialog->findChild<QTabWidget *>();
         if (tabs && (tabs->count() > 1))
         {
             for (int i = 0; i < tabs->count(); ++i)
             {
-                const_cast<QTabWidget *>(tabs)->setCurrentIndex(i);
+                tabs->setCurrentIndex(i);
                 shootPage(name + u'-' + slug(tabs->tabText(i)));
             }
             return;
@@ -248,19 +249,32 @@ namespace
         }
     }
 
-    // Dropping a file on the window is the one way to add a torrent without a file picker.
+    // Dropping a file is the one way to add a torrent without a file picker. The torrent list takes
+    // it from 5.1 on, and the window before that.
     void shootAddTorrent(QMainWindow *window)
     {
-        auto *data = new QMimeData;
-        data->setUrls({QUrl::fromLocalFile(QStringLiteral("/fixtures/new.torrent"))});
+        QMimeData data;
+        data.setUrls({QUrl::fromLocalFile(QStringLiteral("/fixtures/new.torrent"))});
         QAction drop;
-        QObject::connect(&drop, &QAction::triggered, window, [window, data]
+        QObject::connect(&drop, &QAction::triggered, window, [window, &data]
         {
-            QDropEvent event {QPointF(9, 9), Qt::CopyAction, data, Qt::LeftButton, Qt::NoModifier};
-            QApplication::sendEvent(window, &event);
+            auto *list = qobject_cast<QAbstractItemView *>(byClass(window, "TransferListWidget"));
+            for (QWidget *target : {list->viewport(), static_cast<QWidget *>(window)})
+            {
+                const QPoint spot {9, 9};
+                QDragEnterEvent enter {spot, Qt::CopyAction, &data, Qt::LeftButton, Qt::NoModifier};
+                enter.ignore();
+                QApplication::sendEvent(target, &enter);
+                if (!enter.isAccepted())
+                    continue;
+                QDragMoveEvent move {spot, Qt::CopyAction, &data, Qt::LeftButton, Qt::NoModifier};
+                QApplication::sendEvent(target, &move);
+                QDropEvent event {spot, Qt::CopyAction, &data, Qt::LeftButton, Qt::NoModifier};
+                QApplication::sendEvent(target, &event);
+                return;
+            }
         });
         shootAction(&drop, QStringLiteral("dialog-add-torrent"));
-        delete data;
     }
 
     void shootSearchResults(QWidget *page)
