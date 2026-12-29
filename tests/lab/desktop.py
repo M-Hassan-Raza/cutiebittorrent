@@ -25,26 +25,12 @@ REQUIRED = {
     ),
     *(
         f"dialog-{name}"
-        for name in [
-            "add-category",
-            "add-peers",
-            "add-tag",
-            "add-torrent",
-            "add-trackers",
-            "createtorrent",
-            "downloadfromurl",
-            "edit-trackers",
-            "global-limits",
-            "managecookies",
-            "new-subscription",
-            "preview-file",
-            "remove",
-            "rename",
-            "rss-downloader",
-            "search-plugins",
-            "statistics",
-            "torrent-options",
-        ]
+        for name in (
+            *("add-category", "add-peers", "add-tag", "add-torrent", "add-trackers"),
+            *("createtorrent", "downloadfromurl", "edit-trackers", "global-limits"),
+            *("managecookies", "new-subscription", "preview-file", "remove", "rename"),
+            *("rss-downloader", "search-plugins", "statistics", "torrent-options"),
+        )
     ),
     *("main", "main-unfocused", "menu-torrent", "menu-columns", "combo-toolbar"),
     *("tab-execution-log", "tab-search", "tab-search-results"),
