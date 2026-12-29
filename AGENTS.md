@@ -1,0 +1,35 @@
+# For coding agents
+
+qBittorrent themes for the desktop app and the WebUI. Read `CONTRIBUTING.md` first: it says how the pieces fit. People will use what you make every day, so make it look good and keep it readable.
+
+## Commands
+
+```sh
+uv run cutie new <slug> --like mochi       # start a theme
+uv run python -m tests.lab try <slug>      # a person can look at it live
+uv run python -m tests.lab web <slug> --line 5.3 --screen settings-downloads   # pictures for you
+uv run python -m tests.lab check <slug>    # everything a pull request must pass
+```
+
+Pictures land in `tests/shots/`. Open them and look before you say it is done. `SCREENS` in `tests/lab/webui_screens.py` lists every screen by name.
+
+## Rules
+
+- A new theme changes only `themes/<slug>/`. If something shared is wrong, fix it in `base/` for every theme, not with an exception in yours.
+- One theme per pull request.
+- Every colour is a palette colour (`{{ c.accent }}`) or a mix of two (`{{ c.accent | mix(c.window, 0.7) }}`).
+- If the build says a pair of colours is unreadable, change the colours. Never the limit.
+- Never change the size of rows, controls or dialogs. qBittorrent sizes its dialogs to fit 26px controls and 18px lines exactly.
+- No coloured bars down the side of things, no emojis, no text in the scenes.
+- Draw your own artwork. Inspired by a film or game is fine. Its logos, characters and lettering are not.
+- Credit a borrowed palette in `credit` in `theme.toml`.
+- `!important` only where qBittorrent writes the style into the page itself. Say so in a comment.
+- Do not edit a failing check to make it pass.
+
+## Things that will surprise you
+
+- Qt stylesheets are not CSS. No shadows, variables, `calc`, transitions or nesting. One mistake makes Qt drop the whole file.
+- Qt squares any corner rounder than half the control's height.
+- Qt falls back to the system's colours in windows without focus. Set the colour in the stylesheet as well as in `cutie/desktop.py`.
+- The WebUI differs between release lines. Templates get `line`, from "5.0" to "5.3".
+- Pictures are taken with the system in the opposite mode of the theme, on purpose. A foreign colour in the report is a spot your theme missed.
