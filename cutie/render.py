@@ -34,6 +34,14 @@ def mix(colour: str, other: str, share: float) -> str:
     return Color(colour).mix(other, share, space="srgb").to_string(hex=True)
 
 
+def alpha(colour: str, share: float) -> str:
+    """`colour` at `share` (0-1) of its strength, in the one notation CSS, SVG and Qt all read."""
+    if isinstance(colour, Both):
+        return Both(alpha(colour.light, share), alpha(colour.dark, share))
+    red, green, blue = (round(channel * 255) for channel in Color(colour).coords())
+    return f"rgba({red}, {green}, {blue}, {share:.1%})"
+
+
 # Sandboxed, because themes come from strangers and their templates run on whoever builds them.
 _env = SandboxedEnvironment(
     loader=FileSystemLoader(ROOT),
@@ -41,7 +49,7 @@ _env = SandboxedEnvironment(
     trim_blocks=True,
     lstrip_blocks=True,
 )
-_env.filters["mix"] = mix
+_env.filters |= {"alpha": alpha, "mix": mix}
 _env.globals |= {"MODES": MODES, "STATES": STATES}
 
 

@@ -19,7 +19,7 @@ body:has(#loginform) {
 
 body:has(#loginform) #main {
     align-items: center;
-    background-color: color-mix(in srgb, var(--window) 90%, transparent);
+    background-color: {{ c.window | alpha(0.9) }};
     border: 1px solid {{ c.outline | mix(c.window, 0.4) }};
     border-radius: {{ [look.radius, 14] | min }}px;
     box-shadow: 0 24px 64px var(--shadow);
