@@ -114,6 +114,21 @@ def nox(
     return client
 
 
+def need_swarm() -> None:
+    """Start the swarm unless it is up already."""
+    try:
+        docker("version")
+    except (FileNotFoundError, subprocess.CalledProcessError):
+        raise SystemExit(
+            "The lab needs Docker, and it is not answering.\n"
+            "Start Docker Desktop (or colima, or the docker service) and run this again.\n"
+            "No Docker? See https://docs.docker.com/get-started/get-docker/"
+        ) from None
+    running = docker("ps", "--format", "{{.Names}}", "--filter", f"network={NETWORK}").split()
+    if not {"seeder", "feeds"} <= set(running):
+        start_swarm()
+
+
 def start_swarm() -> None:
     """The seeder (which is also the tracker) and a web server for the RSS feed."""
     fixtures.write(FIXTURES)
