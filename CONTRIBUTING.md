@@ -55,7 +55,7 @@ The WebUI is qBittorrent's own, one copy per release line, with the theme added 
 
 The lab opens the real qBittorrent, walks through its screens and saves pictures to `tests/shots/`. It points out unreadable text, controls that are cut off, and any area in a colour your theme never chose. It does all of that in light and in dark. For the desktop app it sets the system to the opposite of your theme, because that is where a missed spot turns into a flashbang.
 
-Pull requests run it on every WebUI version, and draw the desktop app's dialogs on Windows and macOS. The pictures stay on the pull request's checks page for a week.
+Pull requests run it for the themes they touch: every WebUI version, five versions of the desktop app, and the desktop app's dialogs on Windows and macOS. The pictures stay on the pull request's checks page for a week.
 
 `uv run python -m tests.lab --help` lists the rest.
 
