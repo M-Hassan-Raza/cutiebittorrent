@@ -1,0 +1,49 @@
+{# After the birds have gone to roost, lamps are set afloat on the pool. #}
+{% from "themes/" ~ theme.slug ~ "/scene-light.svg.j2" import hall with context %}
+{% set wall,shade,edge,gold,glint,jade = c.raised,c.base,c.accent,c.queued | mix(c.base,0.38),c.text,c.base %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="{{ shade }}"/><stop offset=".59" stop-color="{{ c.completed | mix(c.base,0.45) }}"/>
+  </linearGradient>
+  <pattern id="stars" width="157" height="188" patternUnits="userSpaceOnUse">
+    <path stroke="{{ glint }}" stroke-width="2" stroke-dasharray="1 99" d="M14 14h142M62 93h103M39 154h68M129 50h24"/>
+  </pattern>
+  <radialGradient id="shine">
+    <stop stop-color="{{ glint }}"/><stop offset=".17" stop-color="{{ edge }}" stop-opacity=".78"/><stop offset=".49" stop-color="{{ c.warning }}" stop-opacity=".27"/><stop offset="1" stop-color="{{ c.warning }}" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="lit" x2="0" y2="1">
+    <stop stop-color="{{ edge }}"/><stop offset="1" stop-color="{{ c.warning }}"/>
+  </linearGradient>
+  <g id="pendant">
+    <path fill="none" stroke="{{ gold }}" stroke-width="3" d="M0-550V-59M-20-31L0-77 20-31"/>
+    <path fill="{{ gold }}" d="M0-62L38-33 30 35 0 91-30 35-38-33Z"/>
+    <path fill="{{ edge }}" d="M-30-28H30L23 30H-23Z"/>
+    <path fill="{{ glint }}" d="M0-26L14-15 12 27H-12L-14-15Z"/>
+    <path fill="{{ jade }}" d="M0 65l-9-27H9ZM-3-52L-15-35H12Z"/>
+    <ellipse rx="131" ry="153" fill="url(#shine)" opacity=".72"/>
+    <path fill="{{ glint }}" d="M-36-33h72v3h-72zM-30 32h60v3h-60Z"/>
+  </g>
+  <g id="float">
+    <ellipse rx="70" ry="14" fill="none" stroke="{{ edge }}" opacity=".71"/>
+    <ellipse rx="96" ry="18" fill="none" stroke="{{ gold }}" stroke-dasharray="127 95 28 84"/>
+    <path fill="{{ gold }}" d="M-36-11H36L18 4H-18Z"/>
+    <path fill="{{ edge }}" d="M-36-11l-8-13 25 13-9-17 29 17 21-13-5 13 26-15-7 15-34 11Z"/>
+    <circle cy="-24" r="82" fill="url(#shine)"/>
+    <path fill="{{ glint }}" d="M0-54Q22-10 0-11Q-17-12 0-54ZM-16 10l35-2-20 6 9 5-26 4 17-6Z"/>
+  </g>
+</defs>
+<path fill="url(#sky)" d="M0 0H1600V900H0Z"/>
+<path fill="url(#stars)" d="M0 0H1600V512H0Z"/>
+<circle cx="1271" cy="245" r="55" fill="{{ glint }}"/>
+{{ hall(wall,shade,edge,gold,glint,jade,c.select,c.base,c.accent2) }}
+<path fill="url(#lit)" d="M297 530v-38q10-33 20 0v38ZM1283 530v-38q10-33 20 0v38Z"/>
+<ellipse cx="1271" cy="245" rx="166" ry="154" fill="url(#shine)" opacity=".32"/>
+{% for x,y,z in [(306,216,0.88),(203,323,0.39),(408,342,0.44),(621,115,0.48),(979,115,0.48),(1164,295,0.48),(1401,339,0.44)] %}
+<use href="#pendant" transform="translate({{ x }} {{ y }}) scale({{ z }})"/>
+{% endfor %}
+<path fill="{{ edge }}" opacity=".61" d="M1187 860l81-7-13-4 70-2-98 12ZM1150 802l49-3 21 3-59 4ZM374 847l-35-6 72 2 50-9-31 9 12 5ZM501 776l55 3-71 4Z"/>
+{% for x,y,z in [(698,685,0.3),(875,698,0.38),(1032,746,0.54),(602,749,0.59),(797,788,0.72),(439,833,1.11),(1169,846,1.19),(706,876,1.27),(945,851,0.77)] %}
+<use href="#float" transform="translate({{ x }} {{ y }}) scale({{ z }})"/>
+{% endfor %}
+</svg>
