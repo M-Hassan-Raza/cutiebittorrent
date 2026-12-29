@@ -13,6 +13,7 @@ from uuid import uuid4
 
 import qbittorrentapi
 
+from cutie.sources import LATEST, QBITTORRENT
 from tests.lab import fixtures
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -20,7 +21,6 @@ FIXTURES = ROOT / "tests" / "shots" / "fixtures"
 PREFIX = "cutie-lab-"  # on every container, so the lab never touches anyone else's
 NETWORK = f"{PREFIX}network"
 NOX = "qbittorrentofficial/qbittorrent-nox"
-NOX_VERSIONS = {"5.0": "5.0.5-1", "5.1": "5.1.4-2", "5.2": "5.2.4-1", "5.3": "5.3.2-1"}
 
 CONFIG = """[LegalNotice]
 Accepted=true
@@ -74,6 +74,8 @@ def start(name: str, *args: str) -> None:
 
 
 def remove(name: str) -> None:
+    """Let it say goodbye first: the seeder turns away a new client at a dead one's address."""
+    docker("stop", "-t", "10", f"{PREFIX}{name}", check=False)
     docker("rm", "-f", "-v", f"{PREFIX}{name}", check=False)
 
 
@@ -84,7 +86,7 @@ def connect(name: str) -> qbittorrentapi.Client:
 
 def nox(
     name: str,
-    version: str,
+    line: str,
     script: str,
     *,
     tracker: bool = False,
@@ -111,7 +113,7 @@ def nox(
         *(a for m in mounts for a in ("-v", m)),
         "--entrypoint",
         "sh",
-        f"{NOX}:{version}",
+        f"{NOX}:{QBITTORRENT[line].image}",
         "-c",
         "mkdir -p /config/qBittorrent/config /data "
         '&& echo "$LAB_CONFIG" > /config/qBittorrent/config/qBittorrent.conf '
@@ -135,6 +137,7 @@ def need_swarm() -> None:
             "Start Docker Desktop (or colima, or the docker service) and run this again.\n"
             "No Docker? See https://docs.docker.com/get-started/get-docker/"
         ) from None
+    fixtures.write(FIXTURES)  # every client reads them, also when the swarm is up already
     running = docker("ps", "--format", "{{.Names}}", "--filter", f"network={NETWORK}").split()
     if not {f"{PREFIX}seeder", f"{PREFIX}feeds"} <= set(running):
         start_swarm()
@@ -142,7 +145,6 @@ def need_swarm() -> None:
 
 def start_swarm() -> None:
     """The seeder (which is also the tracker) and a web server for the RSS feed."""
-    fixtures.write(FIXTURES)
     docker("network", "create", NETWORK, check=False)
     for name in ("feeds", "seeder"):
         remove(name)
@@ -156,7 +158,7 @@ def start_swarm() -> None:
         "busybox-extras httpd -f -p 80 -h /www || "
         "(apk add -q busybox-extras && busybox-extras httpd -f -p 80 -h /www)",
     )
-    seeder = nox("seeder", NOX_VERSIONS["5.3"], "seeder.sh", tracker=True)
+    seeder = nox("seeder", LATEST, "seeder.sh", tracker=True)
     for index, torrent in enumerate(fixtures.TORRENTS):
         if torrent.seeded:
             add(seeder, index, is_skip_checking=True)
@@ -237,7 +239,7 @@ def web_client(line: str, webui: Path, *, login: bool = False) -> Iterator[str]:
     try:
         client = nox(
             name,
-            NOX_VERSIONS[line],
+            line,
             "client.sh",
             mounts=(f"{webui}:/webui:ro",),
             login=login,

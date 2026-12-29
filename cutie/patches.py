@@ -14,16 +14,20 @@ SKIN = "cutie/skin.css"
 CANVAS_ERA = ("5.0", "5.1")  # lines whose dialogs are drawn on a canvas by default
 
 
-def colour_scripts(theme: Theme, line: str, private: Path) -> None:
+def _painted(name: str) -> str:
+    """Script that reads one of the skin's colours, for a canvas, which knows no CSS."""
+    return f'getComputedStyle(document.documentElement).getPropertyValue("--{name}")'
+
+
+def colour_scripts(line: str, private: Path) -> None:
     """Hand the colours written into scripts over to the theme."""
-    c = theme.palette
+    styles = "this.vals" if line in CANVAS_ERA else "this._styles"
     edits = {
         "scripts/dynamicTable.js": [("#e60", "var(--accent)"), ("#C1D5E7", "var(--select)")],
         "rename_files.html": [("#CC0033", "var(--error)")],
-        # Drawn on a canvas, which knows nothing of CSS variables.
         "scripts/piecesbar.js": [
-            ("hsl(110deg 94% 27%)", c.accent2),
-            ("hsl(210deg 55% 55%)", c.progress),
+            (f"fillStyle = {styles}.downloadingColor", f"fillStyle = {_painted('accent2')}"),
+            (f"fillStyle = {styles}.haveColor", f"fillStyle = {_painted('progress')}"),
         ],
     }
     if line in CANVAS_ERA:
@@ -36,7 +40,8 @@ def colour_scripts(theme: Theme, line: str, private: Path) -> None:
         edits["scripts/piecesbar.js"].append(
             (
                 "hsl(${hue}, ${saturation}%, ${lightness}%)",
-                f"color-mix(in srgb, {c.progress} ${{normalizedValue * 100}}%, {c.line})",
+                f"color-mix(in srgb, ${{{_painted('progress')}}} ${{normalizedValue * 100}}%, "
+                f"${{{_painted('line')}}})",
             )
         )
     for name, replacements in edits.items():
@@ -47,6 +52,18 @@ def colour_scripts(theme: Theme, line: str, private: Path) -> None:
                 raise RuntimeError(f"{line} {name}: upstream no longer contains {old}")
             text = text.replace(old, new)
         path.write_text(text, encoding="utf-8")
+
+
+def follow_mode(private: Path) -> None:
+    """Give the windows that upstream forgot the mode of the page that opened them."""
+    script = (
+        '<script>document.documentElement.classList.toggle("dark", '
+        'window.parent.document.documentElement.classList.contains("dark"));</script>'
+    )
+    for page in private.glob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        if "color-scheme.js" not in text:
+            page.write_text(text.replace("</head>", f"{script}</head>", 1), encoding="utf-8")
 
 
 def absorb_late_stylesheets(private: Path) -> str:

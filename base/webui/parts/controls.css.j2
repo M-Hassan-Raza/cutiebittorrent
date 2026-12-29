@@ -52,7 +52,7 @@ textarea::placeholder {
 :is(input, textarea, select):not([type="checkbox"], [type="radio"], [type="range"]):focus {
     border-color: var(--accent);
     box-shadow: 0 0 0 2px var(--ring);
-    outline: none;
+    outline: 2px solid transparent; /* high-contrast modes drop the shadow, but show this */
 }
 
 :is(input, textarea, select):disabled {
@@ -113,9 +113,6 @@ input[type="checkbox"] {
 
 input[type="radio"] {
     border-radius: 50%;
-}
-
-input[type="radio"] {
     margin-bottom: 3px !important; /* the page sets it inline, which lifts the button off its line */
 }
 
@@ -134,15 +131,15 @@ input[type="radio"] + label {
 
 {% set ink = c.on_accent | replace("#", "%23") %}
 input[type="checkbox"]:checked {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.3 6 9.8l4.6-5.2' fill='none' stroke='{{ ink }}' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' style='color-scheme:light dark' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.3 6 9.8l4.6-5.2' fill='none' stroke='{{ ink }}' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 input[type="checkbox"]:indeterminate {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7h6' stroke='{{ ink }}' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' style='color-scheme:light dark' viewBox='0 0 14 14'%3E%3Cpath d='M4 7h6' stroke='{{ ink }}' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 input[type="radio"]:checked {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Ccircle cx='7' cy='7' r='2.9' fill='{{ ink }}'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' style='color-scheme:light dark' viewBox='0 0 14 14'%3E%3Ccircle cx='7' cy='7' r='2.9' fill='{{ ink }}'/%3E%3C/svg%3E");
 }
 
 :is(input[type="checkbox"], input[type="radio"]):disabled {
@@ -163,7 +160,7 @@ fieldset.settings {
     padding: 4px 10px 8px;
 }
 
-fieldset fieldset {
+fieldset :is(fieldset, fieldset.settings) {
     background-color: transparent;
 }
 
@@ -185,19 +182,39 @@ pre {
     color: var(--text);
 }
 
-/* A text field with a drop-down laid over it: the pair has one frame. */
+/* A text field laid over a drop-down: the pair has one frame, with the button for another row after it. */
 .select-watched-folder-editable {
-    border: 1px solid var(--outline);
-    border-radius: var(--radius-control);
+    border: none;
     height: 24px;
-    overflow: hidden;
+    margin-inline-end: 26px;
+    width: 190px;
 }
 
 .select-watched-folder-editable :is(input[type="text"], select) {
-    border: none;
-    border-radius: 0;
+    border: 1px solid var(--outline);
     box-sizing: border-box;
     height: 100%;
+    margin: 0;
+}
+
+.select-watched-folder-editable select {
+    padding: 0 24px 0 8px;
+    width: 100%;
+}
+
+.select-watched-folder-editable input[type="text"] {
+    border-end-end-radius: 0;
+    border-start-end-radius: 0;
+    padding: 0 8px;
+    width: calc(100% - 24px);
+}
+
+.select-watched-folder-editable img {
+    box-sizing: content-box;
+    inset-inline-start: 100%;
+    padding: 4px 0 4px 8px !important; /* the page pushes it past the field with an inline padding */
+    position: absolute;
+    top: 0;
 }
 
 /* The log's level picker is a button dressed as a drop-down, so it gets the same arrow. */
@@ -209,13 +226,9 @@ pre {
     display: none;
 }
 
-/* High-contrast modes drop our tick marks and focus rings, so hand both back to the system. */
+/* High-contrast modes drop our tick marks, so the system draws its own. */
 @media (forced-colors: active) {
     :is(input[type="checkbox"], input[type="radio"], select:not([multiple])) {
         appearance: auto;
-    }
-
-    :is(input, textarea, select):focus {
-        outline: 2px solid Highlight;
     }
 }
