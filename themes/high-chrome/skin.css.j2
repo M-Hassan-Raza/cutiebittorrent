@@ -1,0 +1,118 @@
+/* High Chrome: metal with a black horizon in it, and a film of oil on whatever is live. By day the metal
+   shows the sky and is set in bone. At night it is nearly black, with a fire along its lower edge. */
+
+{% macro picture(width, height) %}
+{% set drawing %}
+<svg xmlns='http://www.w3.org/2000/svg' width='{{ width }}' height='{{ height }}' viewBox='0 0 {{ width }} {{ height }}' style='color-scheme:light dark'>{{ caller() }}</svg>
+{% endset %}
+url("data:image/svg+xml,{{ drawing | trim | urlencode }}")
+{%- endmacro %}
+{% set day, night = theme.light, theme.dark %}
+{% macro by(light, dark) %}light-dark({{ light }}, {{ dark }}){% endmacro %}
+{# What catches the light: white by day, and only a glint of bone by night. #}
+{% macro shine(share) %}{{ by(day.on_accent | alpha(share), night.text | alpha(share * 0.16)) }}{% endmacro %}
+{% set fire = night.warning | mix(night.error, 0.25) %}
+{% set petrol = c.accent2 | mix(c.accent, 0.12) %}
+:root {
+    /* Straight brush marks, so light the eye takes them for metal rather than for lines. */
+    --brushed: {% call picture(260, 24) %}
+<path stroke='{{ c.outline }}' stroke-opacity='.11' d='M0 1.5H42M229 1.5H260M64 1.5H142M174 1.5H209M40 4.5H91M108 4.5H218M0 4.5H32M244 4.5H260M17 7.5H59M91 7.5H190M0 7.5H9M218 7.5H260M0 10.5H38M208 10.5H260M69 10.5H123M132 10.5H200M26 13.5H127M0 13.5H5M162 13.5H260M36 16.5H102M145 16.5H246M0 16.5H28M257 16.5H260M56 19.5H121M153 19.5H207M0 19.5H35M234 19.5H260M10 22.5H87M129 22.5H214'/><path stroke='{{ shine(0.32) }}' d='M43 2.5H152M186 2.5H229M9 2.5H35M8 8.5H95M111 8.5H208M0 8.5H0M238 8.5H260M42 14.5H152M163 14.5H257M0 20.5H12M218 20.5H260M49 20.5H149M158 20.5H210'/>
+{% endcall %};
+    --oil: linear-gradient(100deg, var(--accent), {{ c.accent | mix(c.error, 0.3) }} 28%, var(--accent) 52%, {{ petrol }} 78%, {{ c.completed | mix(petrol, 0.4) }});
+    --chrome: linear-gradient({{ by(day.raised, night.raised | mix(night.outline, 0.12)) }}, {{ by(day.window | mix(day.raised, 0.3), night.window) }} 47%, {{ by(day.line | mix(day.window, 0.25), night.base) }} 53%, {{ by(day.window | mix(day.raised, 0.55), night.window | mix(fire, 0.09)) }});
+}
+
+/* The menu bar is the black rubber lip along the top. */
+#desktopNavbar {
+    background-color: {{ by(day.text, night.base) }};
+    background-image: linear-gradient({{ by(day.icon, night.window) }}, {{ by(day.text, night.base) }} 60%);
+}
+
+#desktopNavbar > ul > li > a {
+    color: {{ by(day.base, night.text) }};
+}
+
+#desktopNavbar > ul > li > a:hover {
+    background-color: var(--select);
+    color: var(--on-select);
+}
+
+#mochaToolbar,
+#desktopFooterWrapper,
+.panel-header {
+    background-image: linear-gradient({{ by(day.raised | alpha(0.7), night.raised | alpha(0.9)) }}, transparent 40% 70%, {{ by(day.outline | alpha(0.19), night.base | alpha(0.5)) }}), var(--brushed);
+}
+
+#desktopHeader {
+    background-color: var(--window);
+}
+
+.mochaTitlebar {
+    background-image:
+        var(--oil),
+        linear-gradient({{ c.raised }}, transparent 45%, {{ by(day.outline | alpha(0.22), night.base | alpha(0.5)) }}),
+        var(--brushed);
+    background-position: left bottom, 0 0, 0 0;
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-size: 100% 3px, auto, auto;
+}
+
+.dynamicTable th {
+    background-image: var(--chrome);
+}
+
+/* Buttons are cut from the same bar. */
+:is(input[type="button"], input[type="submit"], button:not(.categoryToggle)):not(:disabled) {
+    background-image: linear-gradient({{ by(day.on_accent, night.outline | alpha(0.25)) }}, transparent 48%, {{ by(day.outline | alpha(0.18), night.base | alpha(0.5)) }} 52%, {{ by(day.outline | alpha(0), fire | alpha(0.1)) }});
+    box-shadow: 0 1px 0 {{ by(day.outline | alpha(0.4), night.base) }};
+}
+
+:is(input[type="button"], input[type="submit"], button:not(.categoryToggle)):active:not(:disabled) {
+    background-image: linear-gradient({{ c.outline | alpha(0.251) }}, transparent);
+    box-shadow: none;
+}
+
+.tab-menu li.selected a {
+    background-image: var(--oil), linear-gradient({{ by(day.on_accent, night.outline | alpha(0.2)) }}, transparent 60%);
+    background-position: left bottom, 0 0;
+    background-repeat: no-repeat;
+    background-size: 100% 2px, auto;
+}
+
+/* The heading face is wide, and eight tabs have to fit across the options. */
+.tab-menu li a {
+    font-family: var(--font);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+}
+
+/* A film of oil on the live parts: running bars and the way in. */
+{{ ".progressbar_wrapper" if line in ("5.0", "5.1") else "progress-bar" }} {
+    --bar-fill: linear-gradient(transparent 1px, {{ by(day.on_accent | alpha(0.35), night.on_select | alpha(0.45)) }} 1px 3px, transparent 3px), var(--bar, var(--oil));
+
+    box-shadow: inset 0 0 0 1px {{ c.outline | alpha(0.502) }};
+}
+
+fieldset,
+fieldset.settings {
+    box-shadow: inset 0 1px 0 {{ by(day.on_accent, night.outline | alpha(0.35)) }};
+}
+
+body:has(#loginform) #main {
+    background-color: var(--window);
+    background-image: linear-gradient({{ c.raised }}, {{ c.window | alpha(0.902) }} 34% 78%, {{ by(day.outline | alpha(0.28), fire | alpha(0.16)) }}), var(--brushed);
+    border-color: transparent;
+    box-shadow:
+        0 0 0 1px {{ by(day.outline, night.base) }},
+        0 0 0 4px {{ by(day.on_accent, night.outline | mix(night.select, 0.35)) }},
+        0 0 0 6px {{ by(day.outline | mix(day.select, 0.5), night.select) }},
+        0 0 0 9px {{ by(day.text, night.base) }},
+        0 0 0 12px {{ by(day.outline | mix(day.checking, 0.3) | mix(day.window, 0.4), fire | mix(night.base, 0.42)) }},
+        0 0 0 13px {{ by(day.icon, night.base) }},
+        0 22px 40px 6px var(--shadow);
+}
+
+#main #loginButton:not(:disabled) {
+    background-image: linear-gradient({{ by(day.on_accent | alpha(0.3), night.on_select | alpha(0.45)) }}, {{ by(day.on_accent | alpha(0.08), night.on_select | alpha(0.12)) }} 46%, transparent 50%), var(--oil);
+    border-color: {{ by(day.text, night.base) }};
+}
