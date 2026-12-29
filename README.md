@@ -80,9 +80,60 @@ When you update qBittorrent from, say, 5.2 to 5.3, change the number at the end 
 | Some parts are dark and others light | Set **Color scheme** to match the theme, as in step 3. |
 | The icons look like the old ones | Untick **Use icons from system theme**, right below the theme file. |
 | Buttons in the WebUI do nothing | The folder is for another version. Check **Help > About** and pick the matching number. |
-| The WebUI won't open at all | Stop qBittorrent, set `WebUI\AlternativeUIEnabled=false` in its config file and start it again. That brings back the normal look. |
+| The WebUI won't open at all | [Bring back the normal look](#bring-back-the-normal-look). It takes a minute. |
 
 Still stuck? [Open an issue](https://github.com/M-Hassan-Raza/cutiebittorrent/issues/new/choose) with a screenshot. No question is too basic.
+
+### Bring back the normal look
+
+For when the WebUI won't open, so you can't switch the theme off there. Your torrents and other settings stay as they are.
+
+**If that computer also has the qBittorrent app**, open it and click **Tools > Preferences > WebUI**. Untick **Use alternative WebUI**, click **OK**, and you're done.
+
+**If not, or if you prefer one command**, quit qBittorrent, paste the line for your system, and start qBittorrent again.
+
+**Windows**: open the Start menu, type `PowerShell`, press Enter and paste:
+
+```powershell
+$f = "$env:APPDATA\qBittorrent\qBittorrent.ini"; [IO.File]::WriteAllText($f, [IO.File]::ReadAllText($f).Replace('AlternativeUIEnabled=true', 'AlternativeUIEnabled=false'))
+```
+
+**Mac**: open the Terminal app and paste:
+
+```sh
+sed -i.bak 's/AlternativeUIEnabled=true/AlternativeUIEnabled=false/' ~/.config/qBittorrent/qBittorrent.ini
+```
+
+**Linux**: open a terminal and paste:
+
+```sh
+sed -i.bak 's/AlternativeUIEnabled=true/AlternativeUIEnabled=false/' ~/.config/qBittorrent/qBittorrent.conf
+```
+
+**Docker**: paste all three lines. If your container has another name, change `qbittorrent` in each of them.
+
+```sh
+docker stop qbittorrent
+docker run --rm --volumes-from qbittorrent alpine find /config -name qBittorrent.conf -exec sed -i 's/AlternativeUIEnabled=true/AlternativeUIEnabled=false/' '{}' +
+docker start qbittorrent
+```
+
+**No terminal, for example on a NAS?** With qBittorrent 5.2 or newer, rename the theme's folder and reload the page twice. The first time shows an error, the second time the normal look is back.
+
+<details>
+<summary>I'd rather change the file myself</summary>
+
+Quit qBittorrent first, or it may undo your change. Open the file in a text editor, find `AlternativeUIEnabled=true`, change `true` to `false`, save, and start qBittorrent again.
+
+| System | Where the file is |
+| --- | --- |
+| Windows | `%APPDATA%\qBittorrent\qBittorrent.ini` (paste that into the address bar of a folder window) |
+| Mac | `~/.config/qBittorrent/qBittorrent.ini` (in Finder, press Cmd+Shift+G and paste it) |
+| Linux | `~/.config/qBittorrent/qBittorrent.conf`, in the home folder of the user that runs qBittorrent |
+| Docker, official image | `qBittorrent/config/qBittorrent.conf`, in the folder you share as `/config` |
+| Docker, LinuxServer image | `qBittorrent/qBittorrent.conf`, in the folder you share as `/config` |
+
+</details>
 
 ## Contributing
 
