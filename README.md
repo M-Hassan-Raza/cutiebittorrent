@@ -69,6 +69,9 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 <td width="50%" valign="top"><img src="docs/folio.webp" alt="Folio: login page and main window, light and dark"><br><b>Folio</b><br>Book paper, walnut ink and a fine line of vermilion.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/folio-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/folio-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/folio-webui.zip">WebUI</a></td>
 <td width="50%" valign="top"><img src="docs/gauge.webp" alt="Gauge: login page and main window, light and dark"><br><b>Gauge</b><br>Black, white and a segmented meter. Every figure has its place.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/gauge-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/gauge-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/gauge-webui.zip">WebUI</a></td>
 </tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/grove.webp" alt="Grove: login page and main window, light and dark"><br><b>Grove</b><br>Soft sage, warm porcelain and a little sun-baked clay.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/grove-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/grove-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/grove-webui.zip">WebUI</a></td>
+</tr>
 </table>
 
 ### One of a kind
