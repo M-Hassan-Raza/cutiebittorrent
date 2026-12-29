@@ -1,0 +1,74 @@
+{# The same hill after bedtime. The moon behind them does the lighting; one is still up. #}
+{% set night = c.base | mix(c.window, 0.4) %}
+{% set moon = c.text | mix(c.queued, 0.18) %}
+{% set lamp = c.queued | mix(c.accent, 0.25) %}
+{% macro mochi(x, y, size, fill, awake=false) %}
+<g transform="translate({{ x }} {{ y }}) scale({{ size }})">
+    <ellipse cx="-22" cy="6" rx="142" ry="15" fill="{{ c.base }}" opacity="0.55"/>
+    <path d="M-110 0C-122-74-66-128 0-128S122-74 110 0C106 10-106 10-110 0Z" fill="{{ fill }}"/>
+    <path d="M-110 0C-122-74-66-128 0-128S122-74 110 0C106 10-106 10-110 0Z" fill="url(#dusk)"/>
+    {# Moonlight along the edge that faces it, and powder that catches it. #}
+    <path d="M4-128C68-127 120-74 110-2C108-66 66-112 4-128Z" fill="{{ moon }}" opacity="0.62"/>
+    <path d="M-30-118C10-128 66-112 88-64C62-94 18-110-30-118Z" fill="{{ moon }}" opacity="0.2"/>
+    <g fill="{{ moon }}" opacity="0.5"><circle cx="-12" cy="-108" r="2.4"/><circle cx="14" cy="-101" r="1.8"/><circle cx="40" cy="-96" r="2.6"/><circle cx="62" cy="-76" r="1.8"/><circle cx="-40" cy="-98" r="1.7"/></g>
+    <g fill="{{ c.accent | mix(fill, 0.45) }}"><ellipse cx="-46" cy="-40" rx="12" ry="7"/><ellipse cx="46" cy="-40" rx="12" ry="7"/></g>
+    {% if awake %}
+    <g fill="{{ c.base }}"><circle cx="-26" cy="-54" r="7"/><circle cx="26" cy="-54" r="7"/></g>
+    <g fill="{{ c.text }}"><circle cx="-23.5" cy="-56.5" r="2.4"/><circle cx="28.5" cy="-56.5" r="2.4"/></g>
+    <ellipse cx="0" cy="-42" rx="4" ry="4.6" fill="{{ c.base }}"/>
+    {% else %}
+    <path d="M-35-54Q-26-46-17-54M17-54Q26-46 35-54M-6-42Q0-37 6-42" fill="none" stroke="{{ c.base }}" stroke-width="4" stroke-linecap="round"/>
+    {% endif %}
+</g>
+{% endmacro %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+<defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{{ night }}"/><stop offset="0.72" stop-color="{{ c.select | mix(c.window, 0.45) }}"/></linearGradient>
+    <radialGradient id="halo"><stop offset="0.3" stop-color="{{ c.accent | mix(moon, 0.35) }}" stop-opacity="0.42"/><stop offset="0.55" stop-color="{{ c.accent }}" stop-opacity="0.15"/><stop offset="1" stop-color="{{ c.accent }}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="face" cx="0.42" cy="0.4"><stop offset="0.4" stop-color="{{ moon }}"/><stop offset="1" stop-color="{{ moon | mix(c.accent, 0.28) }}"/></radialGradient>
+    <linearGradient id="dusk" x1="0.85" y1="0" x2="0.2" y2="1"><stop offset="0.15" stop-color="{{ c.base }}" stop-opacity="0"/><stop offset="1" stop-color="{{ c.base }}" stop-opacity="0.62"/></linearGradient>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="800" y1="0" x2="1600" y2="0"><stop stop-color="{{ moon }}" stop-opacity="0"/><stop offset="0.45" stop-color="{{ moon }}" stop-opacity="0.42"/><stop offset="1" stop-color="{{ moon }}" stop-opacity="0.12"/></linearGradient>
+    <linearGradient id="cheek"><stop stop-color="{{ lamp }}" stop-opacity="0.85"/><stop offset="0.4" stop-color="{{ lamp }}" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="{{ lamp }}" stop-opacity="0.6"/><stop offset="0.4" stop-color="{{ lamp }}" stop-opacity="0.16"/><stop offset="1" stop-color="{{ lamp }}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{{ lamp | mix(c.accent, 0.4) }}"/><stop offset="0.6" stop-color="{{ lamp | mix(c.text, 0.55) }}"/><stop offset="1" stop-color="{{ lamp }}"/></linearGradient>
+{% for name, near, far in [("h1", 0.7, 0.84), ("h2", 0.6, 0.8), ("h3", 0.66, 0.88)] %}
+    <linearGradient id="{{ name }}" x1="0.74" y1="0" x2="0.5" y2="1"><stop stop-color="{{ c.accent2 | mix(c.window, near) }}"/><stop offset="1" stop-color="{{ c.accent2 | mix(c.base, far) }}"/></linearGradient>
+{% endfor %}
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<g fill="{{ c.text }}">
+{% for x, y, r, o in [(140, 120, 3.4, 0.9), (310, 260, 2, 0.6), (460, 90, 2.6, 0.8), (640, 210, 1.8, 0.5), (820, 80, 3, 0.8), (1450, 110, 2.6, 0.7), (1520, 380, 2, 0.5), (90, 400, 2.2, 0.5), (560, 330, 2.2, 0.5), (250, 470, 1.8, 0.4), (220, 60, 1.6, 0.5), (380, 180, 1.5, 0.6), (720, 130, 1.5, 0.6), (900, 230, 1.8, 0.5), (60, 230, 1.7, 0.6), (1350, 60, 1.6, 0.5), (1560, 220, 1.8, 0.6), (430, 390, 1.4, 0.4), (980, 60, 1.5, 0.5), (540, 40, 1.4, 0.5)] %}
+    <circle cx="{{ x }}" cy="{{ y }}" r="{{ r }}" opacity="{{ o }}"/>
+{% endfor %}
+</g>
+<circle cx="1180" cy="250" r="370" fill="url(#halo)"/>
+<circle cx="1180" cy="250" r="118" fill="url(#face)"/>
+<g fill="{{ moon | mix(c.accent, 0.4) }}" opacity="0.4"><ellipse cx="1140" cy="216" rx="25" ry="19"/><ellipse cx="1216" cy="262" rx="33" ry="25"/><ellipse cx="1152" cy="302" rx="16" ry="12"/><circle cx="1212" cy="190" r="9"/><circle cx="1112" cy="262" r="8"/></g>
+{# Thin cloud, lit from behind where it crosses the moon. #}
+<g fill="{{ c.select | mix(c.accent, 0.2) }}"><path d="M940 322C1000 296 1050 318 1096 308S1210 290 1262 312S1390 306 1440 330C1360 344 1240 334 1160 342S1000 344 940 322Z" opacity="0.78"/><path d="M210 214C270 196 330 212 384 206S480 206 520 222C440 234 300 234 210 214Z" opacity="0.36"/></g>
+<path d="M0 640C260 520 520 560 800 620S1330 680 1600 540V900H0Z" fill="url(#h1)"/>
+<path d="M800 620C1080 680 1330 680 1600 540" fill="none" stroke="url(#edge)" stroke-width="5"/>
+<path d="M0 740C300 640 640 700 900 730S1380 740 1600 660V900H0Z" fill="url(#h2)"/>
+<path d="M900 730C1160 760 1380 740 1600 660" fill="none" stroke="url(#edge)" stroke-width="5"/>
+<path d="M0 820C360 750 760 790 1040 810S1440 810 1600 770V900H0Z" fill="url(#h3)"/>
+<g fill="none" stroke="{{ c.accent2 | mix(c.window, 0.42) }}" stroke-width="3" stroke-linecap="round" opacity="0.8">
+{% for x, y in [(60, 818), (440, 794), (560, 806), (905, 822), (1040, 836), (1130, 828), (1510, 806), (380, 852), (980, 868), (1200, 866)] %}
+    <path d="M{{ x }} {{ y }}q-2-12-9-17m9 17q1-14 3-21m-3 21q4-10 11-14"/>
+{% endfor %}
+</g>
+{# The lantern stands left of the one that is awake, and warms the grass and that cheek. #}
+<ellipse cx="570" cy="828" rx="210" ry="38" fill="url(#glow)"/>
+{{ mochi(260, 772, 1.05, c.accent | mix(c.select, 0.5)) }}
+{{ mochi(1330, 800, 1.2, c.accent2 | mix(c.window, 0.36)) }}
+{{ mochi(740, 836, 0.72, c.text | mix(c.select, 0.26), awake=true) }}
+<path d="M-110 0C-122-74-66-128 0-128S122-74 110 0C106 10-106 10-110 0Z" transform="translate(740 836) scale(0.72)" fill="url(#cheek)"/>
+<path d="M568 836V690Q568 676 582 676H592" fill="none" stroke="{{ c.line | mix(c.base, 0.3) }}" stroke-width="7" stroke-linecap="round"/>
+<circle cx="592" cy="738" r="150" fill="url(#glow)"/>
+<path d="M592 676V696" stroke="{{ c.base }}" stroke-width="3"/>
+<rect x="566" y="700" width="52" height="68" rx="23" fill="url(#paper)"/>
+<path d="M568 718H616M566 734H618M568 750H616" stroke="{{ c.accent }}" stroke-width="1.6" opacity="0.5"/>
+<path d="M578 697H606M578 770H606" stroke="{{ c.base }}" stroke-width="6" stroke-linecap="round"/>
+{% for x, y, r in [(846, 726, 3.4), (892, 778, 2.8), (804, 690, 2.6), (944, 712, 3), (460, 700, 2.8), (1080, 752, 2.6), (1170, 706, 3), (120, 690, 2.4)] %}
+<circle cx="{{ x }}" cy="{{ y }}" r="{{ r * 7 }}" fill="url(#glow)"/><circle cx="{{ x }}" cy="{{ y }}" r="{{ r }}" fill="{{ lamp | mix(c.text, 0.6) }}"/>
+{% endfor %}
+</svg>

@@ -6,18 +6,21 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageColor, ImageFilter
 
 from cutie.render import mix
-from cutie.theme import Theme
+from cutie.theme import Mode, Theme
 
 # The share of the picture an area must fill. A text field on a full window is about this much.
 SMALLEST = 0.003
 # Shadows and soft edges shift a colour by a few steps out of 255.
 TOLERANCE = 6
+PAIR = re.compile(r"light-dark\(((?:[^(),]|\([^)]*\))+),\s*((?:[^(),]|\([^)]*\))+)\)")
 SAMPLE = 4  # look at every fourth pixel: areas are larger than that
 
 
-def colours_of(theme: Theme, stylesheet: str) -> frozenset[tuple[int, int, int]]:
-    """Every opaque colour a theme uses: its palette, and the mixes in its stylesheet."""
-    c = theme.palette
+def colours_of(theme: Theme, mode: Mode, stylesheet: str) -> frozenset[tuple[int, int, int]]:
+    """Every opaque colour a theme uses in a mode: its palette, and its stylesheet's mixes."""
+    # What belongs to the other mode counts as foreign: it is what would flash at people.
+    stylesheet = PAIR.sub(rf"\{1 if mode == 'light' else 2}", stylesheet)
+    c = theme.palette(mode)
     palette = c.model_dump().values()
     named = {*palette, *re.findall(r"#[0-9A-Fa-f]{6}\b", stylesheet)}
     # The bar of downloaded pieces is too narrow for all of them, so qBittorrent blends the two.

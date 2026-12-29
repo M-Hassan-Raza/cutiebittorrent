@@ -1,8 +1,16 @@
 /* Login. The page holds only a heading, the logo and a form, so the scene does the talking. */
 
+{% for mode in MODES %}
+@media (prefers-color-scheme: {{ mode }}) {
+    :root {
+        --scene: url("scene-{{ mode }}.svg?v={{ theme.slug }}");
+    }
+}
+
+{% endfor %}
 body:has(#loginform) {
     align-items: center;
-    background: var(--window) url("scene.svg?v={{ theme.slug }}") center bottom / cover no-repeat fixed;
+    background: var(--window) var(--scene) center bottom / cover no-repeat fixed;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -11,7 +19,7 @@ body:has(#loginform) {
 
 body:has(#loginform) #main {
     align-items: center;
-    background-color: {{ c.window }}E6;
+    background-color: color-mix(in srgb, var(--window) 90%, transparent);
     border: 1px solid {{ c.outline | mix(c.window, 0.4) }};
     border-radius: {{ [look.radius, 14] | min }}px;
     box-shadow: 0 24px 64px var(--shadow);

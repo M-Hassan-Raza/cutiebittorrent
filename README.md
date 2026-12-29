@@ -14,7 +14,7 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/mochi.webp" alt="Mochi in the qBittorrent WebUI"><br><b>Mochi</b><br>Warm cream, strawberry and matcha, with every corner rounded off.<br><b>Download:</b> <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi.qbtheme">Desktop app</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-webui.zip">WebUI</a></td>
+<td width="50%" valign="top"><img src="docs/mochi.webp" alt="Mochi in the qBittorrent WebUI"><br><b>Mochi</b><br>Warm cream, strawberry and matcha, with every corner rounded off.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-webui.zip">WebUI</a></td>
 <td width="50%" valign="top"><img src="docs/mochi-login.webp" alt="Mochi's login page, with three smiling mochi on green hills"><br>And this is what it does to your login page.</td>
 </tr>
 </table>
@@ -32,14 +32,14 @@ No coding, about two minutes. First, how do you open qBittorrent?
 
 Works with qBittorrent 4.6 and newer, on Windows, macOS and Linux.
 
-1. Under the theme you like, click **Desktop app**. You get one small file, such as `mochi.qbtheme`. Move it somewhere it can stay, like your Documents folder. You don't need to open it.
+1. Under the theme you like, click **light** or **dark** next to **Desktop app**. You get one small file, such as `mochi-dark.qbtheme`. Move it somewhere it can stay, like your Documents folder. You don't need to open it.
 2. In qBittorrent, click **Tools**, then **Preferences**. On a Mac, click **qBittorrent**, then **Preferences** or **Settings**.
 3. Now follow the numbers:
 
    ![qBittorrent's Preferences window with four spots marked](docs/install-desktop.webp)
 
    1. Click **Behavior**.
-   2. Set **Color scheme** to **Light** for Mochi. No such setting? Skip this one.
+   2. Set **Color scheme** to **Light** or **Dark**, the same as your file. No such setting? Skip this one.
    3. Tick **Use custom UI Theme**.
    4. Click the folder button and choose the file you downloaded.
 
