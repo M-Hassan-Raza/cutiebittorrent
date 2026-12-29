@@ -1,0 +1,111 @@
+/* Gridline: black glass. Light runs along the edges of what is active, and everything else is quiet. */
+
+:root {
+    --glow: {{ c.accent | alpha(0.302) }};
+}
+
+/* The horizon, between the controls and the list. */
+#mochaToolbar, .mochaTitlebar {
+    background:
+        linear-gradient(90deg, transparent, {{ c.accent | mix(c.window, 0.4) }}, transparent) bottom / 100% 1px no-repeat,
+        linear-gradient(transparent 68%, {{ c.accent | alpha(0.051) }}), var(--window);
+}
+
+.tab-menu li.selected a {
+    background:
+        linear-gradient(90deg, transparent, var(--accent) 25% 75%, transparent) bottom / 100% 1.5px no-repeat,
+        radial-gradient(60% 90% at bottom, var(--glow), transparent) no-repeat;
+    border-color: transparent;
+}
+
+ul.filterList li.selectedFilter > :is(a, span.link),
+ul.filterList li.selectedFilter > :is(a, span.link):hover {
+    background-color: var(--hover);
+    box-shadow: inset 0 0 0 1px {{ c.accent | mix(c.window, 0.5) }};
+}
+
+:is(input, textarea, select):not([type="checkbox"], [type="radio"], [type="range"]):focus {
+    box-shadow: 0 0 10px var(--glow);
+}
+
+.mocha,
+body:has(#loginform) #main {
+    border-color: {{ c.accent | mix(c.window, 0.4) }};
+    box-shadow:
+        0 0 36px {{ c.accent | alpha(0.18) }},
+        0 16px 48px var(--shadow);
+}
+
+/* Bars are glass tubes, lit along the edges. The number inside stays on dark ground. */
+{{ ".progressbar_wrapper" if line in ("5.0", "5.1") else "progress-bar" }} {
+    --tube: color-mix(in srgb, var(--bar, var(--progress)), var(--base) 60%);
+    --bar-fill: linear-gradient(
+        var(--bar, var(--progress)) 0 1.5px,
+        var(--tube) 1.5px calc(100% - 1.5px),
+        var(--bar, var(--progress)) calc(100% - 1.5px)
+    );
+    --color-text-white: var(--text);
+}
+
+body:has(#loginform) {
+    background-size: 100% 100%;
+}
+
+body:has(#loginform) #main {
+    background:
+        linear-gradient(90deg, transparent, var(--accent), transparent) center top / 100% 2px no-repeat,
+        linear-gradient(90deg, transparent, var(--accent2), transparent) center bottom / 52% 2px no-repeat,
+        var(--base);
+    border-radius: 26px 4px;
+}
+
+#main #loginButton {
+    border-radius: 14px 3px;
+}
+
+.filterTitle,
+fieldset legend,
+fieldset.settings legend {
+    color: var(--accent);
+}
+
+.dynamicTable th.sorted {
+    color: var(--accent2);
+}
+
+fieldset,
+fieldset.settings {
+    background-color: transparent;
+    border-color: {{ c.outline | mix(c.base, 0.36) }};
+    border-radius: 15px 2px;
+}
+
+{% include "base/webui/raised.css.j2" %} {
+    background-image: linear-gradient(transparent 48%, {{ c.accent | alpha(0.071) }});
+    border-bottom-color: {{ c.accent | mix(c.window, 0.48) }};
+}
+
+/* Day racing uses polished ceramic with painted lane markings. */
+:root:not(.dark) .tab-menu li.selected a {
+    background: linear-gradient(115deg, transparent 82%, var(--accent) 82% 85%, transparent 85% 88%, var(--accent) 88%) right / 20px 100% no-repeat, var(--select);
+    color: var(--on-select);
+    border-bottom-color: var(--accent);
+}
+
+:root:not(.dark) :is(#mochaToolbar, .mochaTitlebar) {
+    background: linear-gradient(var(--base), var(--window));
+    border-bottom-color: var(--line);
+}
+
+:root:not(.dark) .mocha {
+    box-shadow: 0 10px 24px {{ c.text | alpha(0.16) }};
+}
+
+@media (prefers-color-scheme: light) {
+    body:has(#loginform) #main {
+        background:
+            repeating-linear-gradient(115deg, var(--accent) 0 6px, transparent 6px 9px) right 18px top 10px / 42px 5px no-repeat,
+            linear-gradient(var(--base), var(--window));
+        box-shadow: 0 14px 30px {{ c.text | alpha(0.2) }};
+    }
+}

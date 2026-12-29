@@ -1,0 +1,58 @@
+/* Gridline: black glass. Light runs along the edges of what is active, and everything else is quiet. */
+
+QTabBar::tab:selected, PropertiesWidget > QPushButton:pressed {
+    background-color: {{ c.hover }};
+    border-color: {{ c.accent }};
+}
+
+QTabBar::tab:right:selected {
+    border-color: {{ c.accent }};
+}
+
+QGroupBox {
+    background-color: transparent;
+    border-color: {{ c.outline | mix(c.base, 0.36) }};
+    border-top-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+/* Bars are glass tubes, lit along the edges. */
+QProgressBar::chunk {
+    background-color: {{ c.progress | mix(c.base, 0.7) }};
+    border: 1px solid {{ c.progress }};
+}
+
+QToolBar, QMenu, QDialog QPushButton:enabled:!default:!hover:!focus:!pressed:!checked {
+    border-bottom-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
+        stop: 0 {{ c.base }}, stop: 0.5 {{ c.accent }}, stop: 1 {{ c.base }});
+}
+
+QGroupBox::title:enabled, TransferListFiltersWidget QCheckBox:enabled {
+    color: {{ c.accent }};
+}
+
+QHeaderView::section:hover {
+    color: {{ c.accent2 }};
+}
+
+/* Reflected light just above the powered edge. */
+{% for selector, surface in [("QToolBar", c.window), ("QMenu, QDialog QPushButton:enabled:!default:!hover:!focus:!pressed:!checked", c.raised)] %}
+{{ selector }} {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0.48 {{ surface }}, stop: 1 {{ surface | mix(c.accent, 0.07) }});
+}
+{% endfor %}
+
+{% if c == theme.light %}
+QToolBar, QMenu, QDialog QPushButton:enabled:!default:!hover:!focus:!pressed:!checked {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 {{ c.base }}, stop: 1 {{ c.window }});
+    border-bottom-color: {{ c.line }};
+}
+QTabBar::tab:selected, PropertiesWidget > QPushButton:pressed {
+    background-color: {{ c.select }};
+    color: {{ c.on_select }};
+    border-color: {{ c.line }};
+    border-bottom-color: {{ c.accent }};
+}
+{% endif %}
