@@ -54,7 +54,7 @@ def new(
 
 @app.command()
 def package(out: Out = theme.ROOT / "dist") -> None:
-    """Turn a finished build into the files of a release: one per theme, and all in one zip."""
+    """Turn a finished build into the files of a release: some per theme, and one zip per app."""
     for download in release.package(out):
         typer.echo(f"{download.name}  {download.stat().st_size / 1e6:.1f} MB")
 

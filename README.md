@@ -8,7 +8,9 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 
 ![The mascot in ten outfits](docs/outfits.svg)
 
-**[Download every theme](https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/cutiebittorrent-all-themes.zip)** · [Pick one](#themes) · [Keep it simple](#inspired-by-less) · [How to install it](#install)
+**[Pick a theme](#themes)** · [Keep it simple](#inspired-by-less) · [How to install it](#install)
+
+Can't choose? Get every theme for the [desktop app](https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/all-desktop-themes.zip) or for the [WebUI](https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/all-webui-themes.zip) (350 MB).
 
 ## Themes
 
