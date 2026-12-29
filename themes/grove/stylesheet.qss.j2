@@ -1,0 +1,26 @@
+/* Sage marks rows. A clay tint marks the active tab. */
+QTabBar::tab:selected, PropertiesWidget > QPushButton:pressed {
+    background-color: {{ c.window | mix(c.accent, 0.15) }};
+    color: {{ c.text }};
+}
+
+QPushButton, QLineEdit, QComboBox, QAbstractSpinBox {
+    border-radius: 11px;
+}
+
+TransferListFiltersWidget QAbstractItemView::item, QListWidget#tabSelection::item {
+    border-radius: 11px;
+}
+
+QGroupBox {
+    background-color: {{ c.base }};
+    border-color: transparent;
+}
+
+QGroupBox::title, TransferListFiltersWidget QCheckBox {
+    color: {{ c.accent2 }};
+}
+
+QHeaderView::section {
+    border-right-color: transparent;
+}
