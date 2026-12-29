@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <radialGradient id="lamp" cx="0" cy="0" r=".8">
+    <stop stop-color="{{ c.accent | mix(c.select, 0.78) }}"/>
+    <stop offset=".5" stop-color="{{ c.raised }}"/>
+    <stop offset="1" stop-color="{{ c.base }}"/>
+  </radialGradient>
+  <linearGradient id="crease" x1=".5" y1=".5" x2="1" y2="1">
+    <stop stop-color="{{ c.muted }}"/>
+    <stop offset="1" stop-color="{{ c.select }}"/>
+  </linearGradient>
+  <path fill="url(#lamp)" d="M0 0h1440v900H0z"/>
+  <path fill="{{ c.window }}" d="M0 0h380L0 380z"/>
+  <path fill="{{ c.base | alpha(0.5) }}" d="M0 380L380 0l44 424z"/>
+  <path fill="url(#crease)" d="M0 380L380 0v380z"/>
+</svg>
