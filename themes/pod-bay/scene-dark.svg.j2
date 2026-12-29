@@ -1,0 +1,80 @@
+{% extends "themes/pod-bay/scene-light.svg.j2" %}
+{# On battery power in the planet's shadow. An orbital tug has come alongside. #}
+{% set gap = c.base %}
+{% set seam = c.line | mix(c.outline, 0.24) %}
+{% set space = c.base | mix(c.window, 0.2) %}
+
+{% block crop %}
+@media(max-aspect-ratio:1/1){
+ #eclipse {transform:translate(0,226px) scale(.68)}
+ #tug {transform:translate(0,-239px) rotate(-78deg) scale(.7)}
+}
+@media(max-aspect-ratio:1/1) and (max-height:700px){
+ #hatch {transform:translate(800px,450px) scale(1.3)}
+}
+{% endblock %}
+
+{% block metal %}
+<linearGradient id="alloy" x2="0" y2="1">
+ <stop stop-color="{{ c.muted }}"/><stop offset=".18" stop-color="{{ c.line }}"/>
+ <stop offset=".72" stop-color="{{ c.base }}"/><stop offset="1" stop-color="{{ c.outline }}"/>
+</linearGradient>
+<radialGradient id="amber">
+ <stop stop-color="{{ c.accent }}" stop-opacity=".84"/>
+ <stop offset=".22" stop-color="{{ c.accent }}" stop-opacity=".3"/>
+ <stop offset="1" stop-color="{{ c.accent }}" stop-opacity="0"/>
+</radialGradient>
+{% endblock %}
+
+{% block panels %}
+<radialGradient id="padding" gradientUnits="userSpaceOnUse" cx="0" cy="-100" r="995">
+ <stop offset=".41" stop-color="{{ c.base }}"/><stop offset=".56" stop-color="{{ c.raised }}"/>
+ <stop offset=".84" stop-color="{{ c.window }}"/><stop offset="1" stop-color="{{ c.base }}"/>
+</radialGradient>
+<linearGradient id="wall" x2="0" y2="1">
+ <stop stop-color="{{ c.raised }}"/><stop offset=".33" stop-color="{{ c.base }}"/>
+ <stop offset=".89" stop-color="{{ c.raised }}"/><stop offset="1" stop-color="{{ c.accent | mix(c.base, 0.83) }}"/>
+</linearGradient>
+<linearGradient id="bezel" x2="0" y2="1">
+ <stop stop-color="{{ c.base }}"/><stop offset="1" stop-color="{{ c.outline }}"/>
+</linearGradient>
+<radialGradient id="corona">
+ <stop offset=".44" stop-color="{{ c.text }}"/><stop offset=".5" stop-color="{{ c.accent2 }}"/>
+ <stop offset=".57" stop-color="{{ c.accent2 }}" stop-opacity=".36"/><stop offset="1" stop-color="{{ c.accent2 }}" stop-opacity="0"/>
+</radialGradient>
+<pattern id="cells" width="7" height="6" patternUnits="userSpaceOnUse">
+ <path fill="{{ c.icon | mix(c.base, 0.74) }}" stroke="{{ c.outline }}" stroke-width=".7" d="M0 0h7v6H0Z"/>
+</pattern>
+{% endblock %}
+
+{% block power %}
+<g id="strip">
+ <ellipse cy="281" cx="349" rx="122" ry="117" fill="url(#amber)"/>
+ <path d="M374 204v52l-51 51" fill="none" stroke="{{ c.accent }}" stroke-width="6"/>
+ <path d="M374 204v52l-51 51" fill="none" stroke="{{ c.text }}" stroke-width="2"/>
+ <path stroke="{{ c.accent }}" stroke-width="3" d="M454-190v126M454 64v126M685-107v214"/>
+ <ellipse cx="528" cy="-80" rx="60" ry="33" fill="url(#amber)"/>
+</g>
+<use href="#strip" transform="scale(-1 1)"/>
+{% endblock %}
+
+{% block orbit %}
+<g id="eclipse" transform="translate(-186 29)">
+ <circle r="222" fill="url(#corona)"/>
+ <circle r="106" fill="{{ space }}"/>
+ <path stroke="{{ c.text }}" stroke-width="3" d="M-64-85a106 106 0 0 1 152 25" fill="none"/>
+ <circle cx="-36" cy="-100" r="54" fill="url(#amber)"/>
+ <path fill="{{ c.queued }}" d="M-36-131l3 28 61 3-61 2-3 20-3-20-56-2 56-3Z"/>
+ <path fill="{{ c.text }}" d="M-36-112l3 10 29 2-29 1-3 8-3-8-28-1 28-2Z"/>
+</g>
+<g id="tug" transform="translate(224 -6)rotate(17)">
+ <path stroke="{{ c.outline }}" stroke-width="6" d="M0-89V80M-24 0h53"/>
+ <path fill="url(#cells)" stroke="{{ c.icon }}" d="M-19-96h38v67h-38ZM-19 29h38v67h-38Z"/>
+ <path stroke="{{ c.accent2 }}" d="M-19-96v67M-19 29v67M-18-62h36M-18 63h36"/>
+ <path d="M-22-6l8-8h31l6 9V5l-6 8h-31l-8-7Z" fill="url(#alloy)" stroke="{{ c.muted }}"/>
+ <path stroke="{{ c.text }}" stroke-width="4" d="M-16-10h28m-14-3v24"/>
+ <path stroke="{{ c.accent }}" stroke-width="3" d="M18 1h9M-16-87h4"/>
+ <path fill="{{ c.icon }}" d="M-19-24q-19 10-26-10l11 3-2-7 4 6Z"/>
+ <path stroke="{{ c.icon }}" d="M-31-22l16 15"/>
+</g>
+{% endblock %}
