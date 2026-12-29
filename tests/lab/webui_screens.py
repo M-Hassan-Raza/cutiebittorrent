@@ -171,8 +171,8 @@ def _files_of_folder(page: Page) -> None:
 
 
 def _filters(page: Page) -> None:
-    page.locator("#trackerFilterList").scroll_into_view_if_needed()
-    page.locator("#trackerFilterList li").last.scroll_into_view_if_needed()
+    # The list itself stays, while qBittorrent may replace its entries at any moment.
+    page.locator("#trackerFilterList").evaluate("list => list.scrollIntoView({block: 'end'})")
     page.wait_for_timeout(SETTLE)
 
 
