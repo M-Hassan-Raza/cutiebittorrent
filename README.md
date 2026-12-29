@@ -14,6 +14,23 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 
 <!-- themes: uv run cutie readme -->
 
+### Inspired by less
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/folio.webp" alt="Folio: login page and main window, light and dark"><br><b>Folio</b><br>Book paper, walnut ink and a fine line of vermilion.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/folio-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/folio-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/folio-webui.zip">WebUI</a></td>
+<td width="50%" valign="top"><img src="docs/gauge.webp" alt="Gauge: login page and main window, light and dark"><br><b>Gauge</b><br>Black, white and a segmented meter. Every figure has its place.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/gauge-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/gauge-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/gauge-webui.zip">WebUI</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/grove.webp" alt="Grove: login page and main window, light and dark"><br><b>Grove</b><br>Soft sage, warm porcelain and a little sun-baked clay.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/grove-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/grove-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/grove-webui.zip">WebUI</a></td>
+<td width="50%" valign="top"><img src="docs/iris.webp" alt="Iris: login page and main window, light and dark"><br><b>Iris</b><br>A sliver of violet on pearl by day and true black after dark.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/iris-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/iris-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/iris-webui.zip">WebUI</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/relay.webp" alt="Relay: login page and main window, light and dark"><br><b>Relay</b><br>Quiet greys and a single stroke of cobalt for the work in progress.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/relay-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/relay-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/relay-webui.zip">WebUI</a></td>
+<td width="50%" valign="top"><img src="docs/sund.webp" alt="Sund: login page and main window, light and dark"><br><b>Sund</b><br>Sea glass and mist, with soft tabs and a low sun over the strait.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/sund-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/sund-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/sund-webui.zip">WebUI</a></td>
+</tr>
+</table>
+
 ### Inspired by Mad Max
 
 <table>
@@ -59,22 +76,6 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/scrap-mob.webp" alt="Scrap Mob: login page and main window, light and dark"><br><b>Scrap Mob</b><br>Acid green paint, yellow checks and a scrapyard on caterpillar tracks.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/scrap-mob-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/scrap-mob-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/scrap-mob-webui.zip">WebUI</a></td>
-</tr>
-</table>
-
-### Inspired by less
-
-<table>
-<tr>
-<td width="50%" valign="top"><img src="docs/folio.webp" alt="Folio: login page and main window, light and dark"><br><b>Folio</b><br>Book paper, walnut ink and a fine line of vermilion.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/folio-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/folio-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/folio-webui.zip">WebUI</a></td>
-<td width="50%" valign="top"><img src="docs/gauge.webp" alt="Gauge: login page and main window, light and dark"><br><b>Gauge</b><br>Black, white and a segmented meter. Every figure has its place.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/gauge-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/gauge-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/gauge-webui.zip">WebUI</a></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="docs/grove.webp" alt="Grove: login page and main window, light and dark"><br><b>Grove</b><br>Soft sage, warm porcelain and a little sun-baked clay.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/grove-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/grove-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/grove-webui.zip">WebUI</a></td>
-<td width="50%" valign="top"><img src="docs/iris.webp" alt="Iris: login page and main window, light and dark"><br><b>Iris</b><br>A sliver of violet on pearl by day and true black after dark.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/iris-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/iris-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/iris-webui.zip">WebUI</a></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="docs/relay.webp" alt="Relay: login page and main window, light and dark"><br><b>Relay</b><br>Quiet greys and a single stroke of cobalt for the work in progress.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/relay-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/relay-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/relay-webui.zip">WebUI</a></td>
 </tr>
 </table>
 

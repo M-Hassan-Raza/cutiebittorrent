@@ -1,0 +1,25 @@
+/* The details share the table's surface. Groups float on a wash of blue. */
+PropertiesWidget, QGroupBox {
+    background-color: {{ c.base }};
+}
+
+QGroupBox {
+    border-color: transparent;
+}
+
+QGroupBox::title, TransferListFiltersWidget QCheckBox {
+    color: {{ c.accent2 }};
+}
+
+QHeaderView::section {
+    background-color: {{ c.window | mix(c.base, 0.5) }};
+    border-right-color: transparent;
+}
+
+QHeaderView::section:hover {
+    background-color: {{ c.hover }};
+}
+
+TransferListFiltersWidget QAbstractItemView::item, QListWidget#tabSelection::item {
+    border-radius: 10px;
+}

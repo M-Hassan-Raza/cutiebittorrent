@@ -1,0 +1,46 @@
+/* Cool chrome, clear surfaces. Keep the titles on the darker blue. */
+fieldset, fieldset.settings {
+    background-color: var(--base);
+    border-color: transparent;
+}
+
+fieldset legend, fieldset.settings legend, .filterTitle {
+    color: var(--accent2);
+}
+
+.dynamicTableFixedHeaderDiv table {
+    background-color: {{ c.window | mix(c.base, 0.5) }};
+}
+
+.dynamicTable th {
+    border-right-color: transparent;
+}
+
+.dynamicTable th:hover {
+    background-color: var(--hover);
+}
+
+ul.filterList :is(a, span.link) {
+    border-radius: var(--radius);
+}
+
+body:has(#loginform) #main {
+    background-color: var(--window);
+    border-color: var(--line);
+    box-shadow: 0 20px 54px {{ c.base.dark | alpha(0.16) }};
+}
+
+/* Above the form, the strait runs into the page colour at the water's edge. */
+@media (max-aspect-ratio: 7/10) {
+    body:has(#loginform) {
+        background-size: auto 45dvh;
+        background-position: 95% top;
+    }
+}
+
+@media (max-aspect-ratio: 7/10) and (prefers-color-scheme: dark) {
+    body:has(#loginform) {
+        background-color: var(--base);
+        background-position: 5% top;
+    }
+}
