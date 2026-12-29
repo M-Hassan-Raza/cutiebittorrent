@@ -1,0 +1,71 @@
+/* Give the fixed-width figures room in narrow columns. */
+body, #desktopFooter {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.dynamicTable th, .tab-menu, .filterTitle, fieldset legend {
+    font-size: 11px;
+}
+
+.dynamicTable th {
+    color: var(--text);
+    box-shadow: inset 0 -1px var(--text);
+}
+
+.tab-menu li.selected a {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+}
+
+.tab-menu li.selected img {
+    filter: invert(1);
+}
+
+#main #logo img, .mochaTitlebar h3, img[src*="qbittorrent"] {
+    filter: grayscale(1);
+}
+
+body:has(#loginform) #main, .mocha, .contextMenu, .contextMenu li ul, #desktopNavbar li ul {
+    border-color: var(--outline);
+    box-shadow: 3px 3px var(--accent);
+}
+
+body:has(#loginform) {
+    background-color: light-dark({{ c.window.light }}, {{ c.base.dark }});
+    background-position: center;
+    background-size: auto max(100dvh, 760px);
+}
+
+body:has(#loginform) #main {
+    background-color: var(--window);
+}
+
+#modalOverlay {
+    background: {{ c.base.dark | alpha(0.35) }};
+}
+
+/* Use a pale meter so its divisions never break the figures. */
+.progressbar_wrapper, progress-bar {
+    --color-text-white: var(--text);
+    --color-background-default: var(--alt);
+    --bar-fill: repeating-linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--bar, var(--progress)) 30%, var(--base)) 0 5px,
+        var(--alt) 5px 6px
+    );
+}
+
+/* Fixed-width text is wider than the room qBittorrent leaves in its dialogs. */
+#uploadForm label {
+    font-size: 11px;
+}
+
+.combo_priority {
+    width: 100%;
+}
+
+#limitReachedActions {
+    width: 190px;
+}
