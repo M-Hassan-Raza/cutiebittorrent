@@ -1,0 +1,7 @@
+# qBittorrent's desktop app and a compiler for the probe, on the Alpine release that ships the wanted version.
+ARG ALPINE
+FROM alpine:${ALPINE}
+RUN apk add --no-cache qbittorrent qt6-qtbase-dev qt6-qtsvg g++ xvfb-run font-inter font-dejavu ttf-dejavu
+COPY fonts.conf /etc/fonts/local.conf
+RUN fc-cache -f
+ENTRYPOINT ["sh", "/probe/run.sh"]

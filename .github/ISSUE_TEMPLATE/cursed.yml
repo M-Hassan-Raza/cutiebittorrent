@@ -1,0 +1,41 @@
+name: Something looks cursed
+description: Invisible text, a surprise white box, a button that wandered off.
+labels: [bug]
+body:
+  - type: input
+    id: theme
+    attributes:
+      label: Theme
+      placeholder: Mochi v1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [Desktop app, WebUI]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: qBittorrent version
+      description: Help > About. For the WebUI, also say if it runs in Docker.
+      placeholder: 5.3.2
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Your OS, and whether it is in light or dark mode. For the WebUI, the browser too.
+      placeholder: Windows 11, dark mode
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag it in. All screenshots are assumed to contain Linux ISOs.
+    validations:
+      required: true

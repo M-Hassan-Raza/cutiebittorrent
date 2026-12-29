@@ -1,0 +1,45 @@
+/* Toolbar */
+
+#mochaToolbar {
+    background-color: var(--window);
+    margin-top: 0;
+    padding: 5px 8px;
+}
+
+.mochaToolButton {
+    border-radius: var(--radius-small);
+    transition: background-color 0.12s;
+}
+
+#mochaToolbar a:hover .mochaToolButton,
+#mochaToolbar .mochaToolButton:hover {
+    background-color: var(--hover);
+}
+
+#torrentsFilterInput,
+#torrentFilesFilterInput {
+    background-color: var(--base);
+    background-position: 6px center;
+    background-size: 15px;
+    border-color: var(--outline);
+    border-radius: var(--radius-control);
+    padding: 3px 8px 3px 27px;
+}
+
+:is(#torrentsFilterInput, #torrentFilesFilterInput):focus,
+#torrentsFilterRegexBox + label:hover {
+    border-color: var(--accent);
+}
+
+#torrentsFilterRegexBox + label,
+#torrentsFilterRegexBox:checked + label {
+    background-color: var(--base);
+    background-size: 15px;
+    border-color: var(--outline);
+    border-radius: var(--radius-control);
+}
+
+#torrentsFilterRegexBox:checked + label {
+    background-color: var(--select);
+    border-color: var(--accent);
+}

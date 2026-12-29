@@ -1,0 +1,41 @@
+/* Buttons */
+
+QPushButton {
+    background-color: {{ c.raised }};
+    color: {{ c.text }};
+    border: 1px solid {{ c.outline }};
+    border-radius: {{ [look.radius, 8] | min }}px;
+    padding: 5px 14px;
+    min-height: 16px;
+}
+
+QPushButton:hover {
+    background-color: {{ c.hover }};
+    border-color: {{ c.accent }};
+}
+
+QPushButton:pressed, QPushButton:checked {
+    background-color: {{ c.hover | mix(c.accent, 0.18) }};
+    border-color: {{ c.accent }};
+}
+
+QPushButton:focus {
+    border-color: {{ c.accent }};
+}
+
+QPushButton:default {
+    background-color: {{ c.accent }};
+    color: {{ c.on_accent }};
+    border-color: {{ c.accent }};
+}
+
+QPushButton:default:hover, QPushButton:default:pressed {
+    background-color: {{ c.accent_hover }};
+    border-color: {{ c.accent_hover }};
+}
+
+QPushButton:disabled, QPushButton:default:disabled {
+    background-color: {{ c.window | mix(c.raised, 0.5) }};
+    color: {{ c.faint }};
+    border-color: {{ c.line }};
+}

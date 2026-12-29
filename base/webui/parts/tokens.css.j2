@@ -1,0 +1,64 @@
+/* Tokens. Both of upstream's colour schemes resolve to the theme. */
+
+:root,
+:root.dark,
+:root:not(.dark) {
+    color-scheme: {{ theme.mode }};
+
+    --window: {{ c.window }};
+    --base: {{ c.base }};
+    --alt: {{ c.alt }};
+    --raised: {{ c.raised }};
+    --soft: {{ c.window | mix(c.raised, 0.5) }};
+    --line: {{ c.line }};
+    --outline: {{ c.outline }};
+    --text: {{ c.text }};
+    --muted: {{ c.muted }};
+    --faint: {{ c.faint }};
+    --accent: {{ c.accent }};
+    --accent-hover: {{ c.accent_hover }};
+    --on-accent: {{ c.on_accent }};
+    --accent2: {{ c.accent2 }};
+    --hover: {{ c.hover }};
+    --select: {{ c.select }};
+    --on-select: {{ c.on_select }};
+    --progress: {{ c.progress }};
+    --on-progress: {{ c.on_progress }};
+{% for state in ["downloading", "seeding", "stalled", "queued", "checking", "stopped", "completed", "error", "warning"] %}
+    --{{ state }}: {{ c[state] }};
+{% endfor %}
+    --track: {{ c.line | mix(c.base, 0.15) }};
+    --shadow: {{ "rgb(0 0 0 / 45%)" if theme.mode == "dark" else "rgb(40 28 20 / 18%)" }};
+    --scrim: {{ "rgb(0 0 0 / 55%)" if theme.mode == "dark" else "rgb(40 28 20 / 28%)" }};
+    --ring: {{ c.accent | mix(c.window, 0.55) }};
+    --radius: {{ look.radius }}px;
+    --radius-control: {{ [look.radius, 8] | min }}px;
+    --radius-small: {{ [look.radius, 6] | min }}px;
+    --font: "{{ theme.font.family }}", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-heading: {% if theme.heading_font %}"{{ theme.heading_font.family }}", {% endif %}var(--font);
+
+    --color-accent-blue: var(--accent);
+    --color-text-blue: var(--seeding);
+    --color-text-orange: var(--warning);
+    --color-text-red: var(--error);
+    --color-text-green: var(--completed);
+    --color-text-white: var(--on-select);
+    --color-text-disabled: var(--faint);
+    --color-text-default: var(--text);
+    --color-background-primary: var(--base);
+    --color-background-blue: var(--select);
+    --color-background-popup: var(--window);
+    --color-background-default: var(--window);
+    --color-background-hover: var(--hover);
+    --color-border-blue: var(--accent);
+    --color-border-default: var(--line);
+    --color-icon-hover: none;
+
+    & #torrentTrackersTableDiv tr {
+        --color-tracker-disabled: var(--stopped);
+        --color-tracker-not-contacted: var(--warning);
+        --color-tracker-working: var(--completed);
+        --color-tracker-updating: var(--checking);
+        --color-tracker-not-working: var(--error);
+    }
+}

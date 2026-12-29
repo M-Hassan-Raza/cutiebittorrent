@@ -1,0 +1,66 @@
+/* Panels and sidebar */
+
+#pageWrapper,
+.panel,
+.panel-header {
+    border-color: var(--line);
+}
+
+.panel-header {
+    background-color: var(--window);
+}
+
+#filtersColumn,
+#Filters_wrapper,
+#Filters {
+    background-color: var(--window);
+}
+
+#transferList,
+#properties,
+#propertiesPanel {
+    background-color: var(--base);
+}
+
+.columnHandle {
+    background-color: var(--window);
+    border-color: var(--line);
+}
+
+.horizontalHandle {
+    background-color: var(--window);
+}
+
+:is(.columnHandle, .horizontalHandle):hover {
+    background-color: var(--hover);
+}
+
+.filterTitle {
+    color: var(--muted);
+    padding: 8px 0 4px 6px;
+}
+
+.filterTitle:hover {
+    color: var(--text);
+}
+
+ul.filterList {
+    padding: 0 6px;
+}
+
+{% set link = "a" if line == "5.0" else "span.link" %}
+ul.filterList {{ link }} {
+    border-radius: var(--radius-small);
+    color: var(--text);
+    padding: 4px 8px;
+}
+
+ul.filterList li > {{ link }}:hover {
+    background-color: var(--hover);
+}
+
+ul.filterList li.selectedFilter > {{ link }},
+ul.filterList li.selectedFilter > {{ link }}:hover {
+    background-color: var(--select);
+    color: var(--on-select);
+}

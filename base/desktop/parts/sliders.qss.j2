@@ -1,0 +1,32 @@
+/* Sliders */
+
+QSlider::groove:horizontal {
+    background-color: {{ c.line }};
+    height: 4px;
+    border-radius: 2px;
+}
+
+QSlider::sub-page:horizontal {
+    background-color: {{ c.accent }};
+    border-radius: 2px;
+}
+
+QSlider::sub-page:horizontal:disabled {
+    background-color: {{ c.faint }};
+}
+
+QSlider::handle:horizontal {
+    background-color: {{ c.accent }};
+    border: 2px solid {{ c.window }};
+    width: 12px;
+    margin: -6px 0;
+    border-radius: {{ 8 if look.radius > 2 else look.radius }}px;
+}
+
+QSlider::handle:horizontal:hover {
+    background-color: {{ c.accent_hover }};
+}
+
+QSlider::handle:horizontal:disabled {
+    background-color: {{ c.faint }};
+}
