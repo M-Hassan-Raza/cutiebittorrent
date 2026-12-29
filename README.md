@@ -49,6 +49,9 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 <td width="50%" valign="top"><img src="docs/black-sun.webp" alt="Black Sun: login page and main window, light and dark"><br><b>Black Sun</b><br>Carbon, bone and silver. Heavy type and ranks of square lights under an eclipse.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/black-sun-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/black-sun-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/black-sun-webui.zip">WebUI</a></td>
 <td width="50%" valign="top"><img src="docs/deep-desert.webp" alt="Deep Desert: login page and main window, light and dark"><br><b>Deep Desert</b><br>Indigo shadow, cinnamon sand and copper sparks. A tremor beneath the dunes.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/deep-desert-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/deep-desert-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/deep-desert-webui.zip">WebUI</a></td>
 </tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/spice.webp" alt="Spice: login page and main window, light and dark"><br><b>Spice</b><br>The cobalt crossing, from sunlit dunes to the fires of a night camp.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/spice-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/spice-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/spice-webui.zip">WebUI</a></td>
+</tr>
 </table>
 
 ### One of a kind
