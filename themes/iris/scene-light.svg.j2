@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <linearGradient id="glass">
+    <stop stop-color="{{ c.select }}"/>
+    <stop offset=".09" stop-color="{{ c.hover }}"/>
+    <stop offset="1" stop-color="{{ c.base }}"/>
+  </linearGradient>
+  <path fill="{{ c.window }}" d="M0 0h1440v900H0z"/>
+  <g transform="skewX(-32)">
+    <path fill="url(#glass)" d="M844 0h580v900H844z"/>
+    <path fill="{{ c.base }}" d="M835 0h8v900h-8z"/>
+    <path fill="{{ c.accent | mix(c.base, 0.54) }}" d="M843 0h2v900h-2z"/>
+  </g>
+</svg>

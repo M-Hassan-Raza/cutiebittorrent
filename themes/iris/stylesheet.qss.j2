@@ -1,0 +1,29 @@
+/* Keep the workspace flat. Lift dialogs, menus and controls off it. */
+QGroupBox {
+    background-color: transparent;
+    border-color: transparent;
+    border-top-color: {{ c.line }};
+    border-radius: 0;
+}
+
+QHeaderView::section {
+    border-right-color: transparent;
+}
+
+QTabBar::tab:selected, PropertiesWidget > QPushButton:pressed {
+    background-color: {{ c.select }};
+    border-color: {{ c.select }};
+    color: {{ c.on_select }};
+}
+
+TransferListFiltersWidget QCheckBox, QGroupBox::title {
+    color: {{ c.muted }};
+}
+
+QProgressBar, QProgressBar::chunk {
+    border-radius: 2px;
+}
+
+QDialog, QDialog QStackedWidget {
+    background-color: {{ c.window | mix(c.raised, 0.5) }};
+}
