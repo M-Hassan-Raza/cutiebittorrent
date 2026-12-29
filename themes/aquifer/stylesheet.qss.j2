@@ -1,0 +1,33 @@
+/* Aquifer: stone frames, and bars full of cold water with the light on top. */
+
+{% set light, deep = (c.on_select, c.select) if c == theme.dark else (c.on_accent, c.on_select) %}
+{% macro water(colour) %}
+qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, stop: 0 {{ colour | mix(light, 0.42) }}, stop: 0.2 {{ colour | mix(light, 0.24) }},
+        stop: 0.32 {{ colour }}, stop: 1 {{ colour | mix(deep, 0.18) }})
+{%- endmacro %}
+QProgressBar::chunk:enabled {
+    background-color: {{ water(c.progress) }};
+}
+
+{% macro stone(top, foot) %}
+qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, stop: 0 {{ top }}, stop: 0.6 {{ foot }}, stop: 1 {{ foot }})
+{%- endmacro %}
+QHeaderView::section {
+    background-color: {{ stone(c.window | mix(c.raised, 0.55), c.window) }};
+}
+
+QHeaderView::section:hover {
+    background-color: {{ c.hover }};
+}
+
+QGroupBox {
+    background-color: {{ stone(c.window | mix(c.raised, 0.75), c.window | mix(c.raised, 0.4)) }};
+}
+
+QGroupBox QGroupBox {
+    background-color: transparent;
+}
+
+QTabBar::tab:selected {
+    background-color: {{ stone(c.select | mix(c.raised, 0.5), c.select) }};
+}
