@@ -41,6 +41,9 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/empyrean.webp" alt="Empyrean: login page and main window, light and dark"><br><b>Empyrean</b><br>A violet squall, a bubble of still water and a ship riding the edge of dawn.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/empyrean-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/empyrean-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/empyrean-webui.zip">WebUI</a></td>
+<td width="50%" valign="top"><img src="docs/gridline.webp" alt="Gridline: login page and main window, light and dark"><br><b>Gridline</b><br>The ice-blue circuit under a white sky or in OLED black.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/gridline-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/gridline-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/gridline-webui.zip">WebUI</a></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="docs/mochi.webp" alt="Mochi: login page and main window, light and dark"><br><b>Mochi</b><br>Warm cream, strawberry and matcha, with every corner rounded off.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-webui.zip">WebUI</a></td>
 </tr>
 </table>
