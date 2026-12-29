@@ -1,0 +1,204 @@
+{# A lit grid of black glass under low cloud. Monoliths stand on it, and far off a beam goes up. #}
+{% set dark, light = (c.base, c.accent) if c == theme.dark else (c.icon, c.accent) %}
+{# Everything recedes to one point, (800, 560). #}
+{% macro toward(x, share) %}{{ (800 + (x - 800) * share) | round | int }}{% endmacro %}
+{% macro down(y, share) %}{{ (560 + (y - 560) * share) | round | int }}{% endmacro %}
+
+{# A block with its front to us and one side to the beam. `foot` is where the front meets the floor,
+   `depth` how far back the side goes, `seams` how far up the lit joints are, from 0 to 1. #}
+{% macro block(left, right, top, foot, depth, line, seams) %}
+{% set edge = right if left < 800 else left %}
+{% set inner, back, rise = toward(edge, depth), down(foot, depth), down(top, depth) %}
+<g fill="none" stroke="{{ light }}" stroke-width="{{ line }}">
+<path stroke="url(#sink)" d="M{{ edge }} {{ foot }}V900M{{ inner }} {{ back }}V900"/>
+<path fill="url(#front)" stroke="none" d="M{{ left }} {{ foot }}V{{ top }}H{{ right }}V{{ foot }}z"/>
+<path fill="url(#side)" stroke="none" d="M{{ edge }} {{ foot }}V{{ top }}L{{ inner }} {{ rise }}V{{ back }}z"/>
+<path fill="url(#vents)" opacity=".19" stroke="none" d="M{{ left }} {{ foot }}V{{ top }}H{{ right }}V{{ foot }}z"/>
+<path opacity=".45" d="M{{ left }} {{ top }}H{{ right }}{% for seam in seams %}{% set y = (foot + (top - foot) * seam) | round | int %}M{{ edge }} {{ y }}L{{ inner }} {{ down(y, depth) }}{% endfor %}M{{ edge }} {{ foot }}L{{ inner }} {{ back }}"/>
+<path d="M{{ edge }} {{ foot }}V{{ top }}L{{ inner }} {{ rise }}V{{ back }}"/>
+</g>
+{% endmacro %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<style>
+#gate {transform:translate(302px,42px) scale(.74)}
+@media(min-aspect-ratio:2/1){
+    #gate {transform:translate(391px,110px) scale(.67)}
+    #race {transform:translate(56px,-5px) scale(.93)}
+}
+@media(max-aspect-ratio:1/1){
+    #gate {transform:translate(220px,-12px) scale(.5)}
+    #race {transform:translate(465px,456px) scale(.42)}
+}
+@media(max-aspect-ratio:1/1) and (max-height:700px){
+    #race {transform:translate(480px,514px) scale(.4)}
+    #gate {transform:translate(494px,-9px) scale(.26)}
+}
+</style>
+<defs>
+{% block halo %}
+<radialGradient id="corona">
+ <stop offset=".45" stop-color="{{ dark }}" stop-opacity="0"/>
+ <stop offset=".596" stop-color="{{ light }}" stop-opacity=".72"/>
+ <stop offset=".66" stop-color="{{ light }}" stop-opacity=".25"/>
+ <stop offset="1" stop-color="{{ light }}" stop-opacity="0"/>
+</radialGradient>
+{% endblock %}
+<pattern id="vents" patternUnits="userSpaceOnUse" width="44" height="116">
+ <path stroke="{{ c.line }}" d="M8 0v116M11 0v116M20 0v116M0 12h44M0 81h12M11 55h33"/>
+ <path stroke="{{ light }}" stroke-width="2" d="M12 28h5m3 0h4M7 48v22M35 80v6"/>
+</pattern>
+<g id="spire">
+ <path fill="{{ dark }}" stroke="{{ light }}" stroke-width=".7" d="M0 0v-156l11-12h6v-74h2v76l5 5v38h8V0"/>
+ <path stroke="{{ light }}" stroke-dasharray="1 4 2 10" stroke-width="14" d="M12-142V0"/>
+ <path stroke="{{ light }}" d="M25-99V0"/>
+</g>
+{# Skimmers. The belly, canopy, two outriggers and a stripe of light are mirrored in the track. #}
+<g id="racer">
+ <path fill="{{ dark }}" stroke="currentColor" d="M-152-18l40-27 68 3 52-27 53 1 66 38 51 15-20 17H-96Z"/>
+ <path fill="{{ c.line }}" d="M-119-33l88-4 86-25 36 21-98 23Z"/>
+ <path fill="url(#side)" d="M-78-30l89-37h44l50 33-52-10z"/>
+ <path d="M-56-39l65-28h45l53 34-48-28H20Z" fill="currentColor"/>
+ <path d="M-140-26l66-4 70 16 158-2-87 7H-50ZM-68-21l-54-21 10-3 55 20z" fill="currentColor"/>
+ <path fill="{{ c.on_select }}" d="M-132-24l58-3 37 8-37-5zM59-14l94-2-82 4z"/>
+ <path d="M-81 0h188l-42 6H-40z" fill="currentColor"/>
+ <path stroke="{{ c.muted }}" stroke-width="4" stroke-dasharray="3 5" d="M-59-8h44"/>
+</g>
+{% block city %}
+<linearGradient id="front" x2="0" y2="1">
+<stop stop-color="{{ c.raised }}"/>
+<stop offset=".8" stop-color="{{ dark }}"/>
+</linearGradient>
+<linearGradient id="side" x2="0" y2="1">
+<stop stop-color="{{ c.line | mix(dark, 0.4) }}"/>
+<stop offset=".68" stop-color="{{ c.line | mix(light, 0.08) }}"/>
+<stop offset="1" stop-color="{{ c.line }}"/>
+</linearGradient>
+{% endblock %}
+<linearGradient id="sink" gradientUnits="userSpaceOnUse" y1="600" x2="0" y2="960">
+<stop stop-color="{{ light }}" stop-opacity=".5"/>
+<stop offset="1" stop-color="{{ light }}" stop-opacity="0"/>
+</linearGradient>
+{% block sky %}
+<radialGradient id="glow">
+<stop stop-color="{{ light }}" stop-opacity=".55"/>
+<stop offset=".35" stop-color="{{ light }}" stop-opacity=".2"/>
+<stop offset="1" stop-color="{{ light }}" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="beam">
+<stop stop-color="{{ light }}" stop-opacity="0"/>
+<stop offset=".5" stop-color="{{ light }}" stop-opacity=".55"/>
+<stop offset="1" stop-color="{{ light }}" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="grid" gradientUnits="userSpaceOnUse" cx="800" cy="590" r="850" gradientTransform="matrix(1 0 0 .5 0 295)">
+<stop stop-color="{{ light }}" stop-opacity=".85"/>
+<stop offset=".5" stop-color="{{ light }}" stop-opacity=".36"/>
+<stop offset="1" stop-color="{{ light }}" stop-opacity=".07"/>
+</radialGradient>
+{# Each bank of cloud is lit where the beam passes nearest. #}
+{% for y, strength in [(420, 0.62), (330, 0.7), (235, 0.76), (140, 0.83), (55, 0.9)] %}
+<radialGradient id="cloud{{ loop.index }}" gradientUnits="userSpaceOnUse" cx="800" cy="0" r="1" gradientTransform="matrix({{ 420 + loop.index * 110 }} 0 0 {{ 70 + loop.index * 16 }} {{ -800 * (419 + loop.index * 110) }} {{ y + 26 }})">
+<stop stop-color="{{ light | mix(dark, strength) }}"/>
+<stop offset="1" stop-color="{{ dark }}"/>
+</radialGradient>
+{% endfor %}
+</defs>
+<path fill="{{ dark }}" d="M0 0h1600v900H0z"/>
+<ellipse cx="800" cy="560" rx="860" ry="190" fill="url(#glow)"/>
+{# The cloud deck, from the far banks near the horizon to the one overhead. #}
+{# Their undersides rise and fall in steps that repeat too rarely to notice. #}
+{% set widths, falls = [130, 60, 96, 40, 150, 74, 110, 52], [14, -8, 20, -26, 9, -13, 22, -18] %}
+{% for y, size in [(420, 0.42), (330, 0.62), (235, 0.9), (140, 1.3), (55, 1.9)] %}
+{% set bank = loop.index %}
+<path fill="url(#cloud{{ bank }})" d="M0 0H1700V{{ y }}
+{%- for i in range((1700 / 88 / size) | int) %}
+{% set width = (widths[(i + bank * 3) % 8] * size) | round | int %}
+{% set fall = (falls[(i + bank * 5) % 8] * size) | round | int %}
+c-{{ width // 2 }} 0-{{ width // 2 }} {{ fall }}-{{ width }} {{ fall }}
+{%- endfor %}
+H0V0z"/>
+{% endfor %}
+<path fill="url(#beam)" d="M690 0h220v560H690z" opacity=".4"/>
+<path fill="url(#beam)" d="M776 0h48v560h-48z"/>
+<path fill="{{ c.on_select }}" d="M798.5 0h3v560h-3z"/>
+{# The flywheel rises between the towers. #}
+<g id="gate">
+ <g transform="translate(1172 322)rotate(-24)" fill="none" stroke="{{ light }}">
+  <circle r="393" fill="url(#corona)" stroke="none"/>
+  <circle r="254" stroke-dasharray="55 3 21 2" opacity=".5"/>
+  <circle r="249" stroke-dasharray="1 4" stroke-width="6"/>
+  <circle r="236" stroke="{{ c.on_select }}" stroke-width="4"/>
+  <circle r="221" stroke-width="18" stroke-dasharray="180 4 63 24" opacity=".42"/>
+  <circle r="212" stroke-width="3" stroke-dasharray="53 24 72 17" stroke="{{ c.accent2 }}"/>
+  <circle r="201" stroke-width="4" stroke-dasharray="1 11" opacity=".7"/>
+  <circle r="194" stroke-dasharray="305 102" opacity=".5"/>
+  <path stroke-width="5" d="M-197-121a231 231 0 0 1 348-54M208 98a230 230 0 0 1-149 125"/>
+ </g>
+ <ellipse cx="1302" cy="125" rx="180" ry="5" fill="url(#glow)"/>
+ <circle cx="1302" cy="125" r="65" fill="url(#glow)"/>
+</g>
+<g opacity=".64">
+{% endblock %}
+{% for x, h in [(339,1.43),(534,1.5),(601,0.72),(991,0.66),(1031,0.94),(1091,0.82),(1220,1.18)] %}
+ <use href="#spire" transform="translate({{ x }} 560)scale({{ h }})"/>
+{% endfor %}
+</g>
+{# The far edge of the city. #}
+<path fill="{{ dark }}" stroke="{{ light }}" stroke-opacity=".35" d="M250 575v-36h46v-34h38v20h52v-46h26v46h40v14h34v-58h30v30h44v-14h22v36h60v-10h40v14h60v10H880v-22h40v-24h34v40h50v-54h20v30h56v-52h34v64h48v-36h30v18h54v-40h40v58h60V575z"/>
+{% block road %}
+<path fill="{{ dark }}" d="M0 560h1600v340H0z"/>
+<ellipse cx="800" cy="560" rx="700" ry="60" fill="url(#glow)" opacity=".7"/>
+{% endblock %}
+<g fill="none" stroke="url(#grid)" stroke-width="1.3">
+<path d="{% for x in range(-2320, 3921, 160) %}M{{ toward(x, 0.04) }} 574L{{ x }} 900{% endfor %}"/>
+<path d="{% for depth in [1.13, 1.3, 1.52, 1.82, 2.25, 2.85, 3.8, 5.4, 8.4, 14] %}M0 {{ (560 + 340 / depth) | round | int }}.5h1600{% endfor %}"/>
+</g>
+{% block center %}
+<path fill="url(#beam)" d="M782 560h36l70 340H712z" opacity=".5"/>
+{% endblock %}
+{{ block(976, 1044, 440, 622, 0.84, 1, [0.5]) }}
+{{ block(548, 590, 360, 632, 0.83, 1, [0.3, 0.7]) }}
+{{ block(1120, 1200, 424, 668, 0.8, 1.5, [0.35, 0.4]) }}
+{# The one warm light. #}
+<path stroke="{{ c.accent2 }}" stroke-width="2" d="M1120 453L1056 474"/>
+{{ block(372, 466, 190, 661, 0.8, 1.5, [0.25, 0.62, 0.66]) }}
+{{ block(1360, 1640, 36, 720, 0.76, 2, [0.2, 0.56, 0.6, 0.64]) }}
+{{ block(-20, 226, -30, 747, 0.78, 2, [0.16, 0.2, 0.52, 0.74]) }}
+{% block action %}
+<g id="race">
+ <g fill="none">
+  {% for id, colour, path in [
+    ("near", light, "M-102 847C344 784 402 759 618 761S859 769 971 775"),
+    ("far", c.accent2, "M1710 829C1317 735 1202 661 954 690S619 718 541 720")
+  ] %}
+  <g stroke="{{ colour }}">
+   <defs>
+    <path id="trail{{ loop.index }}" d="{{ path }}"/>
+    <radialGradient id="wake{{ id }}">
+     <stop stop-color="{{ colour }}" stop-opacity=".54"/>
+     <stop offset="1" stop-color="{{ colour }}" stop-opacity="0"/>
+    </radialGradient>
+   </defs>
+   <use href="#trail{{ loop.index }}" stroke-width="54" opacity=".09"/>
+   <use href="#trail{{ loop.index }}" stroke-width="34" opacity=".15"/>
+   <use href="#trail{{ loop.index }}" stroke-width="11" transform="translate(0 {{ 60 if loop.first else 39 }})" opacity=".13"/>
+   <use href="#trail{{ loop.index }}" stroke-width="21" opacity=".3"/>
+   <use href="#trail{{ loop.index }}" stroke-width="8"/>
+   <use href="#trail{{ loop.index }}" stroke="{{ c.on_select }}" stroke-width="2"/>
+   <use href="#trail{{ loop.index }}" transform="translate(0 -13)" stroke-width="2"/>
+   <use href="#trail{{ loop.index }}" transform="translate(0 11)"/>
+  </g>
+  {% endfor %}
+ </g>
+ {% for id,x,y,scale,colour in [("far",460,732,-0.62,c.accent2),("near",1100,793,1,c.accent)] %}
+ <g color="{{ colour }}" transform="translate({{ x }} {{ y }})scale({{ scale }} {{ scale|abs }})">
+  <ellipse cy="15" rx="242" ry="43" fill="url(#wake{{ id }})"/>
+  <use href="#racer" transform="translate(0 24)scale(1 -.92)" opacity=".22"/>
+  <ellipse cy="13" rx="175" ry="4" fill="currentColor" opacity=".54"/>
+  <use href="#racer"/>
+  <path fill="currentColor" d="M-154-16l297-1 55 4-66 1-212-2z" opacity=".8"/>
+  <path stroke="currentColor" stroke-width="2" d="M-200-42l42 12m-34 11h25m-6 5h6m-38 12 41-6m-26 17 31-13m-102 3 42-4m62-35 22 11M3-78h49m-66 0h7"/>
+ </g>
+ {% endfor %}
+</g>
+{% endblock %}
+</svg>

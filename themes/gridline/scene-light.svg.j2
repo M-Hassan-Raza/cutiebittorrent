@@ -1,0 +1,105 @@
+{% extends "themes/gridline/scene-dark.svg.j2" %}
+
+{% block halo %}
+<linearGradient id="day" x2="0" y2="1">
+ <stop stop-color="{{ c.accent | mix(c.select, 0.57) }}"/>
+ <stop offset=".74" stop-color="{{ c.hover }}"/>
+ <stop offset="1" stop-color="{{ c.base }}"/>
+</linearGradient>
+<linearGradient id="track" x2="0" y2="1">
+ <stop stop-color="{{ c.select }}"/><stop offset=".21" stop-color="{{ c.raised }}"/>
+ <stop offset="1" stop-color="{{ c.line }}"/>
+</linearGradient>
+<linearGradient id="iris" x2=".3" y2="1">
+ <stop stop-color="{{ c.base }}"/><stop offset=".65" stop-color="{{ c.accent2 | mix(c.base, 0.44) }}"/>
+ <stop offset="1" stop-color="{{ c.accent2 }}"/>
+</linearGradient>
+{% endblock %}
+
+{% block city %}
+<linearGradient id="front" x2=".2" y2="1">
+ <stop stop-color="{{ c.select }}"/>
+ <stop offset=".57" stop-color="{{ c.raised }}"/>
+ <stop offset="1" stop-color="{{ c.line }}"/>
+</linearGradient>
+<linearGradient id="side" x2="0" y2="1">
+ <stop stop-color="{{ c.accent_hover }}"/>
+ <stop offset=".43" stop-color="{{ c.accent | mix(c.select, 0.32) }}"/>
+ <stop offset=".44" stop-color="{{ c.accent | mix(c.select, 0.23) }}"/>
+ <stop offset="1" stop-color="{{ c.select }}"/>
+</linearGradient>
+{% endblock %}
+
+{% block sky %}
+<linearGradient id="grid" x2="0" y2="1">
+ <stop stop-color="{{ c.base }}"/><stop offset="1" stop-color="{{ c.accent }}" stop-opacity=".48"/>
+</linearGradient>
+<g id="jet">
+ <path fill="{{ c.base }}" d="M-520-4H-9v3ZM-610 10-8 2v2Z"/>
+ <path fill="{{ c.text }}" d="M-18-5l14 2 20-1 17 4-21 2-23 7 7-7-9 1Z"/>
+ <path fill="{{ c.accent2 }}" d="M-15-7l6-1 14 7h-14Z"/>
+</g>
+</defs>
+<path fill="url(#day)" d="M0 0h1600v566H0Z"/>
+<path fill="{{ c.base }}" opacity=".58" d="M0 246 698 169 554 199l-40 1-55 16-144 3ZM528 135 923 73 711 118ZM913 344l422-74-48 23-162 14Z"/>
+{# The clouds have lifted. A flypast opens the circuit. #}
+<g id="gate">
+ <g transform="translate(1172 322)rotate(-24)" fill="none" stroke="{{ c.base }}">
+  <circle r="248" stroke-width="3"/>
+  <circle r="236" stroke-dasharray="2 6" stroke-width="12" stroke="{{ c.accent }}"/>
+  <circle r="215" stroke-width="17" stroke-dasharray="174 6 30 15"/>
+  <circle r="195" stroke-width="4" stroke="{{ c.accent2 }}" stroke-dasharray="52 8 200 62"/>
+  <circle r="180" fill="url(#iris)"/>
+  <path stroke-width="14" d="M-171 60h343m-330 26h317m-297 28h277m-252 26h226"/>
+  <circle r="185" stroke="{{ c.base }}" stroke-width="2" stroke-dasharray="4 21"/>
+ </g>
+</g>
+<g transform="translate(490 93)rotate(-13)">
+ <use href="#jet"/>
+ <use href="#jet" transform="translate(-70 -34)scale(.78)"/>
+ <use href="#jet" transform="translate(-108 37)scale(.86)"/>
+</g>
+<g opacity=".4">
+{% endblock %}
+
+{% block road %}
+<path fill="url(#track)" d="M0 560h1600v340H0z"/>
+<path fill="{{ c.accent2 }}" d="M756 586 286 900H149L747 586ZM844 586 1314 900h137L853 586Z" opacity=".23"/>
+{% endblock %}
+
+{% block center %}
+{# The first skimmer has just cleared the chequered line. #}
+<style>
+@media(max-aspect-ratio:1/1) {
+ #race {transform:translate(560px,533px) scale(.3)}
+}
+@media(max-aspect-ratio:1/1) and (max-height:700px) {
+ #race {transform:translate(560px,587px) scale(.3)}
+}
+</style>
+<g opacity=".8">
+  <path fill="{{ c.base }}" d="M800 560 747 900H853Z"/>
+  {% for a,b in [(40,42),(42,45),(45,49),(49,54),(54,60),(60,67),(67,76),(76,88),(88,104),(104,115),(115,128),(128,144),(144,165),(165,193),(193,232),(232,290),(290,388),(388,510)] %}
+  <path fill="{{ c.text }}" d="M800 {{ 560+a }}h{{ (a*0.15*loop.cycle(1,-1))|round|int }}L{{ (800+b*0.15*loop.cycle(1,-1))|round|int }} {{ 560+b }}H800Z"/>
+  {% endfor %}
+ </g>
+{% endblock %}
+
+{% block action %}
+<g id="race">
+ <path fill="{{ c.base }}" d="M0 718h507L0 725ZM0 736h334L0 739ZM1600 836H799l801-11Z"/>
+ {% for x,y,size,paint in [(321,755,0.91,c.accent),(1210,814,1.23,c.accent2)] %}
+ <g transform="translate({{ x }} {{ y }})scale({{ size }})" color="{{ paint }}">
+  <path fill="{{ c.text }}" opacity=".28" d="M-206 18h322l-64 14h-174Z"/>
+  <path fill="{{ c.text }}" opacity=".42" d="M-146 15h267l-40 6H-119Z"/>
+  <path fill="currentColor" d="M-450-12l378-13v9ZM-300-32l205-8v4Z"/>
+  <use href="#racer"/>
+  <path fill="{{ c.base }}" d="M-152-18l39-26 74 5-43 4-34 14 73 12h109l112-6-18 10H-104Z"/>
+  <path fill="currentColor" d="M-156-17l51-6 42 12H98l-20 7H-77Zm207-4 64-14 53 16Z"/>
+  <path stroke="{{ c.base }}" stroke-width="4" d="M69-20l12-8m-2 8 12-8M-35-43 10-67h39"/>
+  <path fill="{{ c.text }}" d="M-149-20l-24-40 20 2 41 32Z"/>
+  <path stroke="currentColor" stroke-width="4" d="M-171-57h26M-174-48h20"/>
+ </g>
+ {% endfor %}
+</g>
+{% endblock %}
