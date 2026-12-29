@@ -4,6 +4,8 @@ This project follows [Semantic Versioning](https://semver.org/), and this file f
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-29
+
 ### Added
 
 - Mochi, for the desktop app and the WebUI, in light and dark.
@@ -37,3 +39,6 @@ This project follows [Semantic Versioning](https://semver.org/), and this file f
 - The WebUI themes follow your system, or the color scheme you pick in the options.
 - Desktop app support for qBittorrent 4.6 and newer.
 - WebUI support for qBittorrent 5.0, 5.1, 5.2 and 5.3, with every language qBittorrent has.
+
+[Unreleased]: https://github.com/M-Hassan-Raza/cutiebittorrent/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/M-Hassan-Raza/cutiebittorrent/releases/tag/v1.0.0
