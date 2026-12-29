@@ -43,7 +43,7 @@ def test_no_coloured_side_bars(sheet: Path):
 @pytest.mark.parametrize("slug", slugs())
 def test_login_scene_is_only_a_picture(slug: str):
     """It is shown before login, so it must not run anything or call anyone."""
-    scene = render(f"{slug}/scene.svg.j2", load(slug))
+    scene = render(f"themes/{slug}/scene.svg.j2", load(slug))
     assert len(scene) <= SCENE_LIMIT
     found = re.findall(
         r"<script|<foreignObject|\bon\w+=|javascript:|@import|(?:href|src)=[\"'](?!#)|url\([\"']?(?!#)",
