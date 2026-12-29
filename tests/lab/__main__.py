@@ -22,10 +22,10 @@ from cutie.sources import LATEST, QBITTORRENT
 from cutie.theme import MODES, Mode, Theme, load, slugs
 from tests.lab import desktop as desktop_app
 from tests.lab import lab
-from tests.lab.sheet import contact_sheet
+from tests.lab.sheet import cover
 from tests.lab.shoot import Walk, login, walk
 from tests.lab.stray import colours_of, stray
-from tests.lab.webui_screens import SCREENS, open_app
+from tests.lab.webui_screens import DEVICES, SCREENS, open_app
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, pretty_exceptions_enable=False)
 BUILT = lab.ROOT / "dist"
@@ -214,28 +214,28 @@ def _report(problems: dict[str, list[str]]) -> None:
 
 
 @app.command()
-def gallery(theme: list[str] = typer.Argument(None)) -> None:  # noqa: B008
-    """Photograph the main window of every theme in both modes, and put them on one sheet."""
+def gallery(theme: Annotated[list[str] | None, typer.Argument(help="Default: all")] = None) -> None:
+    """Make the README's picture of a theme: docs/<slug>.webp."""
     lab.need_swarm()
-    out = SHOTS / "gallery"
-    out.mkdir(parents=True, exist_ok=True)
-    shots = []
+    shots = SHOTS / "gallery"
+    shots.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="chrome")
         for slug in theme or slugs():
             built = webui.build(load(slug), LATEST, BUILT / "webui" / slug / LATEST)
-            with lab.web_client(LATEST, built) as url:
-                for mode in MODES:
-                    page = browser.new_page(
-                        viewport={"width": 1360, "height": 820},
-                        device_scale_factor=2,
-                        color_scheme=mode,
-                    )
-                    open_app(page, url)
-                    shots.append(out / f"{slug}-{mode}.png")
-                    page.screenshot(path=shots[-1])
-                    page.close()
-    typer.echo(contact_sheet(shots, out / "all.png", columns=2, width=1200))
+            taken = []
+            for name in ("login", "main"):
+                with lab.web_client(LATEST, built, login=name == "login") as url:
+                    for mode in MODES:
+                        page = browser.new_page(**DEVICES["desktop"], color_scheme=mode)
+                        if name == "main":
+                            open_app(page, url)
+                        else:
+                            page.goto(url, wait_until="networkidle")
+                        taken.append(shots / f"{slug}-{name}-{mode}.png")
+                        page.screenshot(path=taken[-1])
+                        page.close()
+            typer.echo(cover(taken, lab.ROOT / "docs" / f"{slug}.webp"))
 
 
 if __name__ == "__main__":

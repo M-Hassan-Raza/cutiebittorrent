@@ -8,6 +8,8 @@ qBittorrent themes for the desktop app and the WebUI. Read `CONTRIBUTING.md` fir
 uv run cutie new <slug> --like mochi       # start a theme
 uv run python -m tests.lab try <slug>      # a person can look at it live
 uv run python -m tests.lab web <slug> --line 5.3 --screen settings-downloads   # pictures for you
+uv run python -m tests.lab gallery <slug>  # its picture for the README
+uv run cutie readme                        # its place in the README
 uv run python -m tests.lab check <slug>    # everything a pull request must pass
 ```
 
@@ -15,7 +17,7 @@ Pictures land in `tests/shots/`. Open them and look before you say it is done. `
 
 ## Rules
 
-- A new theme changes only `themes/<slug>/`. If something shared is wrong, fix it in `base/` for every theme, not with an exception in yours.
+- A new theme changes only `themes/<slug>/`, its picture in `docs/` and its place in the README, and both of those have a command. If something shared is wrong, fix it in `base/` for every theme, not with an exception in yours.
 - One theme per pull request.
 - Every theme has a light and a dark side, each designed by itself: own palette, own scene, own light. Never an inversion.
 - Every colour is a palette colour (`{{ c.accent }}`), a mix of two (`{{ c.accent | mix(c.window, 0.7) }}`), or a fainter one (`{{ c.accent | alpha(0.2) }}`).
