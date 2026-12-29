@@ -1,0 +1,132 @@
+{# A whirlpool in the heavens. All of the spirals and wakes are still, including on high DPI displays. #}
+{% set day = c == theme.light %}
+{% set void, indigo, iris, pink, ice, pearl = (c.text, c.muted, c.accent, c.accent2, c.seeding, c.raised) if day else (c.base, c.select, c.stalled, c.downloading, c.accent2, c.on_select) %}
+{% set surf = c.raised if day else ice %}
+{% set hull = c.text if day else c.base %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="sky" cx=".74" cy=".4" r=".79">
+{% block sky %}
+<stop stop-color="{{ pearl }}"/><stop offset=".16" stop-color="{{ pink }}"/><stop offset=".38" stop-color="{{ c.select | mix(pink, 0.3) }}"/><stop offset=".68" stop-color="{{ c.raised }}"/><stop offset="1" stop-color="{{ void }}"/>
+{% endblock %}
+</radialGradient>
+<linearGradient id="deep" x1=".2" y1="0" x2=".3" y2="1">
+<stop stop-color="{{ c.checking }}"/><stop offset=".32" stop-color="{{ indigo }}"/><stop offset="1" stop-color="{{ void }}"/>
+</linearGradient>
+<linearGradient id="crest" x1=".8" y1="0" x2=".7" y2=".64">
+<stop stop-color="{{ surf }}"/><stop offset=".26" stop-color="{{ ice | mix(c.checking, 0.49) }}"/><stop offset=".72" stop-color="{{ indigo }}"/><stop offset="1" stop-color="{{ void }}"/>
+</linearGradient>
+<linearGradient id="tide">
+<stop stop-color="{{ pink }}"/><stop offset=".54" stop-color="{{ iris }}"/><stop offset="1" stop-color="{{ surf }}"/>
+</linearGradient>
+<radialGradient id="glint"><stop stop-color="{{ pearl }}"/><stop offset=".19" stop-color="{{ surf }}" stop-opacity=".93"/><stop offset="1" stop-color="{{ surf }}" stop-opacity="0"/></radialGradient>
+<g id="spark"><circle r="48" fill="url(#glint)"/><path d="M0-40L3-3L21 0L3 3L0 40L-3 3L-21 0L-3-3Z" fill="{{ pearl }}"/></g>
+<path id="dust" stroke="{{ pearl }}" stroke-width="2.5" stroke-linecap="round" d="M0 51h1m52-7h1m96 77h1m12-93h.1m113-13h2m21 95h1m42-39h1m159 28h1m31-67h1m20 10h1m-312 44h1m-73 70h1m290-35h1m46 91h2m57-53h1m-513 23h2"/>
+<g id="shard">
+<path d="M0-58L26 6L0 49L-19-4Z" fill="{{ void }}" stroke="{{ pearl }}"/>
+<path d="M0-58L26 6L0 0L-19-4ZM0 49L26 6L0 0Z" fill="url(#tide)"/>
+</g>
+<g id="soul">
+<ellipse rx="55" ry="88" fill="url(#glint)" opacity=".65"/>
+<path d="M-4 14C-37-28 31-44 14-84C43-26-5-35 14-7Q27 17 0 35L6 13L-7 25Q-31 11-21-37Q-19 0-4 14" fill="{{ surf }}"/>
+<path d="M-9 1L-2 6L-4 14ZM10 0L2 6L2 13Z" fill="{{ indigo }}"/>
+</g>
+<g id="spire">
+<path d="M-17 0V-50L-11-53L-9-88L-4-80L0-148L5-76L13-92L15-54L21-50V0" fill="{{ hull }}"/>
+<path d="M1-144L6-66L12-81L14-49H-14L1-58M16-47V0H20V-50" fill="{{ iris }}"/>
+<path d="M-8-34H13M-8-26H13M-8-18H13" stroke="{{ surf }}" stroke-width="4" stroke-dasharray="2 3"/>
+</g>
+</defs>
+<rect width="1600" height="960" fill="url(#sky)"/>
+<use href="#dust" x="17" y="8"/><use href="#dust" x="607" y="44"/><use href="#dust" x="1013" y="495"/><use href="#dust" x="233" y="266"/>
+<use href="#spark" transform="translate(442 140) scale(.41)"/><use href="#spark" transform="translate(90 83) scale(.63)"/>
+{% block skyward %}
+{# Each successive arm turns back through the previous one. #}
+<g transform="translate(1228 334) rotate(-23)">
+<path id="whorl" d="M-20 108C194 122 321-132 163-280C283-216 317-102 307-12C386-143 323-351 138-425C586-333 386 186 82 168L188 132Q68 159-20 108" fill="url(#deep)"/>
+<use href="#whorl" transform="rotate(135) scale(1.3)"/>
+<use href="#whorl" transform="rotate(247) scale(.82)"/>
+<path d="M-146-96C-55-236 184-222 207-25C177-105 74-187-60-134L22-149Q-92-143-146-96M-383 174C-436-9-320-166-121-178Q-393-124-383 174" fill="{{ pink }}"/>
+<path d="M-392-114Q-199-310-52-198Q-222-270-392-114M14 149C284 153 414-159 216-349C456-162 290 190 14 149M-128-23C-76-121 17-136 131-58Q-28-116-128-23" fill="{{ ice }}"/>
+<ellipse rx="163" ry="113" fill="url(#glint)"/>
+<path d="M-273 33C-177 3-89-154 77-70Q156-33 250-47Q176-31 114 31C-21 158-139 6-273 33" fill="{{ void }}"/>
+<path d="M-191 15Q-22-111 159-31Q51 91-79 36Z" fill="url(#tide)"/>
+<ellipse rx="81" ry="74" fill="{{ pink }}" stroke="{{ pearl }}" stroke-width="3"/>
+<ellipse rx="60" ry="67" fill="{{ void }}" stroke="{{ ice }}" stroke-width="8"/>
+<path d="M0-93Q-41 2 0 88Q31-2 0-93" fill="{{ pearl }}"/>
+<circle r="68" stroke="{{ pearl }}" fill="none" stroke-width="8" stroke-dasharray="1 8"/>
+<circle r="96" stroke="{{ pearl }}" fill="none" stroke-width="2" stroke-dasharray="24 5 2 6"/>
+<path d="M-398-83Q-267-269-110-212M-449-62Q-337-215-210-240M76 162Q339 118 312-153M88 174Q327 151 330-126M-272-16Q-123-174 87-98" stroke="url(#tide)" stroke-width="3" fill="none"/>
+<path d="M-263 9Q-87-152 45-96M112 55Q-55 187-205 49M194 51C353-128 193-300 61-282" stroke="{{ pearl }}" stroke-width="3" fill="none"/>
+<use href="#spark" x="-42" y="-42"/>
+</g>
+<path d="M1161 384L1069 501L1089 497L986 646L1022 631L909 782L1009 654L975 672L1078 510L1056 521ZM1512 0L1458 89L1479 83L1350 264L1465 97L1442 105Z" fill="{{ pearl }}"/>
+<path d="M1074 509L1068 560L1120 622L1103 614L1115 667M1427 149L1527 127L1600 55" stroke="{{ ice }}" fill="none" stroke-width="3"/>
+<path d="M1098 93L1026 73L1006 32L974 38L903-13M983 42L956 59L923 47L896 63M1431 146L1510 189L1542 232L1570 215L1600 279M1041 569L1007 579L976 558L948 603M1502 185L1527 221L1515 265L1541 293" stroke="{{ pink }}" stroke-width="3" fill="none"/>
+<use href="#spark" transform="translate(1071 503) scale(.55)"/>
+<use href="#spark" transform="translate(1456 92) scale(.4)"/>
+<use href="#shard" transform="translate(1498 514) rotate(39)"/><use href="#shard" transform="translate(1055 103) rotate(-63) scale(.48)"/>
+{% endblock %}
+{# A folded triangular arch rising out of the sea. #}
+<g transform="translate(231 35) rotate(14) scale(.8)" opacity=".62" stroke="{{ surf }}" stroke-width="2">
+<path d="M-86 378L143 0H202L421 378L392 425H-58Z M37 351H320L180 110Z" fill="{{ void }}" fill-rule="evenodd"/>
+<path d="M-86 378L143 0H202L-13 378Z" fill="{{ indigo }}"/>
+<path d="M-13 378L171 55L344 351H282L170 164L62 351H392L421 378Z" fill="url(#tide)"/>
+<path d="M-58 425L-86 378H421L392 425Z" fill="{{ void }}"/>
+<path d="M202 0L421 378L344 351L171 55ZM-58 425L-86 378L143 0H202Z" fill="{{ indigo }}"/>
+<path d="M-50 363L146 37M71 399H390M223 81L373 340" fill="none" stroke-dasharray="1 6" stroke-width="9"/>
+</g>
+<use href="#shard" transform="translate(277 253) rotate(17) scale(1.13)"/>
+<use href="#shard" transform="translate(523 305) rotate(-28) scale(.61)"/>
+<use href="#spark" transform="translate(342 63) scale(.82)"/>
+<path d="M0 493Q245 689 469 568T845 577T1324 610Q1551 495 1600 411V960H0" fill="url(#deep)"/>
+{% block tide %}
+<path d="M0 609Q225 715 453 609T862 630Q1289 779 1600 462V960H0" fill="url(#crest)"/>
+<path d="M743 696C1109 811 1128 518 1273 544Q1185 567 1201 632Q1329 475 1490 614Q1379 559 1312 691Q1492 616 1600 536V960H0V715Q302 591 743 696" fill="url(#crest)"/>
+<path d="M993 724Q1079 719 1168 615L1143 668Q1276 508 1427 578C1312 536 1202 686 1227 712Q1266 607 1361 607Q1291 618 1256 737L1386 689Q1148 848 993 724" fill="url(#tide)"/>
+<use href="#soul" transform="translate(1270 544) rotate(38) scale(.72)"/><use href="#soul" transform="translate(1437 588) rotate(61) scale(.49)"/>
+{% endblock %}
+{# Cathedral ship. The windows and drive light follow the pitch of the hull. #}
+<g transform="translate(292 {{ 512 if day else 546 }}) rotate({{ -3 if day else -12 }})">
+<ellipse cx="-170" cy="2" rx="302" ry="91" fill="url(#glint)"/>
+<path d="M-132-28L-493-12L-174-1L-368 14L-143 20L-235 36L-147 35" fill="{{ surf }}"/>
+{% block rig %}
+<path d="M-142-60L-75-214L65-38M-110-39L16-144L174-21" stroke="{{ iris }}" stroke-width="2" fill="none"/>
+{% endblock %}
+<use href="#spire" transform="translate(-118 -52) scale(.64)"/>
+<use href="#spire" transform="translate(-73 -40) scale(1.32)"/>
+<use href="#spire" transform="translate(-27 -46) scale(.82)"/>
+<use href="#spire" x="17" y="-35"/>
+<use href="#spire" transform="translate(69 -24) scale(.63)"/>
+<path d="M-193-38L-152-38L-143-70L-53-89L-40-56L43-57L59-34H125L151-17L254-56L218 17L143 58L113 54L89 79L-49 70L-136 36H-189Z" fill="{{ hull }}" stroke="{{ iris }}" stroke-width="3"/>
+<path d="M-175-34H134L79-21H-155M-172 25L166 28L135 49L-63 40M-46 58L95 61L87 68Z" fill="{{ indigo }}"/>
+<path d="M161-13L253-55L215 19L146 55Z" fill="url(#tide)"/>
+<path d="M165-5L231-38L214-21L163 4M159 13L206-10L193 11L155 38Z" fill="{{ hull }}"/>
+<path d="M-142-8H135M-108 10H125" stroke="{{ surf }}" stroke-width="8" stroke-dasharray="3 7"/>
+<path d="M-112-54H-50M-70-43H32M-130 21H80M-175-22V24M-184-24V23" stroke="{{ pink }}" stroke-width="4" stroke-dasharray="8 4"/>
+<path d="M-37 42L-27 124L-21 51L-11 83L-4 52L4 71L25 42M55 48L64 106L73 54" fill="{{ hull }}"/>
+<path d="M-182-32H-158V24H-182M-131-69H-77M-90-75H-60M26-50L19-28L-26-28M157-16L141 43M-137 31L-105 47L129 54M-164 0H148M-43 53L-27 121L-21 64" stroke="{{ iris }}" stroke-width="2" fill="none"/>
+<path d="M-123-17V20M-58-18V18M-5-17V23M68-21V26M133-15V25" stroke="{{ indigo }}" stroke-width="7"/>
+<path d="M-144-45L-133-52H-104L-99-42M57-32L79-54L98-30M99-29L109-44L123-27M-96 39L-83 82L-70 47M-56 57L-41 93V53" fill="{{ hull }}" stroke="{{ iris }}"/>
+<path d="M-186-25H-202V-15H-181M-192 14H-208V26H-186" fill="{{ surf }}"/>
+<use href="#spark" x="-191"/><use href="#spark" transform="translate(221 1) scale(.44)"/>
+</g>
+{% block wake %}
+<path d="M0 625C222 675 250 869 651 715C428 926 216 661 32 740L203 758Q64 749 0 822" fill="url(#tide)"/>
+<path d="M0 785C267 630 324 869 726 776S1341 890 1600 542V960H0" fill="url(#crest)"/>
+<path d="M0 829Q153 719 310 839Q147 750 0 908M1026 839Q1370 860 1538 671Q1428 814 1289 840L1420 832Q1239 895 1026 839" fill="url(#tide)"/>
+<path d="M-10 614C257 653 222 875 575 735M-20 581Q61 588 120 655M249 732Q368 816 553 761M246 805Q360 852 466 835M942 738Q1140 716 1189 581M1129 674Q1254 463 1423 580M1438 725Q1538 630 1600 565" stroke="{{ ice }}" stroke-width="3" fill="none"/>
+<path d="M9 815Q183 693 333 822M101 767Q239 747 378 857M992 790Q1353 863 1563 623M1372 821L1490 791L1467 789L1563 741M1200 674Q1241 491 1457 586" stroke="{{ pearl }}" stroke-width="3" fill="none" stroke-dasharray="53 7 4 8 9 11"/>
+<use href="#soul" transform="translate(1032 699) rotate(64) scale(.42)"/>
+<use href="#soul" transform="translate(1116 622) rotate(8) scale(.32)"/>
+<use href="#soul" transform="translate(185 739) rotate(-36) scale(.88)"/>
+<use href="#soul" transform="translate(90 673) rotate(-53) scale(.45)"/>
+<use href="#soul" transform="translate(1470 757) rotate(25) scale(1.23)"/>
+{% endblock %}
+<path d="M-12 845C241 727 421 1003 827 835Q584 959 353 900Q105 811-12 890M810 929Q1165 798 1212 915Q1137 819 810 929M1175 940Q1497 939 1617 724L1602 792Q1468 950 1175 940" fill="url(#tide)" opacity=".75"/>
+<g fill="none" stroke="url(#tide)" stroke-width="2">
+<path d="M0 886Q453 1050 775 884M0 896Q423 1051 756 908M-40 839C245 720 418 1034 821 860M219 899Q482 991 792 865M945 858Q1152 826 1224 908M1189 925Q1470 905 1600 707M1428 906Q1525 858 1600 772"/>
+<path d="M0 848Q243 785 409 914M995 889Q1399 1009 1590 714M1026 710Q1197 638 1511 672" stroke-dasharray="1 9" stroke-width="5"/>
+</g>
+<use href="#dust" x="901" y="702"/><use href="#dust" x="8" y="618"/>
+</svg>
