@@ -54,8 +54,8 @@ def colour_scripts(line: str, private: Path) -> None:
         path.write_text(text, encoding="utf-8")
 
 
-def follow_mode(private: Path) -> None:
-    """Give the windows that upstream forgot the mode of the page that opened them."""
+def follow_mode(line: str, private: Path) -> None:
+    """Give the windows and frames that upstream forgot the mode of the page that opened them."""
     script = (
         '<script>document.documentElement.classList.toggle("dark", '
         'window.parent.document.documentElement.classList.contains("dark"));</script>'
@@ -64,6 +64,17 @@ def follow_mode(private: Path) -> None:
         text = page.read_text(encoding="utf-8")
         if "color-scheme.js" not in text:
             page.write_text(text.replace("</head>", f"{script}</head>", 1), encoding="utf-8")
+    if line in CANVAS_ERA:
+        # RSS articles open in a frame that runs no scripts. Later lines pass it the mode like this.
+        rss = private / "views" / "rss.html"
+        text, found = re.subn(
+            r"(srcdoc = (['`])<html)(?=><head>)",
+            r'\1 class="\2 + document.documentElement.className + \2"',
+            rss.read_text(encoding="utf-8"),
+        )
+        if found != 1:
+            raise RuntimeError(f"{line} rss.html: upstream no longer builds its frame the same way")
+        rss.write_text(text, encoding="utf-8")
 
 
 def absorb_late_stylesheets(private: Path) -> str:
