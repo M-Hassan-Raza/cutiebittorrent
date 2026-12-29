@@ -1,0 +1,69 @@
+/* Night Shift: the moon catches the top edge of whatever is raised, and bars turn from teal to
+   the violet of a finished torrent as they fill. */
+
+body {
+    --shadow: light-dark({{ theme.light.text | alpha(0.2) }}, {{ theme.dark.base | alpha(0.702) }});
+}
+
+.mocha,
+body:has(#loginform) #main {
+    border-top-color: {{ c.outline | mix(c.text, 0.4) }};
+}
+
+/* These have no border to light, and their containers would clip a glow outside them. */
+.tab-menu li.selected a,
+ul.filterList li.selectedFilter > :is(a, span.link) {
+    box-shadow: inset 0 1px 0 {{ c.select | mix(c.text, 0.3) }};
+}
+
+{# Rows in any other state set a flat colour of their own in --bar. #}
+{{ ".progressbar_wrapper" if line in ("5.0", "5.1") else "progress-bar" }} {
+    --bar-fill: var(--bar, linear-gradient(90deg, var(--progress) 20%, {{ c.accent2 | mix(c.downloading, 0.35) }}));
+}
+
+body:has(#loginform) {
+    background-size: 100% 100%;
+}
+
+body:has(#loginform) #main {
+    background: radial-gradient(120% 70% at 100% 0, {{ c.select | alpha(0.98) }}, {{ c.window | alpha(0.98) }});
+    border-radius: 24px;
+    box-shadow: inset 0 1px {{ c.accent2 | alpha(0.439) }}, 0 24px 64px var(--shadow);
+}
+
+#main #loginButton {
+    background-image: linear-gradient(110deg, var(--accent), {{ c.downloading | mix(c.accent, 0.4) }});
+    border-color: transparent;
+    border-radius: 24px;
+}
+
+.filterTitle,
+fieldset legend,
+fieldset.settings legend {
+    color: {{ c.accent2 | mix(c.text, 0.32) }};
+}
+
+#mochaToolbar,
+.tab-menu li.selected a,
+ul.filterList li.selectedFilter > :is(a, span.link) {
+    background-image: linear-gradient(180deg, {{ c.downloading | alpha(0.098) }}, transparent), linear-gradient(90deg, transparent 60%, {{ c.accent2 | alpha(0.051) }});
+}
+
+.dynamicTable th.sorted {
+    color: var(--accent);
+}
+
+{% include "base/webui/raised.css.j2" %} {
+    border-top-color: {{ c.outline | mix(c.text, 0.4) }};
+    background-image: linear-gradient({{ c.downloading | alpha(0.063) }}, transparent);
+}
+
+:root:not(.dark) :is(#mochaToolbar, .mochaTitlebar) {
+    background-image: linear-gradient(115deg, var(--window), var(--raised) 60%, {{ c.queued | alpha(0.12) }});
+}
+@media (prefers-color-scheme: light) {
+    body:has(#loginform) #main {
+        background: radial-gradient(100% 72% at 100% 0, {{ c.queued | mix(c.base, 0.86) }}, var(--base));
+        box-shadow: inset 0 1px var(--base), -8px 18px 48px var(--shadow);
+    }
+}
