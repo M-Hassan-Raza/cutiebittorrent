@@ -22,23 +22,15 @@ jobs:
       - run: uv sync --locked
       - run: uv run cutie build
       - run: uv run cutie package
-      - name: Take the notes for this version from the changelog
-        run: |
-          version="${GITHUB_REF_NAME#v}"
-          awk -v heading="## [$version]" '
-            index($0, "## [") == 1 { inside = index($0, heading) == 1; next }
-            /^\[[^]]+\]: / { inside = 0 }
-            inside
-          ' CHANGELOG.md > dist/notes.md
-          grep -q '[^[:space:]]' dist/notes.md || { echo "CHANGELOG.md has no notes for $version"; exit 1; }
-      - run: sha256sum -- *.qbtheme *-webui.zip > SHA256SUMS
+      - run: uv run cutie notes "${GITHUB_REF_NAME#v}" > dist/notes.md
+      - run: sha256sum -- *.qbtheme *.zip > SHA256SUMS
         working-directory: dist
       - uses: actions/upload-artifact@v7
         with:
           name: release
           path: |
             dist/*.qbtheme
-            dist/*-webui.zip
+            dist/*.zip
             dist/SHA256SUMS
             dist/notes.md
           if-no-files-found: error
@@ -53,7 +45,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: release
-      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md ./*.qbtheme ./*-webui.zip SHA256SUMS
+      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md ./*.qbtheme ./*.zip SHA256SUMS
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
