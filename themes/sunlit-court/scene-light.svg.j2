@@ -1,0 +1,138 @@
+{# A loggia on the reservoir. The central basin reflects the fluted shafts and the sky. #}
+{% macro hall(wall, shade, edge, gold, glint, jade, leaf, water, glass) %}
+<defs>
+  <linearGradient id="column">
+    {% for x,v in [(0,shade),(0.12,edge),(0.23,shade),(0.34,wall),(0.72,glint),(0.78,wall),(1,shade)] %}
+    <stop offset="{{ x }}" stop-color="{{ v }}"/>
+    {% endfor %}
+  </linearGradient>
+  <linearGradient id="metal">
+    <stop stop-color="{{ gold }}"/><stop offset=".24" stop-color="{{ edge }}"/><stop offset=".53" stop-color="{{ glint }}"/><stop offset=".66" stop-color="{{ edge }}"/><stop offset="1" stop-color="{{ gold }}"/>
+  </linearGradient>
+  <linearGradient id="floor" x2="0" y2="1">
+    <stop stop-color="{{ shade }}"/><stop offset=".24" stop-color="{{ wall }}"/><stop offset="1" stop-color="{{ shade }}"/>
+  </linearGradient>
+  <linearGradient id="pool" x1=".32" y1="0" x2=".48" y2="1">
+    <stop stop-color="{{ glass }}"/><stop offset=".71" stop-color="{{ water }}"/><stop offset="1" stop-color="{{ jade }}"/>
+  </linearGradient>
+  <pattern id="tiles" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path fill="none" stroke="{{ edge }}" d="M0 0l20 20L40 0M0 40l20-20 20 20M14 20l6-6 6 6-6 6ZM0 8h8V0M32 0v8h8M0 32h8v8M32 40v-8h8"/>
+  </pattern>
+  <pattern id="ripples" width="311" height="46" patternUnits="userSpaceOnUse" patternTransform="skewX(53)">
+    <path fill="{{ glass }}" opacity=".47" d="M0 3l66 1-27 3ZM118 16l126-4-38 2 21 2ZM36 29l79-3-26 4ZM219 37l90-2-58 3Z"/>
+    <path fill="{{ jade }}" opacity=".62" d="M8 13l99 1-35 2ZM148 38l33-3 52 1ZM271 3l26 2-49 1ZM0 43l128-1-12 3Z"/>
+  </pattern>
+  <g id="shaft">
+    <path fill="url(#column)" d="M-45 0H45L35-474H-35Z"/>
+    <path fill="none" stroke="{{ gold }}" opacity=".58" stroke-width="3" d="M-37-34l8-405M-26-34l5-405M-13-34l3-405M1-34v-405M15-34l-3-405M29-34l-7-405M39-34l-9-405"/>
+    <path fill="{{ shade }}" d="M-61-492v-62h122v62Z"/>
+    <path fill="url(#tiles)" d="M-61-492v-62h122v62Z"/>
+    <path fill="url(#metal)" d="M-52 0v-22h104V0ZM-46-27v-9h92v9ZM-44-41v-3h88v3ZM-36-421l-16-93H52l-16 93Z"/>
+    <path fill="{{ jade }}" stroke="{{ gold }}" stroke-width="2" d="M-42-462l41 49 43-49-4 54-38 52-37-52ZM-42-52l41-31 44 31-5 6h-76Z"/>
+    <path fill="{{ edge }}" d="M0-463l12 32-12 50-12-50ZM0-78l9 18-9 11-9-11Z"/>
+    <path fill="{{ wall }}" d="M-61-492h122v12H-61ZM-56 0H56V13H-56Z"/>
+  </g>
+  <g id="dome" fill="{{ shade }}">
+    <path d="M-68 0v-151Q-84-197 0-242Q84-197 68-151V0Z"/>
+    <path fill="{{ edge }}" d="M-71-151Q-88-197-4-242l4-43 4 43q84 45 67 91Z"/>
+    <path fill="{{ gold }}" d="M-4-242q-61 45-48 91h30q-8-51 18-91M4-242q64 51 49 91h18q17-46-67-91"/>
+    <path fill="none" stroke="{{ wall }}" stroke-width="7" d="M-75-147H75M-70-131H70"/>
+    <path fill="{{ jade }}" d="M-52-31v-66q0-38 21-11v77ZM-14-34v-71q14-39 28 0v71ZM31-31v-77q21-27 21 11v66Z"/>
+  </g>
+  <g id="garden">
+    <use href="#dome" transform="translate(309 579) scale(.86)"/>
+    <use href="#dome" transform="translate(200 567) scale(.5)"/>
+    <use href="#dome" transform="translate(413 567) scale(.52)"/>
+    <path fill="{{ shade }}" d="M0 534H568v98H0Z"/>
+    <path stroke="{{ edge }}" stroke-width="7" d="M0 542H568"/>
+    <g id="tree">
+      <path fill="{{ jade }}" d="M-18 0Q-39-88 0-202Q43-82 18 0Z"/>
+      <path fill="{{ leaf }}" d="M0-194L5-45 21-52 10-90 19-80 8-120 13-116Z"/>
+    </g>
+    {% for x,y,z in [(190,608,1.1),(235,604,0.77),(389,613,0.6),(441,617,0.96),(475,615,1.3)] %}
+    <use href="#tree" transform="translate({{ x }} {{ y }}) scale({{ z }})"/>
+    {% endfor %}
+    <path fill="{{ leaf }}" d="M0 615v-63q86-87 177-4 78-18 117 19 19-54 104-31 69-65 155-47v143Z"/>
+    <path fill="{{ wall }}" d="M0 564h542v12H0ZM0 618h538v26H0Z"/>
+    <path stroke="{{ wall }}" stroke-width="44" stroke-dasharray="8 16" d="M0 597h538"/>
+  </g>
+  <g id="arcade">
+    <use href="#garden"/>
+    <path fill="{{ wall }}" d="M0 0H800V606H510V332Q510 276 468 258Q471 203 424 192Q422 147 376 140Q343 89 307 70Q272 89 237 140Q192 147 190 192Q143 203 146 258Q103 276 103 332V642H0Z"/>
+    <path fill="url(#tiles)" opacity=".52" d="M0 0H635V572H545V312Q519 166 306 32Q114 155 70 316V518H0Z"/>
+    <path fill="none" stroke="{{ gold }}" stroke-width="8" id="arch" d="M98 339Q98 276 140 255Q138 201 184 187Q191 142 233 135Q264 88 307 63Q350 88 381 135Q423 142 430 187Q476 201 474 255Q516 276 516 339"/>
+    <use href="#arch" transform="translate(-21 -37) scale(1.07)" stroke-width="2"/>
+    <path fill="{{ jade }}" d="M573 0H800V621H580V330Q647 174 573 0"/>
+    <path fill="url(#tiles)" d="M637 174Q747 299 800 302v312H628V290Z"/>
+    <path fill="none" stroke="{{ edge }}" stroke-width="5" d="M572 0Q657 183 580 330M580 0Q665 183 588 330"/>
+    <use href="#shaft" transform="translate(640 621) scale(.64)"/>
+    <use href="#shaft" transform="translate(531 647) scale(.82)"/>
+    <use href="#shaft" transform="translate(91 736) scale(1.21)"/>
+  </g>
+  <g id="frond">
+    <path fill="{{ leaf }}" d="M0 0Q48-129 172-57L127-63 144-50 97-60 113-46 76-55 83-43 55-47 65-34 44-39 52-22 34-31 37-20 21-21Z"/>
+    <path fill="{{ jade }}" d="M0 0Q55-115 172-57Q62-106 0 0Z"/>
+  </g>
+  <g id="urn">
+    {% for i in range(5) %}
+    <use href="#frond" transform="translate(0 -103) rotate({{ 42-i*40 }}) scale({{ 1-i*0.06 }})"/>
+    {% endfor %}
+    <path fill="url(#metal)" d="M-61-118H61Q53-48 14-37V-21L45-7V0H-45V-7L-14-21V-37Q-53-48-61-118Z"/>
+    <path fill="{{ jade }}" d="M-58-106H58Q48-57 0-37Q-48-57-58-106Z"/>
+    <path fill="url(#tiles)" d="M-58-106H58Q48-57 0-37Q-48-57-58-106Z"/>
+  </g>
+</defs>
+<path fill="url(#floor)" d="M0 603H1600V900H0Z"/>
+<path fill="none" stroke="{{ gold }}" d="M0 633H1600M0 680H1600M0 764H1600M0 878H1600M0 755L800 520 1600 755M0 881L800 520 1600 881"/>
+<use href="#arcade"/>
+<use href="#arcade" transform="translate(1600 0) scale(-1 1)"/>
+{# Fan vault and recessed doors at the far end of the pool. #}
+<g stroke="{{ gold }}">
+  <path fill="url(#tiles)" d="M634 0H966L800 303Z"/>
+  {% for i in range(-4,5) %}
+  <path d="M800 279L{{ 800+i*46 }} 0" stroke="{{ edge }}" stroke-width="2"/>
+  {% endfor %}
+  <path fill="{{ wall }}" stroke-width="6" d="M677 619V278Q677 177 800 116Q923 177 923 278V619Z"/>
+  <path fill="url(#tiles)" d="M688 619V278Q688 185 800 129Q912 185 912 278V619Z"/>
+  <path fill="{{ jade }}" stroke-width="5" d="M706 618V283Q706 201 800 154Q894 201 894 283V618Z"/>
+  <path fill="none" stroke="{{ edge }}" stroke-width="2" d="M714 611V285Q714 208 800 165Q886 208 886 285V611ZM800 166V614M742 228V586H858V228"/>
+  <path fill="url(#metal)" d="M794 2H806V73L819 92 800 127 781 92 794 73Z"/>
+  <path fill="{{ edge }}" d="M800 307L840 443 800 542 760 443Z"/>
+</g>
+<path fill="{{ jade }}" stroke="{{ gold }}" stroke-width="9" d="M594 639H1006L1575 917H25Z"/>
+<path fill="url(#pool)" stroke="{{ edge }}" stroke-width="6" d="M602 650H998L1496 910H104Z"/>
+<path fill="{{ jade }}" opacity=".53" d="M595 658l59 2-200 239H229ZM1005 658l-59 2 200 239h225Z"/>
+<path fill="{{ glass }}" opacity=".66" d="M616 664h14L401 900H306ZM984 664h-14l229 236h95Z"/>
+<path fill="url(#ripples)" d="M602 650H998L1496 910H104Z"/>
+<use href="#urn" transform="translate(202 791)"/>
+<use href="#urn" transform="translate(1398 791) scale(-1 1)"/>
+{% endmacro %}
+
+{% set wall,shade,edge,gold,glint,jade = c.window,c.line,c.accent2 | mix(c.window,0.49),c.accent2,c.raised,c.accent %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+  <linearGradient id="noon" x2="0" y2="1">
+    <stop stop-color="{{ c.select }}"/><stop offset=".45" stop-color="{{ glint }}"/>
+  </linearGradient>
+  <linearGradient id="ray" x1=".1" y1="0" x2=".65" y2="1">
+    <stop stop-color="{{ glint }}" stop-opacity=".85"/><stop offset="1" stop-color="{{ glint }}" stop-opacity="0"/>
+  </linearGradient>
+  <g id="crane" fill="{{ glint }}" stroke="{{ gold }}">
+    <path stroke-width="3" fill="none" d="M-5-28L-14 0M1-28L8 0"/>
+    <path d="M-52-42Q-15-50 10-44Q-6-93 26-96Q46-91 24-84Q11-86 17-65Q40-20-12-27Z"/>
+    <path d="M-46-39Q-28-54 6-42Q-7-30-46-39Z" fill="{{ wall }}"/>
+    <path fill="{{ gold }}" d="M34-91L62-83 33-87Z"/>
+    <circle fill="{{ jade }}" cx="28" cy="-91" r="1.8"/>
+    <path fill="{{ glint }}" stroke="none" opacity=".48" d="M-22 11L18 7 3 15 17 23-33 21 6 18ZM-27 30L36 29 19 34-5 32 24 39-16 38Z"/>
+    <ellipse rx="41" ry="5" cy="1" fill="none"/>
+  </g>
+</defs>
+<path fill="url(#noon)" d="M0 0h1600v900H0Z"/>
+{{ hall(wall,shade,edge,gold,glint,jade,c.accent | mix(c.select,0.29),c.accent | mix(c.select,0.45),glint) }}
+<path fill="url(#ray)" d="M134 261L363 125 833 768 622 790ZM219 175L284 97 599 678 488 685ZM1095 269l175-158 311 651-221 33Z"/>
+<path fill="{{ glint }}" opacity=".75" d="M243 643l550 116-199 2ZM1071 655l319 168-193-12Z"/>
+<path fill="{{ gold }}" opacity=".64" d="M30 751h119l99 37-83 7ZM158 791h86l44 29-20 8ZM1353 791h90l117 42-84 2Z"/>
+<use href="#crane" transform="translate(405 809) scale(1.28)"/>
+<use href="#crane" transform="translate(561 748) scale(-.82 .82)"/>
+<use href="#crane" transform="translate(1152 818) scale(-1.5 1.5)"/>
+</svg>

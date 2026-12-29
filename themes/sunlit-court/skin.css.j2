@@ -1,0 +1,57 @@
+/* Gilded edges on the fixed furniture. Keep the ledger in plain ink. */
+#mochaToolbar, .mochaTitlebar, #desktopFooterWrapper {
+    box-shadow: inset 0 -1px {{ c.accent2 | mix(c.window, 0.56) }}, inset 0 1px var(--raised);
+    background-image: linear-gradient(var(--raised), var(--window));
+}
+
+.filterTitle, .tab-menu, .dynamicTable th, fieldset legend, #main h1 {
+    font-weight: 400;
+}
+
+.filterTitle, :is(fieldset, fieldset.settings) legend {
+    color: var(--accent);
+    letter-spacing: 0.04em;
+}
+
+.dynamicTable th {
+    color: var(--text);
+}
+
+.tab-menu li.selected a {
+    border-color: var(--accent2);
+    color: var(--accent);
+    background-color: var(--base);
+}
+
+fieldset, fieldset.settings {
+    border-color: {{ c.accent2 | mix(c.window, 0.65) }};
+    background-color: transparent;
+}
+
+body:has(#loginform) #main {
+    background-color: var(--base);
+    border-color: var(--accent2);
+    outline: 1px solid {{ c.accent2 | mix(c.base, 0.43) }};
+    outline-offset: -8px;
+    background-image: linear-gradient(126deg, var(--raised), transparent 52%, var(--window));
+}
+
+#main h1 {
+    color: var(--accent);
+    font-size: 22px;
+}
+
+#main #loginButton {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    letter-spacing: 0.07em;
+    box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 4px {{ c.on_accent | alpha(0.51) }};
+}
+
+@media (min-aspect-ratio: 16/9) {
+    body:has(#loginform) { background-position: center 60%; }
+}
+
+@media (max-aspect-ratio: 1) {
+    body:has(#loginform) { background-position: 17% bottom; }
+}
