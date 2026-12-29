@@ -1,0 +1,70 @@
+/* Pod Bay: white ceramic and red indicators in sunlight, amber on graphite in eclipse. */
+
+{% if c == theme.light %}
+QPushButton:default:enabled {
+    background-color: {{ c.text }};
+    color: {{ c.base }};
+    border-color: {{ c.text }};
+}
+
+QPushButton:default:enabled:hover, QPushButton:default:enabled:pressed {
+    background-color: {{ c.accent2 }};
+    border-color: {{ c.accent2 }};
+}
+
+QPushButton:default:enabled:focus {
+    border-color: {{ c.accent }};
+}
+
+{% endif %}
+
+/* A thin line through the middle. Its share of the height holds in rows of any size. */
+{% macro line(colour, from, to) %}
+qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, stop: {{ from }} transparent,
+        stop: {{ from + 0.001 }} {{ colour }}, stop: {{ to }} {{ colour }}, stop: {{ to + 0.001 }} transparent)
+{%- endmacro %}
+QProgressBar {
+    background-color: {{ line(c.outline | mix(c.base, 0.5), 0.47, 0.53) }};
+}
+
+QProgressBar::chunk:enabled {
+    background-color: {{ line(c.progress, 0.4, 0.6) }};
+}
+
+QSlider::sub-page:horizontal:enabled {
+    background-color: {{ c.text }};
+}
+
+QToolBar, QHeaderView::section, QMenu,
+QDialog QPushButton:enabled:!default:!hover:!focus:!pressed:!checked {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 {{ c.raised }}, stop: 1 {{ c.window }});
+    border-bottom-color: {{ c.outline | mix(c.line, 0.55) }};
+}
+
+QGroupBox {
+    background-color: {{ c.base }};
+    border-top-color: {{ c.outline | mix(c.line, 0.75) }};
+    border-radius: 9px;
+}
+
+TransferListFiltersWidget QCheckBox:enabled {
+    color: {{ c.text }};
+}
+
+QTabBar::tab:selected, PropertiesWidget > QPushButton:pressed {
+    border-bottom-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
+        stop: 0.41 transparent, stop: 0.42 {{ c.accent }},
+        stop: 0.58 {{ c.accent }}, stop: 0.59 transparent);
+}
+
+{% if c == theme.dark %}
+QToolBar {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 {{ c.raised }}, stop: 0.8 {{ c.window }}, stop: 1 {{ c.accent | mix(c.base, 0.88) }});
+    border-bottom-color: {{ c.accent | mix(c.window, 0.58) }};
+}
+TransferListFiltersWidget QCheckBox:enabled, QGroupBox::title:enabled {
+    color: {{ c.accent2 }};
+}
+{% endif %}

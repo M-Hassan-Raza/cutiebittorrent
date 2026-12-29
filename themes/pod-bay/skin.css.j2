@@ -1,0 +1,118 @@
+/* Pod Bay: white ceramic and red indicators in sunlight, amber on graphite in eclipse. */
+
+body {
+    --shadow: light-dark({{ theme.light.text | alpha(0.14) }}, {{ theme.dark.base | alpha(0.82) }});
+}
+
+{# The colour belongs in the line only, so the number sits on the row and takes the text's colour. #}
+{{ ".progressbar_wrapper" if line in ("5.0", "5.1") else "progress-bar" }} {
+    --bar-fill: linear-gradient(var(--bar, var(--progress)) 0 0) bottom / 100% 2px no-repeat;
+    --color-background-default: linear-gradient({{ c.outline | mix(c.base, 0.5) }} 0 0) bottom / 100% 1px no-repeat;
+    --color-text-white: var(--text);
+}
+
+input[type="range"] {
+    accent-color: var(--text);
+}
+
+.tab-menu li.selected a {
+    background: linear-gradient(var(--accent) 0 0) center bottom / 14px 3px no-repeat;
+    border-bottom-color: transparent;
+}
+
+body:has(#loginform) {
+    background-size: 100% 100%;
+}
+
+#main #loginButton,
+#main #loginButton:is(:hover, :active):not(:disabled) {
+    background-color: var(--text);
+    border-color: var(--text);
+    color: var(--base);
+}
+
+#main #loginButton:hover:not(:disabled) {
+    background-color: var(--accent2);
+}
+
+/* A recessed instrument panel. The red indicator is echoed on the selected tab. */
+body:has(#loginform) #main {
+    background-color: var(--raised);
+    border-color: var(--line);
+    border-radius: 28px;
+    box-shadow:
+        0 0 0 5px var(--line),
+        0 0 0 6px var(--outline),
+        0 0 0 10px var(--window),
+        0 16px 45px var(--shadow);
+}
+
+#main #loginButton,
+#main :is(#username, #password) {
+    border-radius: 7px;
+}
+
+#main h1 {
+    letter-spacing: 0.03em;
+}
+
+#mochaToolbar,
+.mochaTitlebar,
+.dynamicTableFixedHeaderDiv table {
+    background-image: repeating-linear-gradient(0deg, transparent 0 2px, {{ c.outline | alpha(0.031) }} 2px 3px),
+        linear-gradient(var(--raised), var(--window));
+    box-shadow: inset 0 -1px {{ c.outline | mix(c.line, 0.55) }};
+}
+
+fieldset,
+fieldset.settings {
+    background-color: var(--base);
+    border-radius: 9px;
+    box-shadow: inset 0 2px 0 var(--alt);
+}
+
+.filterTitle,
+.dynamicTable th.sorted {
+    color: var(--text);
+}
+
+ul.filterList li.selectedFilter > :is(a, span.link) {
+    background-image: radial-gradient(circle, var(--accent) 0 2px, transparent 2.5px);
+    background-position: right 1px center;
+    background-repeat: no-repeat;
+    background-size: 7px 7px;
+    border-radius: 6px;
+}
+
+{% include "base/webui/raised.css.j2" %} {
+    background-image: linear-gradient(var(--raised), var(--window));
+    border-bottom-color: var(--outline);
+}
+
+#main :is(#username, #password), .mocha input[type="text"] {
+    box-shadow: inset 0 2px 3px {{ c.outline | alpha(0.125) }};
+}
+
+/* Only the emergency bus and active controls remain lit in eclipse. */
+:root.dark :is(.filterTitle, fieldset legend, fieldset.settings legend) {
+    color: var(--accent2);
+}
+:root.dark :is(#mochaToolbar, .mochaTitlebar) {
+    background-image: linear-gradient(var(--raised), var(--window) 80%, {{ c.accent | mix(c.base, 0.88) }});
+    box-shadow: inset 0 -1px {{ c.accent | alpha(0.42) }};
+}
+@media (prefers-color-scheme: dark) {
+    #main #loginButton,
+    #main #loginButton:is(:hover, :active):not(:disabled) {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: var(--on-accent);
+    }
+    #main #loginButton:hover:not(:disabled) {
+        background-color: var(--accent-hover);
+    }
+    body:has(#loginform) #main {
+        background: linear-gradient(var(--raised), var(--window));
+        box-shadow: 0 0 0 5px var(--base), 0 0 0 6px var(--outline), 0 0 0 10px var(--window), 0 16px 36px var(--base);
+    }
+}

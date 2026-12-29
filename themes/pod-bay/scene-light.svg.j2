@@ -1,0 +1,188 @@
+{# A white corridor in one-point perspective, ending at a round window onto space. The window sits
+   behind the login card, so the card is what floats in it. #}
+{% if c == theme.light %}
+{% set shade = c.line | mix(c.outline, 0.34) %}
+{% set seam = c.select | mix(c.outline, 0.56) %}
+{% set gap = c.select | mix(c.outline, 0.34) %}
+{% set space = c.text | mix(c.seeding, 0.03) %}
+
+{% endif %}
+{% macro ramp(from, to, start=0, end=1) %}
+{% for i in range(5) %}
+    <stop offset="{{ (start + (end - start) * i / 4) | round(3) }}" stop-color="{{ from | mix(to, i / 4) }}"/>
+{% endfor %}
+{% endmacro %}
+
+{# How large each rib of the hull looks, nearest first. Evenly spaced ribs shrink as 1 / distance. #}
+{% set ribs = [3.1, 2.13, 1.62, 1.31, 1.1] %}
+
+{# The padding between ribs: one stretch of the end wall's outline, carried towards us, on both
+   sides of the corridor. A stretch is a start, a bend and an end. #}
+{% macro pads(fill, stretches) %}
+<path fill="{{ fill }}" stroke="{{ fill }}" stroke-width="8" stroke-linejoin="round" d="
+{%- for rib in ribs[:-1] -%}
+{%- set near, far = rib * 0.955, ribs[loop.index] * 1.04 -%}
+{%- for ax, ay, bx, by, cx, cy in stretches -%}
+{%- for side in (-1, 1) -%}
+M{{ (side * ax * near) | round | int }} {{ (ay * near) | round | int }}Q{{ (side * bx * near) | round | int }} {{ (by * near) | round | int }} {{ (side * cx * near) | round | int }} {{ (cy * near) | round | int }}L{{ (side * cx * far) | round | int }} {{ (cy * far) | round | int }}Q{{ (side * bx * far) | round | int }} {{ (by * far) | round | int }} {{ (side * ax * far) | round | int }} {{ (ay * far) | round | int }}Z
+{%- endfor -%}
+{%- endfor -%}
+{%- endfor -%}
+"/>
+{% endmacro %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<style>
+{% block crop %}
+@media(max-aspect-ratio:1/1){
+    #satellite {fill:url(#lowSun)}
+    #dawn {transform:translate(-122px,141px) rotate(-6deg)}
+    #satellite {transform:translate(88px,-196px) scale(.62)}
+}
+@media(max-aspect-ratio:1/1) and (max-height:700px){
+    #hatch {transform:translate(800px,450px) scale(1.3)}
+    #satellite {transform:translate(72px,-211px) scale(.47)}
+}
+{% endblock %}
+</style>
+<defs>
+{% block metal %}
+    <linearGradient id="alloy" x2=".06" y2="1">
+        <stop stop-color="{{ c.base }}"/><stop offset=".27" stop-color="{{ seam }}"/>
+        <stop offset=".54" stop-color="{{ c.base }}"/><stop offset=".76" stop-color="{{ c.outline }}"/>
+        <stop offset="1" stop-color="{{ c.line }}"/>
+    </linearGradient>
+    <radialGradient id="flare">
+        <stop stop-color="{{ c.base }}"/>
+        <stop offset=".09" stop-color="{{ c.base }}" stop-opacity=".9"/>
+        <stop offset=".48" stop-color="{{ c.seeding }}" stop-opacity=".42"/>
+        <stop offset="1" stop-color="{{ c.seeding }}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moon" cx=".97" cy=".59" r="1.04">
+        <stop stop-color="{{ c.base }}"/>
+        <stop offset=".48" stop-color="{{ c.outline }}"/>
+        <stop offset=".65" stop-color="{{ c.muted }}"/>
+        <stop offset=".71" stop-color="{{ space }}"/>
+    </radialGradient>
+    <radialGradient id="lowSun" href="#moon" cx=".62" cy=".97"/>
+{% endblock %}
+    <g id="service">
+        <rect x="-32" y="-118" width="64" height="236" rx="9" fill="url(#bezel)" stroke="{{ seam }}"/>
+        <rect x="-28" y="-114" width="56" height="228" rx="7" fill="url(#wall)" stroke="{{ c.base }}"/>
+        <path stroke="{{ c.accent2 }}" stroke-width="32" stroke-dasharray="2 4" d="M0-96v53M0 46v53"/>
+        <rect x="-12" y="-29" width="24" height="58" rx="6" fill="{{ c.muted }}"/>
+        <rect x="-9" y="-27" width="18" height="54" rx="5" fill="url(#alloy)"/>
+        <path d="M-7-9H7M-7 8H7" stroke="{{ c.outline }}"/>
+    </g>
+    <g id="wallUnit">
+        <use href="#service" x="368"/>
+        <path d="M328-345v148l78 78h24M328 345V197l78-78h24" fill="none" stroke="{{ seam }}"/>
+        <path d="M373-260v57l50 52M373 260v-57l50-52" fill="none" stroke="{{ c.base }}" stroke-width="13"/>
+        <rect x="497" y="-97" width="66" height="194" rx="9" fill="url(#bezel)" stroke="{{ c.outline }}"/>
+        {# Flush release levers, machined grip and a short strip of witness paint. #}
+        <rect x="502" y="-91" width="56" height="182" rx="7" fill="url(#wall)" stroke="{{ c.base }}"/>
+        <path d="M512-60l8-8h20l8 8V58l-8 8h-20l-8-8Z" fill="{{ c.accent2 }}"/>
+        <path d="M517-59h26v34l-4 14v51h-18v-51l-4-14Z" fill="{{ space }}"/>
+        <path d="M517-62h26v34l-4 14v49h-18v-49l-4-14Z" fill="url(#alloy)" stroke="{{ seam }}"/>
+        <path d="M519-50h22" stroke="{{ c.base }}" stroke-width="4"/>
+        <path d="M530-9v39" stroke="{{ c.outline }}" stroke-width="14" stroke-dasharray="1 3"/>
+        <path d="M518 48l6 9m2-9 6 9m2-9 6 9" stroke="{{ c.line }}" stroke-width="4"/>
+        <path d="M516-80h28" stroke="{{ c.accent }}" stroke-width="4"/>
+        <path d="M518 78h24" stroke="{{ seam }}" stroke-width="2"/>
+        <path stroke="{{ seam }}" d="M497 97l-14 36-2 62M563-97l12-36v-60" fill="none"/>
+        <path d="M685-132V140M709-137V145" stroke="{{ c.outline }}" stroke-width="2"/>
+        <path d="M697-114V114" stroke="{{ seam }}" stroke-width="12" stroke-dasharray="3 7"/>
+        <path d="M506-268v106m48-125v110M506 268V162m48 125V177" stroke="{{ c.base }}" stroke-width="11"/>
+    </g>
+    <g id="clamp">
+        <rect x="-22" y="-335" width="44" height="35" rx="6" stroke="{{ c.outline }}"/>
+        <path d="M-14-330v26M14-330v26" stroke="{{ seam }}"/>
+        <circle cy="-318" r="7" fill="{{ c.accent2 }}"/>
+        <path d="M-5-318H5" stroke="{{ c.line }}" stroke-width="2"/>
+    </g>
+    <pattern id="stars" width="126" height="113" patternUnits="userSpaceOnUse">
+        <path stroke="{{ c.line if c == theme.light else c.muted }}" d="M26 15h2M59 76h1M8 36h1M119 58h1M68 12h1M106 83h2M53 88h1"/>
+    </pattern>
+    <rect id="section" x="-400" y="-350" width="800" height="700" rx="160"/>
+    <clipPath id="view"><circle r="284"/></clipPath>
+    {# Each pad swells between its ribs: lit in the middle, shaded where it is held down. #}
+{% block panels %}
+    <radialGradient id="padding" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1240">
+{% for rib in ribs[:0:-1] %}
+{% set next = ribs[ribs | length - loop.index - 1] %}
+{% for along, dark in [(0.03, 1), (0.2, 0.45), (0.45, 0), (0.75, 0.25), (0.97, 1)] %}
+        <stop offset="{{ ((rib + (next - rib) * along) / 3.1) | round(3) }}" stop-color="{{ c.raised | mix(c.window, 0.5) | mix(shade, dark * 0.8) }}"/>
+{% endfor %}
+{% endfor %}
+    </radialGradient>
+    <linearGradient id="bezel" x2="0" y2="1">
+{{ ramp(seam, c.base) }}
+    </linearGradient>
+    <linearGradient id="wall" x2="0" y2="1">
+{{ ramp(c.raised, c.line) }}
+    </linearGradient>
+    <radialGradient id="planet">
+{{ ramp(space, c.seeding | mix(space, 0.45), 0.78, 0.94) }}
+{{ ramp(c.seeding | mix(space, 0.45), c.seeding | mix(c.base, 0.8), 0.95, 0.988) }}
+        <stop offset="1" stop-color="{{ c.base }}"/>
+    </radialGradient>
+    <linearGradient id="night">
+        <stop offset="0.1" stop-color="{{ space }}"/>
+        <stop offset="0.75" stop-color="{{ space }}" stop-opacity="0"/>
+    </linearGradient>
+{% endblock %}
+</defs>
+<rect width="1600" height="900" fill="{{ gap }}"/>
+<g id="hatch" transform="translate(800 450)">
+{{ pads("url(#padding)", [
+    (400, -182, 400, -140, 400, -104), (400, -88, 400, 0, 400, 88), (400, 104, 400, 140, 400, 182),
+    (398, 214, 380, 330, 264, 348),
+    (5, -350, 60, -350, 112, -350), (124, -350, 180, -350, 236, -350),
+    (5, 350, 60, 350, 112, 350), (124, 350, 180, 350, 236, 350),
+]) }}
+{# The light panels, along both upper corners #}
+{{ pads(c.base if c == theme.light else c.raised, [(398, -214, 380, -330, 264, -348)]) }}
+{# Handrails #}
+{% for side in (-1, 1) %}
+    <path d="M{{ side * 1240 }} -298L{{ side * 440 }} -106M{{ side * 1240 }} 298L{{ side * 440 }} 106" stroke="{{ space }}" stroke-width="3"/>
+{% endfor %}
+{% for size in ribs %}
+    <use href="#section" transform="scale({{ size }})" fill="none" stroke="{{ seam }}" stroke-width="20"/>
+    <use href="#section" transform="scale({{ size }})" fill="none" stroke="{{ c.raised }}" stroke-width="17"/>
+{% endfor %}
+    <use href="#section" transform="scale(1.075)" fill="url(#wall)" stroke="{{ seam }}" stroke-width="2"/>
+    <use href="#wallUnit"/><use href="#wallUnit" transform="scale(-1 1)"/>
+{% block power %}
+    <path d="M-428 0H-400M400 0H428M0 318V376" stroke="{{ seam }}" stroke-width="1.5"/>
+{% endblock %}
+    <circle r="329" fill="none" stroke="{{ seam }}" stroke-width="2"/>
+    <circle r="322" fill="none" stroke="{{ c.outline }}" stroke-dasharray="1 7.43" stroke-width="6"/>
+    <circle r="318" fill="{{ c.raised }}" stroke="{{ seam }}" stroke-width="1.5"/>
+    <circle r="311" fill="none" stroke="{{ c.outline }}" stroke-dasharray="52 111" stroke-width="3"/>
+    <circle r="305" fill="url(#alloy)" stroke="{{ seam }}"/>
+    <circle r="298" fill="{{ space }}"/>
+    <circle r="294" fill="url(#bezel)"/>
+    <circle r="290" fill="none" stroke="{{ c.muted }}" stroke-width="6" stroke-dasharray="2 3"/>
+{% for angle in range(0,360,45) %}
+    <linearGradient id="bolt{{ angle }}" href="#alloy" gradientTransform="rotate(-{{ angle }} .5 .5)"/>
+    <use href="#clamp" transform="rotate({{ angle }})" fill="url(#bolt{{ angle }})"/>
+{% endfor %}
+    <circle r="284" fill="{{ space }}"/>
+    <g clip-path="url(#view)">
+        <path stroke="{{ c.line }}" stroke-width="2.5" stroke-linecap="round" d="M-236-62h.1M-212 78h.1M-150-226h.1M24-232h.1M92-262h.1M168-216h.1M250-18h.1M-198-150h.1"/>
+        <path fill="url(#stars)" d="M-284-284H284V284H-284Z"/>
+{% block orbit %}
+        <circle id="satellite" cx="-223" cy="-84" r="31" fill="url(#moon)"/>
+        <g id="dawn" transform="rotate(-32)">
+            <circle cy="536" r="466" fill="url(#planet)"/>
+            <path d="M-284 185Q-69 18 223 136Q91 99-58 102L16 93Q-92 86-284 176M-205 174Q-10 64 324 209Q43 119-18 130L29 138Q-102 128-205 174" fill="{{ c.base }}" opacity=".24"/>
+            <path d="M-335 60H335V370H-335Z" fill="url(#night)"/>
+            <circle cx="187" cy="109" r="123" fill="url(#flare)"/>
+            <ellipse transform="rotate(23 187 109)" cx="187" cy="109" rx="106" ry="1" fill="{{ c.base }}" opacity=".5"/>
+        </g>
+{% endblock %}
+    </g>
+    <path stroke="{{ c.accent2 }}" stroke-width="12" stroke-dasharray="3 5" d="M-109-349h67M42-349h67M-109 349h67M42 349h67"/>
+    <rect x="-27" y="-358" width="54" height="14" rx="7" fill="{{ space }}"/>
+    <rect x="-21" y="-355" width="42" height="7" rx="3.5" fill="{{ c.accent }}"/>
+</g>
+</svg>
