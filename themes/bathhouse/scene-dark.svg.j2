@@ -1,0 +1,214 @@
+{# Last ferry to the hot springs. The long building and both wings share the same joinery. #}
+{% if c == theme.dark %}
+{% set ink = c.base | mix(c.on_accent, 0.18) %}
+{% set red = c.error | mix(c.select, 0.42) %}
+{% set gold = c.accent_hover %}
+{% set fog = c.accent2 | mix(c.raised, 0.58) %}
+{% endif %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<style>
+@media(max-aspect-ratio:1/1){
+    #cord {display:none}
+    #inn {transform:translate(-304px,-35px)}
+    #boat {transform:translate(426px,10px)}
+    #bough {transform:translate(540px,-68px) scale(.8)}
+}
+@media(min-aspect-ratio:2/1){
+    #boat {transform:translate(72px,127px) scale(.76)}
+    #bough {transform:translate(0,70px)}
+}
+@media(max-aspect-ratio:1/1) and (max-height:700px){
+    #inn {transform:translate(-303px,-96px)}
+    #boat {transform:translate(536px,194px) scale(.79)}
+    #bough {transform:translate(563px,-42px) scale(.55)}
+}
+</style>
+<defs>
+{% block weather %}
+<linearGradient id="sky" x2="0" y2="1">
+ <stop stop-color="{{ c.base }}"/><stop offset=".42" stop-color="{{ c.raised }}"/>
+ <stop offset=".78" stop-color="{{ fog }}"/><stop offset="1" stop-color="{{ c.queued }}"/>
+</linearGradient>
+<linearGradient id="water" x2="0" y2="1">
+ <stop stop-color="{{ fog }}"/><stop offset=".44" stop-color="{{ c.window }}"/><stop offset="1" stop-color="{{ ink }}"/>
+</linearGradient>
+<radialGradient id="fire">
+ <stop stop-color="{{ gold }}" stop-opacity=".85"/><stop offset=".24" stop-color="{{ c.warning }}" stop-opacity=".46"/>
+ <stop offset="1" stop-color="{{ c.error }}" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="steam">
+ <stop stop-color="{{ c.text }}" stop-opacity=".52"/><stop offset="1" stop-color="{{ c.on_select }}" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="roof" x2=".1" y2="1">
+ <stop stop-color="{{ fog }}"/><stop offset=".22" stop-color="{{ c.select | mix(fog, 0.77) }}"/>
+ <stop offset=".83" stop-color="{{ c.base }}"/><stop offset="1" stop-color="{{ ink }}"/>
+</linearGradient>
+{% endblock %}
+<linearGradient id="shade" x2="0" y2="1">
+ <stop stop-color="{{ ink }}"/><stop offset=".45" stop-color="{{ red }}" stop-opacity=".05"/><stop offset=".81" stop-color="{{ c.warning }}" stop-opacity=".16"/><stop offset="1" stop-color="{{ ink }}"/>
+</linearGradient>
+<pattern id="paper" width="52" height="64" patternUnits="userSpaceOnUse">
+{% block screens %}
+ <path fill="{{ c.select }}" d="M0 0h52v64H0z"/>
+ <path fill="{{ c.warning }}" d="M4 4h44v48H4z"/>
+ <path fill="{{ gold }}" d="M4 18h44v26H4z"/>
+ <path stroke="{{ c.select }}" stroke-width="2" d="M4 4v48M18 4v48M34 4v48M0 14h52M0 37h52M0 45h52"/>
+ <path stroke="{{ red }}" stroke-width="4" d="M1 0v64M0 54h52"/>
+{% endblock %}
+</pattern>
+<pattern id="tiles" width="9" height="64" patternUnits="userSpaceOnUse">
+ <path stroke="{{ ink }}" stroke-width="3" d="M2 0L0 64"/>
+ <path stroke="{{ fog }}" d="M4 0L2 64"/>
+</pattern>
+{% block lantern %}
+<radialGradient id="silk" r=".62">
+ <stop stop-color="{{ c.on_select }}"/><stop offset=".36" stop-color="{{ gold }}"/>
+ <stop offset=".72" stop-color="{{ c.warning }}"/><stop offset="1" stop-color="{{ red }}"/>
+</radialGradient>
+<g id="light">
+ <circle r="58" fill="url(#fire)" opacity=".74"/>
+ <path d="M-8-19H8V19H-8Z" stroke="{{ red }}" stroke-width="2" fill="{{ ink }}"/>
+ <rect x="-15" y="-17" width="30" height="34" rx="12" fill="url(#silk)"/>
+ <path d="M-14-10Q0-8 14-10M-15-5Q0-3 15-5M-15 0Q0 2 15 0M-15 5Q0 7 15 5M-14 10Q0 12 14 10" fill="none" stroke="{{ red }}" stroke-width=".65" opacity=".54"/>
+ <path d="M-8 18h16M-8-18h16" stroke="{{ ink }}" stroke-width="2"/>
+</g>
+{% endblock %}
+<g id="lamp">
+ <use href="#light"/>
+ <path d="M0-32V-19M-2-21h4M-2-24h4" stroke="{{ ink }}" stroke-width="1.6"/>
+ <path d="M0 19v10m-2 0h4" stroke="{{ red }}" stroke-width="2"/>
+ <path d="M-2 29l-2 12h8L2 29" fill="{{ red }}"/>
+ <path d="M-1 30l-1 10m3-10v9" stroke="{{ c.select }}" opacity=".6"/>
+</g>
+<g id="floor">
+ <path fill="{{ ink }}" d="M-11-10H271V66H-11z"/>
+ <path fill="url(#paper)" d="M0 0H260V56H0z"/>
+ <path fill="url(#shade)" d="M0 0H260V55H0Z"/>
+ <g fill="url(#roof)"><path id="eave" d="M-42-12Q0-9 30-48H230Q260-9 302-12Q275 4 255 4H5Q-15 4-42-12Z"/></g>
+ <use href="#eave" fill="url(#tiles)" opacity=".65"/>
+ <path d="M-42-12Q-15 4 5 4H255Q275 4 302-12M21-50H239" stroke="{{ fog }}" fill="none" stroke-width="2"/>
+ <path d="M-22 48H282" stroke="{{ ink }}" stroke-width="19" stroke-dasharray="3 8"/>
+ <path d="M-24 57H284M-24 40H284" stroke="{{ red }}" stroke-width="5"/>
+ <path d="M-24 38H284M0 6H260" stroke="{{ gold }}" stroke-width="2"/>
+</g>
+<g id="wing">
+ <path fill="{{ ink }}" d="M-9 160H269V240H-9Z"/>
+ <use href="#floor" y="100"/><use href="#floor"/>
+ <path d="M70-44v-92h20v92m14 0v-130h15v130" fill="{{ ink }}"/>
+ <path d="M68-134h25m9-39h20" stroke="{{ red }}" stroke-width="6"/>
+</g>
+<g id="pine" fill="{{ ink }}">
+ <path d="M0 0q70-22 91-112l-8 76 44-45-33 51q-34 48-94 55"/>
+ <path d="M15-87q-9-19 24-25 8-24 39-17 26-30 61-2 47 7 35 38l-31 4 21 5q-40 14-73 1L43-86Z"/>
+</g>
+<g id="vapor" fill="url(#steam)">
+ <ellipse rx="60" ry="52"/><ellipse cx="36" cy="-53" rx="76" ry="50"/>
+ <ellipse cx="98" cy="-84" rx="114" ry="37"/><ellipse cx="10" cy="-94" rx="89" ry="21"/>
+</g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v726H0z"/>
+{% block hills %}
+<circle cx="395" cy="344" r="220" fill="url(#steam)"/>
+<path d="M423 285a65 65 0 1 0 33 82 58 58 0 0 1-33-82" fill="{{ c.queued }}"/>
+<path fill="{{ c.window }}" opacity=".46" d="M0 464Q95 356 175 399T329 470L455 430 560 470Q630 390 800 428T1080 395L1490 348 1600 259V730H0Z"/>
+<path fill="{{ c.window }}" opacity=".7" d="M0 482L130 458Q206 462 258 532T520 530Q600 465 790 529T1230 560L1600 441V740H0Z"/>
+{% endblock %}
+<g id="bank">
+ <path fill="{{ ink }}" d="M0 541L120 580 253 643 340 700 373 720H905L1100 650 1600 615V724H0Z"/>
+ <use href="#pine" transform="translate(128 618)scale(.65)"/><use href="#pine" transform="translate(20 570)scale(1.3)"/>
+ <use href="#wing" transform="translate(257 622)scale(.43)"/>
+ <g id="inn">
+  <path fill="{{ ink }}" d="M886 678H1600V822H886Z"/>
+  <path d="M970 712h507m-450 7h369" stroke="{{ fog }}" opacity=".5"/>
+  <use href="#vapor" transform="translate(974 450)scale(1.3)"/>
+  <use href="#vapor" transform="translate(1420 395)scale(1.3)"/>
+  <use href="#wing" transform="translate(896 573)scale(.68)"/>
+  <use href="#wing" transform="translate(1356 546)scale(.83)"/>
+{% block heat %}
+  <ellipse cx="1210" cy="475" rx="405" ry="450" fill="url(#fire)"/>
+{% endblock %}
+  <use href="#floor" transform="translate(990 630)scale(1.7 1.2)"/>
+  <use href="#floor" transform="translate(1015 535)scale(1.5)"/>
+  <use href="#floor" transform="translate(1040 440)scale(1.3)"/>
+  <use href="#floor" transform="translate(1066 350)scale(1.1)"/>
+  <use href="#floor" x="1079" y="258"/>
+  <use href="#floor" transform="translate(1125 186)scale(.65 .8)"/>
+  <path fill="{{ ink }}" opacity=".62" d="M1079 264h52v31h-52zM1287 264h52v31h-52zM1180 357h57v35h-57zM1040 449h67v43h-67zM1243 449h34v43h-34zM1326 545h78v48h-78zM1078 641h29v37h-29z"/>
+  <path fill="{{ ink }}" d="M1140 300q3-17 8-18a6 6 0 1 1 9 0q5 2 8 18m133 101v-21a6 6 0 1 1 10 0l7 21m-228 190q1-15 9-19a7 7 0 1 1 10 0l8 19"/>
+  <path fill="{{ ink }}" d="M1172 234V168H1247V234Z"/>
+  <circle cx="1209" cy="199" r="29" fill="{{ gold }}" stroke="{{ red }}" stroke-width="5"/>
+  <path d="M1181 190h56m-56 17h56m-37-36v56m18-56v56M1209 149V93m-9 26h18m-16-9h14m-12-8h10" stroke="{{ ink }}" stroke-width="4"/>
+  <path d="M1080 566Q1173 533 1209 480Q1250 534 1340 566H1282V710H1136V566Z" fill="{{ c.select }}" stroke="{{ red }}" stroke-width="6"/>
+  <path d="M1095 564Q1160 546 1209 502Q1254 546 1324 564M1152 710V584H1266V710" stroke="{{ gold }}" stroke-width="5" fill="{{ ink }}"/>
+  <path d="M1160 590h98v54l-49 17-49-17z" fill="{{ red }}"/>
+  <path d="M1209 592v70" stroke="{{ c.select }}" stroke-width="4"/>
+  <path stroke="{{ ink }}" stroke-width="2" d="M1120 565v10M1296 565v10"/>
+  <use href="#lamp" x="1120" y="601"/><use href="#lamp" x="1296" y="601"/>
+ </g>
+ <path d="M225 680h95l40 18v22H225ZM1040 714l70-34h41v40h-111Z" fill="{{ ink }}"/>
+ <g fill="none">
+  <path d="M315 698Q740 501 1100 698M365 688V720M905 641V720M524 633V720M978 661V720" stroke="{{ ink }}" stroke-width="42"/>
+ </g>
+{% block passenger %}
+ <g transform="translate(0 17)">
+  <path d="M451 609q10-12 11-38l6-14a9 9 0 1 1 11-2l7 8 12 37-14 1-1 7h-7l-5-3-7 8zM441 546q22-36 65-15z" fill="{{ ink }}"/>
+  <path d="M441 546q22-36 65-15" fill="none" stroke="{{ c.queued }}" stroke-width="1.5"/>
+  <path d="M473 536l7 45M465 605v12m16-14v11" stroke="{{ ink }}" stroke-width="5"/>
+ </g>
+{% endblock %}
+ <g fill="none">
+  <path d="M315 672Q740 475 1100 672" stroke="{{ red }}" stroke-width="55" stroke-dasharray="6 21"/>
+  <path d="M315 694Q740 497 1100 694M315 648Q740 451 1100 648" stroke="{{ red }}" stroke-width="9"/>
+  <path d="M315 643Q740 446 1100 643" stroke="{{ gold }}" stroke-width="3"/>
+ </g>
+ {% for x,y in [(393,611),(540,566),(720,545),(906,565)] %}
+ <path d="M{{ x }} {{ y+3 }}v-13" stroke="{{ ink }}" stroke-width="8"/>
+ <use href="#light" x="{{ x }}" y="{{ y-24 }}"/>
+ {% endfor %}
+</g>
+<path fill="url(#water)" d="M0 720h1600v180H0z"/>
+<use href="#bank" transform="matrix(1 0 0 -.53 0 1102)" opacity=".43"/>
+<ellipse cx="810" cy="720" rx="980" ry="44" fill="url(#steam)"/>
+{% for i in range(14) %}
+<path stroke="{{ c.window if i%3 else fog }}" stroke-width="{{ 1+i//4 }}" stroke-dasharray="{{ 18+i*4 }} 30 {{ 77+i*3 }} 19 16 55" d="M-{{ i*i*31%200 }} {{ 724+i*6+i*i//2 }}H1600" opacity=".5"/>
+{% endfor %}
+{% block crossing %}
+<g id="boat">
+ <ellipse cx="320" cy="831" rx="150" ry="10" fill="{{ ink }}"/>
+ <path d="M204 794Q316 821 458 778L418 823Q337 836 236 822Z" fill="{{ ink }}"/>
+ <path d="M204 794Q316 821 458 778M382 791V724H352" stroke="{{ gold }}" stroke-width="2" fill="none"/>
+ <use href="#lamp" transform="translate(358 750)scale(.8)"/>
+ <path d="M245 809q7-14 18-20l4-17 8-6v-10h12l-1 9q11 4 15 18l14 22M249 758l29-16 33 16z" fill="{{ ink }}"/>
+ <path d="M231 858L332 738" stroke="{{ ink }}" stroke-width="6"/>
+ <path d="M212 858h28m4 0h8m-44 4h23M350 834h23m-35 6h28m-18 8h40m-30 12h9" stroke="{{ gold }}" stroke-width="3"/>
+</g>
+<path fill="{{ ink }}" opacity=".8" d="M0 899V806q40 20 48 58l-6-42 30 49 12-67 6 64 33-42-19 54 65-20-28 32 92 8M1600 900V744l-42 105 6-44-35 62-17-84-13 75-49-65 28 77-75-51 47 65-85-25 38 40"/>
+{% endblock %}
+<g id="bough">
+{% block festival %}
+ <path fill="{{ ink }}" d="M0 15Q172 120 352 85L470 31 363 103Q207 137 106 119L221 201 317 211 190 211 0 117Z"/>
+ <use href="#pine" transform="translate(86 95)scale(1.35)"/><use href="#pine" x="270" y="94"/>
+ <use href="#pine" transform="translate(310 99)scale(1.4 .65)"/>
+ <path d="M169 86v55M309 70v32" stroke="{{ ink }}" stroke-width="6"/>
+ <use href="#lamp" transform="translate(169 230)scale(3.3)"/>
+ <use href="#lamp" transform="translate(309 159)scale(2.2)"/>
+ <path d="M169 74v85M309 52v61M160 111h18m-18 6h18M303 93h12" stroke="{{ ink }}" stroke-width="5"/>
+ <path d="M0 47Q152 105 300 48L412 5 316 76Q178 125 0 66" fill="{{ ink }}"/>
+ <path stroke="{{ gold }}" d="M166 121v37m141-60v14" opacity=".65"/>
+</g>
+<g id="cord">
+{# Every hanger starts on its sagging cable. #}
+{% for x0,y0,x1,y1,x2,y2,lights in [
+ (301,64,721,212,1140,145,[(0.16,1.7),(0.32,1.35),(0.47,1.24),(0.61,1),(0.72,0.85),(0.82,0.74),(0.91,0.6)]),
+ (1299,217,1485,198,1630,42,[(0.30,1.1),(0.58,1.6),(0.87,2)])] %}
+<path d="M{{ x0 }} {{ y0 }}Q{{ x1 }} {{ y1 }} {{ x2 }} {{ y2 }}" stroke="{{ ink }}" stroke-width="3" fill="none"/>
+{% for t,s in lights %}
+{% set x = ((1-t)**2*x0 + 2*t*(1-t)*x1 + t*t*x2) | round | int %}
+{% set y = ((1-t)**2*y0 + 2*t*(1-t)*y1 + t*t*y2 + 31*s) | round | int %}
+<use href="#lamp" transform="translate({{ x }} {{ y }})scale({{ s }})"/>
+{% endfor %}
+{% endfor %}
+</g>
+<path stroke="{{ gold }}" stroke-width="3" stroke-linecap="round" d="M99 414h1M320 364h1M207 396h1M251 463h1M336 496h1M464 407h1M512 459h1M1382 402h1M1393 346h1M1453 296h1M1564 323h1M585 72h1M779 43h1M980 103h1"/>
+{% endblock %}
+</svg>
