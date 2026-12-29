@@ -71,6 +71,21 @@ def overflowing(page: Page) -> list[str]:
     return [f"does not fit: {dialog}" for dialog in page.evaluate(_OVERFLOWING)]
 
 
+_SIDEWAYS = """() => {
+    const own = window === top ? [] : [[document.title, document.scrollingElement]];
+    const inside = [...document.querySelectorAll(".mocha .mochaContentWrapper")]
+        .map((dialog) => [dialog.closest(".mocha").id, dialog]);
+    return [...own, ...inside]
+        .filter(([, form]) => form.checkVisibility() && form.scrollWidth > form.clientWidth + 1)
+        .map(([name, form]) => `${name} by ${form.scrollWidth - form.clientWidth}px`);
+}"""
+
+
+def sideways(page: Page) -> list[str]:
+    """One line per dialog that runs off its right edge."""
+    return [f"too wide: {name}" for frame in _frames(page) for name in frame.evaluate(_SIDEWAYS)]
+
+
 def _frames(page: Page) -> Iterator[Frame]:
     """The page and its dialogs, but not RSS articles: those are the feed's own pages, in a frame
     where scripts never answer."""
