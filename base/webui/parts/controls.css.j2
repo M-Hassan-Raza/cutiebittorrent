@@ -182,19 +182,39 @@ pre {
     color: var(--text);
 }
 
-/* A text field with a drop-down laid over it: the pair has one frame. */
+/* A text field laid over a drop-down: the pair has one frame, with the button for another row after it. */
 .select-watched-folder-editable {
-    border: 1px solid var(--outline);
-    border-radius: var(--radius-control);
+    border: none;
     height: 24px;
-    overflow: hidden;
+    margin-inline-end: 26px;
+    width: 190px;
 }
 
 .select-watched-folder-editable :is(input[type="text"], select) {
-    border: none;
-    border-radius: 0;
+    border: 1px solid var(--outline);
     box-sizing: border-box;
     height: 100%;
+    margin: 0;
+}
+
+.select-watched-folder-editable select {
+    padding: 0 24px 0 8px;
+    width: 100%;
+}
+
+.select-watched-folder-editable input[type="text"] {
+    border-end-end-radius: 0;
+    border-start-end-radius: 0;
+    padding: 0 8px;
+    width: calc(100% - 24px);
+}
+
+.select-watched-folder-editable img {
+    box-sizing: content-box;
+    inset-inline-start: 100%;
+    padding: 4px 0 4px 8px !important; /* the page pushes it past the field with an inline padding */
+    position: absolute;
+    top: 0;
 }
 
 /* The log's level picker is a button dressed as a drop-down, so it gets the same arrow. */
