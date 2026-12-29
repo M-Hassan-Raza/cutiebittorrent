@@ -41,6 +41,10 @@ PRs are open too, including the vibe-coded ones. A few house rules:
 
 Something look cursed? Open an issue with a screenshot, your OS, your qBittorrent version and whether it's the desktop app or the WebUI. All screenshots are assumed to contain Linux ISOs.
 
+## Something broke?
+
+The qBittorrent team (love them) keeps shipping updates, and sometimes a new version will break a theme. If you spot one, please open an issue with the theme name and your qBittorrent version, and I'll get on it.
+
 ## License
 
 [MIT](LICENSE)
