@@ -56,7 +56,7 @@ def _assemble(theme: Theme, line: str, version: str, source: Path, out: Path) ->
         (skin / f"{name}.svg").write_text(arrow, encoding="utf-8")
     patches.link_skin(theme, out)
     patches.colour_scripts(line, out / "private")
-    patches.follow_mode(out / "private")
+    patches.follow_mode(line, out / "private")
     patches.stamp_images(out)
 
     (out / "LICENSES.txt").write_text(
