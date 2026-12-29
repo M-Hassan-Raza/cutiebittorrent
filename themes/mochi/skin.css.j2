@@ -9,6 +9,6 @@ textarea {
     border-radius: 10px;
 }
 
-ul.filterList {{ "a" if line == "5.0" else "span.link" }} {
+ul.filterList :is(a, span.link) {
     border-radius: 999px;
 }
