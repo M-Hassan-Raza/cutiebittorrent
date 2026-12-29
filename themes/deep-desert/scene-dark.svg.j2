@@ -1,0 +1,137 @@
+{# A natural bridge above the salt pan. The stranded machine gives the breach its scale. #}
+{% macro pass(ink,red,sand,fire) %}
+<defs>
+  <linearGradient id="rust" x2=".12" y2="1">
+    <stop stop-color="{{ red }}"/><stop offset=".78" stop-color="{{ ink }}"/><stop offset="1" stop-color="{{ red }}"/>
+  </linearGradient>
+  <linearGradient id="slip" x1=".4" y1="0" x2=".3" y2="1">
+    <stop stop-color="{{ fire }}"/><stop offset=".29" stop-color="{{ sand }}"/><stop offset=".8" stop-color="{{ red }}"/><stop offset="1" stop-color="{{ ink }}"/>
+  </linearGradient>
+  <radialGradient id="dust">
+    <stop stop-color="{{ fire }}"/><stop offset=".29" stop-color="{{ sand }}" stop-opacity=".72"/>
+    <stop offset="1" stop-color="{{ sand }}" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grain" width="101" height="78" patternUnits="userSpaceOnUse" patternTransform="skewX(21)">
+    <path stroke="{{ fire }}" stroke-width="2" stroke-dasharray="2 11 1 31 3 7 1 22" d="M0 4h101M25 38h56M8 49h38M64 61h37M11 71h19"/>
+    <path stroke="{{ red }}" stroke-dasharray="1 5 3 20 1 16 2 7" d="M0 9h101M12 24h89M43 45h32M5 69h92"/>
+  </pattern>
+  <g id="crawler">
+    <path fill="{{ ink }}" d="M-92-15l10-21 16-5 17-18H7l13 12h47l22 21v11Z"/>
+    <path fill="{{ red }}" d="M-77-31l29-3 9-17H5l5 13h54l12 10Z"/>
+    <path fill="{{ fire }}" d="M-40-44l4-7h19v7ZM-13-51H3l5 7h-21Z"/>
+    <path stroke="{{ ink }}" stroke-width="2" d="M17-41v-35M24-39v-20M-54-37v-37"/>
+    <path fill="none" stroke="{{ fire }}" stroke-width="3" stroke-dasharray="2 5" d="M15-35H61"/>
+    {% for x in [-58,0,58] %}
+    <g transform="translate({{ x }} -12)">
+      <rect x="-27" y="-12" width="54" height="24" rx="12" fill="{{ ink }}" stroke="{{ sand }}" stroke-dasharray="2 2"/>
+      <path stroke="{{ red }}" stroke-linecap="round" stroke-width="10" d="M-15 0h30"/>
+      <path stroke="{{ ink }}" stroke-width="7" stroke-dasharray="5 6" d="M-18 0h37"/>
+    </g>
+    {% endfor %}
+  </g>
+</defs>
+<path fill="{{ red }}" opacity=".57" d="M0 346l157 77 142 37 75-6 81 32 133-16 135 38 154-20 114 9 145-46 65-1 84-64 98 17 217-72v451H0Z"/>
+<path fill="{{ ink }}" opacity=".56" d="M0 388l350 32 75 30 77-3 44-41 11-61 18-9 18 102 86 73 130 9 87-12 116 6 93-25 10-36 20-21 76 23 61-9 282-52 46-53v365H0Z"/>
+<path fill="url(#slip)" d="M0 534Q478 421 759 536Q1122 434 1600 505V900H0Z"/>
+<path fill="{{ ink }}" opacity=".64" d="M0 608Q441 532 595 491Q530 534 581 551Q916 488 1037 500Q950 528 927 556Q1330 478 1600 530V900H0Z"/>
+<path fill="url(#rust)" d="M0 127l44 23 29 89 52 23 17-20 52-10 66 21 56 2 15 23 52 17 37 40 12 51 46 100 45 26-165 15-9-85-29-57-57-40-40 10-26 40-26 132L0 619Z"/>
+<path fill="{{ ink }}" d="M0 152l48 89 16 46 89-9 43 9 38-9 46 19 38-2 66 49-25-36 32 17 51 120 50 58-113 16-21-108-51-54-50-25-46 12-30 46-29 105 2 67L0 625Z"/>
+<path fill="{{ sand }}" opacity=".72" d="M0 127l45 22 32 87 43 22 23-18 55-11 65 20 54 4 14 25-24-14-83-11-24-13-40 5-30 22-62-21ZM343 281l42 11 38 40 41 112-56-100-41-38Z"/>
+<path fill="{{ red }}" d="M5 262l64 72 95-19-40 31-13 65 46-61-72 174 5-90-40 66 15-126ZM303 320l36 14 50 64 25 73-54-90Z"/>
+<path fill="{{ ink }}" d="M0 541l85-65 64 47 45-47 13-31 8 32 72 53 58-5 100 33L0 679Z"/>
+<path fill="url(#dust)" opacity=".51" d="M-191 380H765V707H-191Z"/>
+{% endmacro %}
+
+{% set ink,red,sand,fire = c.base,c.select,c.downloading | mix(c.error,0.32),c.queued %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+  <linearGradient id="night" x2=".11" y2="1">
+    <stop stop-color="{{ c.base }}"/><stop offset=".26" stop-color="{{ c.raised }}"/>
+    <stop offset=".47" stop-color="{{ c.accent2 | mix(c.select,0.54) }}"/><stop offset=".57" stop-color="{{ sand }}"/>
+  </linearGradient>
+  <pattern id="stars" width="293" height="214" patternUnits="userSpaceOnUse" patternTransform="rotate(21)">
+    <path stroke="{{ c.text }}" stroke-width="2" stroke-dasharray="1 86 1 62 2 115" d="M0 11h266M89 53h197M12 102h152M51 159h216M204 198h61"/>
+    <path stroke="{{ c.accent2 }}" stroke-dasharray="1 11 1 42 1 22 1 62 2 81" d="M25 39h268M0 88h183M45 125h228M27 188h223"/>
+  </pattern>
+  <linearGradient id="headlight">
+    <stop stop-color="{{ c.text }}" stop-opacity=".89"/>
+    <stop offset="1" stop-color="{{ fire }}" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="ember">
+    <stop stop-color="{{ ink }}"/><stop offset=".62" stop-color="{{ ink }}"/><stop offset=".87" stop-color="{{ red }}"/><stop offset=".99" stop-color="{{ sand }}"/>
+  </radialGradient>
+  <g id="comb">
+    <path fill="{{ fire }}" d="M-20-197L-9-137-16-198-7-147-11-199-6-132-5-198-2-155 0-202 2-102 4-200 6-157 10-196 7-139 14-197 12-144 19-198Z"/>
+  </g>
+  <g id="whorl">
+    {% for i in range(32) %}
+    <use href="#comb" transform="rotate({{ i*11.25 }})"/>
+    {% endfor %}
+  </g>
+  <g id="carapace">
+    <path fill="url(#rust)" stroke="{{ ink }}" stroke-width="4" d="M-200 3Q-208-160-86-212Q28-272 160-197Q228-131 209 40L175 125Z"/>
+    <path fill="{{ sand }}" d="M-182-104Q-97-286 120-211Q-82-282-182-104Z"/>
+    <path fill="none" stroke="{{ red }}" stroke-width="15" stroke-dasharray="4 3 1 9 13 7" d="M-174-95Q-91-264 109-203"/>
+    <path fill="none" stroke="{{ red }}" stroke-width="3" d="M173-171Q220-100 201 16M168-176Q218-92 196 7"/>
+    <path fill="{{ sand }}" opacity=".42" d="M134-210Q209-156 209-70Q206-139 134-210Z"/>
+  </g>
+  <path id="spindrift" d="M0 0Q62-121 238-136Q142-117 98-59Q151-92 221-81Q152-87 88-17L53 7Z"/>
+</defs>
+<path fill="url(#night)" d="M0 0h1600v900H0Z"/>
+<path fill="url(#stars)" d="M0 0h1600v418H0Z"/>
+<ellipse cx="377" cy="147" rx="216" ry="212" fill="url(#dust)" opacity=".25"/>
+<path fill="{{ c.text }}" d="M359 51a83 83 0 1 0 97 103 94 94 0 0 1-97-103ZM1060 93l4 16 16 3-16 3-4 16-3-16-16-3 16-3ZM518 305l-2 10-10 2 10 2 2 10 2-10 10-2-10-2Z"/>
+<path fill="{{ c.accent2 }}" d="M1266 199l332-155-326 157 6 2-15 1-8 4Z"/>
+{{ pass(ink,red,sand,fire) }}
+<path fill="url(#slip)" d="M0 555Q256 717 596 592T1141 587L1600 557V900H0Z"/>
+<ellipse cx="1293" cy="518" rx="494" ry="383" fill="url(#dust)"/>
+{# The advancing ridge throws up a fan of grit on either side. #}
+<g fill="{{ sand }}">
+  <use href="#spindrift" transform="translate(1111 581) scale(-1.05 1.47)"/>
+  <use href="#spindrift" transform="translate(1368 613) scale(1.57 1.79)"/>
+  <use href="#spindrift" transform="translate(1398 620) scale(1.2 .9)" fill="{{ fire }}"/>
+</g>
+<g transform="translate(1242 539) rotate(-24)">
+  {% for x,y,z in [(172,58,0.98),(138,34,1.01),(98,17,1.03),(59,9,1.04),(28,3,1.03)] %}
+  <use href="#carapace" transform="translate({{ x }} {{ y }}) scale({{ z }})"/>
+  {% endfor %}
+</g>
+<g transform="translate(1213 532) rotate(-22) scale(.81 1)">
+  <ellipse rx="237" ry="255" cy="32" fill="{{ red }}"/>
+  <circle r="227" fill="url(#ember)" stroke="{{ ink }}" stroke-width="7"/>
+  <circle r="215" fill="none" stroke="{{ red }}" stroke-width="18" stroke-dasharray="2 5 12 3 7 3 3 2 6 15 4 7 1 3"/>
+  <use href="#whorl" opacity=".37" transform="rotate(7) scale(.79)"/>
+  <use href="#whorl" opacity=".22" transform="rotate(11) scale(.53)"/>
+  <use href="#whorl"/>
+  <circle r="205" stroke="{{ ink }}" fill="none" stroke-width="13"/>
+  <path stroke="{{ sand }}" stroke-width="3" fill="none" d="M-228 0A228 228 0 0 1 228 0"/>
+</g>
+<path fill="url(#slip)" d="M0 648Q267 660 656 703T1144 589Q1298 717 1600 505V900H0Z"/>
+<g opacity=".85">
+  {% for x,y,r in [(1020,589,125),(1318,635,128),(1455,590,153),(1530,497,125)] %}
+  <circle cx="{{ x }}" cy="{{ y }}" r="{{ r }}" fill="url(#dust)"/>
+  {% endfor %}
+</g>
+<path fill="url(#grain)" opacity=".63" d="M945 604l59-242 97 128 45 85 143 67 164-144 147-214v485H920Z"/>
+<path fill="{{ fire }}" d="M855 720Q1063 668 1144 589Q1107 652 991 693L1020 682ZM1210 624Q1363 674 1600 505Q1442 645 1298 639L1331 634Z"/>
+<path fill="{{ ink }}" d="M0 645Q206 565 417 637T924 854L1056 900H0Z"/>
+<path fill="url(#slip)" d="M0 617Q196 563 417 637Q213 611 105 785L0 853Z"/>
+<path fill="{{ sand }}" d="M417 637Q598 691 831 811L614 768Q501 667 417 637"/>
+<g transform="translate(365 631) rotate(9)">
+  <path fill="{{ red }}" d="M-84-2L90 0 10 9-163 10Z"/>
+  <use href="#crawler"/>
+  <path fill="url(#headlight)" d="M84-24l192 27-28 35L83-18Z"/>
+  <circle cx="83" cy="-21" r="31" fill="url(#dust)"/>
+  <circle cx="17" cy="-76" r="4" fill="{{ c.error }}"/>
+</g>
+<path fill="url(#rust)" d="M669 900Q1042 824 1296 714Q1462 642 1600 683V900Z"/>
+<path fill="{{ sand }}" d="M744 884Q1052 811 1296 714Q1462 642 1600 683Q1464 648 1308 723Z"/>
+{% for i in range(7) %}
+<path fill="none" stroke="{{ sand }}" opacity="{{ 0.6-i*0.07 }}" d="M{{ 900+i*71 }} 906Q1380 {{ 685+i*12 }} 1600 {{ 693+i*18 }}"/>
+{% endfor %}
+<g fill="none" stroke="{{ fire }}" stroke-linecap="round">
+{% for i in range(5) %}
+  <path stroke-dasharray="1 6 2 13 1 21 2 9" stroke-width="{{ 3-i*0.4 }}" d="M{{ 1047+i*13 }} 637Q1035 {{ 467-i*16 }} 916 {{ 441-i*13 }}M{{ 1329+i*21 }} 639Q1470 {{ 545-i*17 }} 1600 {{ 487-i*27 }}"/>
+{% endfor %}
+</g>
+</svg>

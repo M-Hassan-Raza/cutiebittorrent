@@ -1,0 +1,19 @@
+/* The two slopes meet at the handle of the toolbar. */
+QToolBar, QStatusBar {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0.1,
+        stop: 0 {{ c.window | mix(c.accent, 0.09) }}, stop: 0.44 {{ c.window }},
+        stop: 1 {{ c.window | mix(c.accent2, 0.08) }});
+}
+
+QGroupBox::title:enabled, TransferListFiltersWidget QCheckBox:enabled {
+    color: {{ c.accent }};
+}
+
+QTabBar::tab:selected:enabled, PropertiesWidget > QPushButton:pressed:enabled {
+    border-color: {{ c.accent | mix(c.select, 0.44) }};
+}
+
+QGroupBox, QPushButton, TransferListFiltersWidget QAbstractItemView::item {
+    border-top-left-radius: 2px;
+    border-bottom-right-radius: 2px;
+}

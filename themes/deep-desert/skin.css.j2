@@ -1,0 +1,50 @@
+/* Copper on the sunward edge, indigo in the lee. */
+#mochaToolbar, .mochaTitlebar, #desktopFooterWrapper {
+    background-image: linear-gradient(110deg, {{ c.window | mix(c.accent, 0.09) }},
+        var(--window) 44%, {{ c.window | mix(c.accent2, 0.08) }});
+}
+
+.filterTitle, :is(fieldset, fieldset.settings) legend {
+    color: var(--accent);
+    letter-spacing: 0.045em;
+}
+
+.tab-menu li.selected a {
+    box-shadow: inset 0 0 0 1px {{ c.accent | mix(c.select, 0.44) }};
+}
+
+.dynamicTable th.sorted {
+    color: var(--accent);
+}
+
+ul.filterList :is(a, span.link) {
+    border-radius: 3px 16px 16px;
+}
+
+body:has(#loginform) #main {
+    border-radius: 5px 48px;
+    background-color: {{ c.base | alpha(0.96) }};
+    background-image: radial-gradient(ellipse at top left, {{ c.accent | alpha(0.12) }}, transparent 68%);
+    border-color: {{ c.accent | mix(c.window, 0.35) }};
+}
+
+#main #loginButton {
+    border-radius: 4px 18px;
+    letter-spacing: 0.06em;
+}
+
+@media (min-aspect-ratio: 16/9) {
+    body:has(#loginform) { background-position: center 64%; }
+}
+
+@media (max-aspect-ratio: 1) {
+    body:has(#loginform) { background-position: 85% bottom; }
+}
+
+/* In portrait the form would hide the breach. Frame the moon and the crawler. */
+@media (max-aspect-ratio: 1) and (prefers-color-scheme: dark) {
+    body:has(#loginform) {
+        background-size: auto 125%;
+        background-position: 15% 12%;
+    }
+}
