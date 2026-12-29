@@ -1,0 +1,75 @@
+/* Black Sun. The inscription above the gates, and the slots cut into them. */
+.filterTitle, .dynamicTable th, .tab-menu, fieldset legend, #main h1 {
+    font-weight: 800;
+    letter-spacing: 0.015em;
+}
+
+.filterTitle, .dynamicTable th.sorted, fieldset legend {
+    color: var(--text);
+}
+
+#mochaToolbar, .mochaTitlebar, #desktopFooterWrapper {
+    background-color: var(--raised);
+    box-shadow: inset 0 -1px var(--line);
+}
+
+.tab-menu li.selected a {
+    background-color: var(--select);
+    border-color: var(--text);
+    color: var(--on-select);
+}
+
+fieldset, fieldset.settings {
+    border-color: var(--outline);
+    background-color: transparent;
+}
+
+body:has(#loginform) #main {
+    background-color: var(--window);
+    border-color: var(--accent);
+    background-image: repeating-linear-gradient(90deg, var(--accent) 0 4px, transparent 4px 7px);
+    background-size: 100% 6px;
+    background-repeat: no-repeat;
+}
+
+#main #logo img {
+    filter: grayscale(1);
+}
+
+#main #loginButton {
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+}
+
+@media (min-aspect-ratio: 16/9) {
+    body:has(#loginform) { background-position: center 43%; }
+}
+
+@media (max-aspect-ratio: 1) {
+    body:has(#loginform) { background-position: 82% bottom; }
+}
+
+/* Keep the stencil cuts shallow where they pass under the numbers. */
+{{ ".progressbar_wrapper" if line in ("5.0", "5.1") else "progress-bar" }} {
+    --bar-fill: repeating-linear-gradient(90deg, var(--bar, var(--progress)) 0 5px,
+        color-mix(in srgb, var(--bar, var(--progress)), var(--base) 14%) 5px 6px);
+}
+
+.dynamicTable th {
+    font-size: 11px;
+    letter-spacing: normal;
+}
+
+/* Eight labels with icons must share one line in the fixed-width Options dialog. */
+#preferencesTabs {
+    font-weight: 600;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+/* This type runs wide, and the dialogs have no room to spare for a row of tabs. */
+.mocha .tab-menu li a {
+    letter-spacing: normal;
+    padding-inline: 4px;
+}

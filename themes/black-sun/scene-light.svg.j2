@@ -1,0 +1,48 @@
+{# Early admission. A procession of silent transports over the empty stands. #}
+{% from "themes/" ~ theme.slug ~ "/scene-dark.svg.j2" import pit with context %}
+{% set ink, stone, rim, chalk = c.on_select, c.muted, c.line, c.raised %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="{{ c.faint }}"/><stop offset=".29" stop-color="{{ chalk }}"/><stop offset=".69" stop-color="{{ c.line }}"/>
+  </linearGradient>
+  <linearGradient id="sand" x2=".45" y2="1">
+    <stop stop-color="{{ c.faint }}"/><stop offset=".4" stop-color="{{ chalk }}"/><stop offset="1" stop-color="{{ c.line }}"/>
+  </linearGradient>
+  <linearGradient id="hull" x2=".1" y2=".9">
+    <stop stop-color="{{ chalk }}"/><stop offset=".15" stop-color="{{ c.outline }}"/><stop offset=".62" stop-color="{{ ink }}"/>
+  </linearGradient>
+  <g id="barge" fill="{{ ink }}">
+    <path d="M-106-11Q-64-62 77-28C188 4 58 27-43 23L-99 8Z" fill="url(#hull)"/>
+    <path d="M-99 0L104 1Q86 18 14 27H-58Z"/>
+    <path fill="none" stroke="{{ chalk }}" stroke-dasharray="1 3 8 5" d="M-66 8H86"/>
+    <path d="M-39 16h64l-12 21h-43ZM16 20h26l-6 11H24Z"/>
+    <path stroke="{{ ink }}" d="M-23 30v65M-20 31v76M8 32v72M11 32v54"/>
+    <path d="M-34 70q47-8 51 1L9 81h-35Z"/>
+    <path d="M-111 1Q-54-18 86-7Q-44-16-111 1" fill="{{ rim }}"/>
+  </g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+<circle cx="1170" cy="198" r="150" fill="{{ ink }}"/>
+<path fill="{{ chalk }}" opacity=".66" d="M631 168q172-7 239-1l185 8-72-1 288 11-169-3 46 5ZM969 275l195-12 166 1 270-19v28l-200-1-337 11 112-10Z"/>
+<g transform="translate(385 140) rotate(3)">
+  <use href="#barge" transform="scale(1.46)"/>
+  <use href="#barge" transform="translate(240 27) scale(.68)"/>
+  <use href="#barge" transform="translate(371 46) scale(.38)"/>
+  <use href="#barge" transform="translate(469 60) scale(.26)"/>
+</g>
+{{ pit(ink, stone, rim, chalk, false) }}
+{# The gate opens onto a wedge of unlit sand. #}
+<path fill="{{ stone }}" opacity=".66" d="M0 689l239 37 468 174H0ZM1600 670L646 900h191l763-169ZM1600 741l-502 159h502Z"/>
+<path fill="{{ ink }}" d="M0 610l202 45 178 245H0ZM1600 610l-202 45-178 245h380Z"/>
+<path fill="url(#ribs)" stroke="{{ rim }}" d="M0 625l187 38 149 237H0ZM1600 625l-187 38-149 237h336Z"/>
+<g fill="{{ ink }}">
+  <path id="usher" d="M-7 0l4-37-3-13 3-5q-3-10 2-10t3 10l6 5-3 13L9 0H2L0-14-2 0Z"/>
+  {% for x,y,z in [(399,862,1.32),(447,842,1.22),(489,824,1.12),(527,810,1.03),(558,798,0.93)] %}
+  <g transform="translate({{ x }} {{ y }}) scale({{ z }})">
+    <use href="#usher" transform="matrix(1 0 1.75 -.66 0 0)" opacity=".66"/>
+    <use href="#usher"/>
+  </g>
+  {% endfor %}
+</g>
+</svg>
