@@ -6,7 +6,7 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 
 ## Themes
 
-The first batch is in the works. Each theme will be listed here with screenshots and a download. Star the repo if you want to see your seedbox in a dress.
+The first batch is in the works. Each theme will be listed here with screenshots and a download.
 
 ## Install
 
@@ -26,18 +26,18 @@ The first batch is in the works. Each theme will be listed here with screenshots
 
 Running Docker? Use the path as the container sees it.
 
-WebUI won't load? Stop qBittorrent, set `WebUI\AlternativeUIEnabled=false` in its config file and start it again. You're back to the default look, no harm done.
+WebUI won't load? Stop qBittorrent, set `WebUI\AlternativeUIEnabled=false` in its config file and start it again. That brings back the default look.
 
 ## Contributing
 
-Slopfork it. Remix it. Make it pink. Make it pinker. It's MIT, you don't need my blessing.
+Slopfork it, remix it, make it pinker. It's MIT, so go wild.
 
-PRs are open too, including the vibe-coded ones. I can't judge, I'm putting outfits on a torrent client. House rules:
+PRs are open too, including the vibe-coded ones. A few house rules:
 
-- **Add a screenshot.** No pic, no drip.
-- **Actually run it first.** If the text is invisible, that's not minimalism.
+- **Add a screenshot.** It's the first thing people look at.
+- **Actually run it first.** Check that text is readable everywhere, including selected rows and dialogs.
 - **One theme per PR.** Please don't spam me lmao, I am one person.
-- **Credit whoever you stole the palette from.** Seed back, don't leech.
+- **Credit the palette** if you borrowed it from another theme.
 
 Something look cursed? Open an issue with a screenshot, your OS, your qBittorrent version and whether it's the desktop app or the WebUI. All screenshots are assumed to contain Linux ISOs.
 
