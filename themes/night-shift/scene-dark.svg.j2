@@ -1,0 +1,227 @@
+{# A hill town asleep under a big moon. The owl and the observatory have the night shift. #}
+{% set ground = c.window if c == theme.dark else c.text | mix(c.accent, 0.26) %}
+{% if c == theme.light %}
+{% set glow = c.accent | mix(c.select, 0.8) %}
+{% set dawn = c.queued | mix(c.raised, 0.66) %}
+{% set mist = c.accent | mix(dawn, 0.8) %}
+{% set moon = c.raised | mix(dawn, 0.35) %}
+{% set lamp = c.accent2 | mix(c.raised, 0.68) %}
+{% set night = ground %}
+{% else %}
+{% set glow = c.select | mix(c.downloading, 0.4) %}
+{% set mist = glow | mix(c.accent2, 0.16) %}
+{% set moon = c.text | mix(c.downloading, 0.12) %}
+{% set lamp = c.queued | mix(c.warning, 0.15) %}
+{% set night = ground | mix(glow, 0.06) %}
+
+{% endif %}
+{# A ridge that sinks into the mist at its foot #}
+{% macro ridge(id, near, haze, top, path) %}
+{% set colour = ground | mix(glow, near) %}
+<linearGradient id="{{ id }}" gradientUnits="userSpaceOnUse" x2="0" y1="{{ top }}" y2="{{ top + 180 }}">
+<stop stop-color="{{ colour }}"/><stop offset="1" stop-color="{{ colour | mix(mist, haze) }}"/>
+</linearGradient>
+<path d="{{ path }}V900H0Z" fill="url(#{{ id }})"/>
+{% endmacro %}
+
+{% macro pines(near, trees) %}
+<g fill="{{ ground | mix(glow, near) }}">
+{% for x, y, size in trees %}
+    <use href="#pine" transform="translate({{ x }} {{ y }})scale({{ size }})"/>
+{% endfor %}
+</g>
+{% endmacro %}
+
+{# Houses stand gable end on, with the moon behind them: only the edge of a roof is lit. #}
+{% macro houses(id, near, places) %}
+{% set wall = ground | mix(glow, near) %}
+<defs><g id="{{ id }}">
+{% if c == theme.dark %}
+    <circle r="82" cy="6" fill="url(#bloom)" opacity=".17"/>
+{% endif %}
+    <path d="M-60 60V0L-30-34V-52H-18V-34H28L58 0V60Z" fill="{{ wall }}"/>
+    <path d="M-68 4L-34-36H26L-4 4Z" fill="{{ wall | mix(glow, 0.45) }}"/>
+    <path stroke="{{ glow }}" opacity=".65" d="M-57-6H0M-44-21h54M-22-49h2v12M10-10h24M10-7h24"/>
+    <path d="M-34-36H26L64 5" fill="none" stroke="{{ wall | mix(moon, 0.55) }}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g></defs>
+{% for x, y, size, windows in places %}
+<g transform="translate({{ x }} {{ y }})scale({{ size }})"><use href="#{{ id }}"/><path d="{{ windows }}" fill="{{ lamp }}"/></g>
+{% endfor %}
+{% endmacro %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<style>
+#moonrise {transform:translate(244px,4px)}
+#watch {transform:translate(135px,40px) scale(.96)}
+@media(max-aspect-ratio:1/1){
+    #moonrise {transform:translate(253px,-30px) scale(.56)}
+    #watch {transform:translate(35px,-49px) scale(.68)}
+}
+@media(min-aspect-ratio:2/1){
+    #moonrise {transform:translate(294px,83px) scale(.91)}
+    #watch {transform:translate(167px,108px) scale(.91)}
+    #town {transform:translate(0,10px) scale(1,.86)}
+}
+@media(max-aspect-ratio:1/1) and (max-height:700px){
+    #moonrise {transform:translate(528px,-5px) scale(.28)}
+    #watch {transform:translate(267px,-53px) scale(.47)}
+    #town {transform:translate(0,291px) scale(1,.68)}
+}
+</style>
+<defs>
+{% block air %}
+    <radialGradient id="lunar">
+        <stop offset=".64" stop-color="{{ c.downloading }}" stop-opacity=".44"/>
+        <stop offset="1" stop-color="{{ c.downloading }}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bloom">
+        <stop stop-color="{{ lamp }}" stop-opacity=".48"/>
+        <stop offset="1" stop-color="{{ c.warning }}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="silk">
+        <stop stop-color="{{ c.accent }}" stop-opacity=".42"/>
+        <stop offset=".38" stop-color="{{ c.accent }}" stop-opacity=".28"/>
+        <stop offset=".78" stop-color="{{ c.accent2 }}" stop-opacity=".09"/>
+        <stop offset="1" stop-color="{{ c.accent2 }}" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="folds" width="51" height="480" patternUnits="userSpaceOnUse" patternTransform="skewX(-16)">
+        <path stroke="{{ c.accent }}" opacity=".11" d="M2 0v480M6 0v480M21 0v480M33 0v480M35 0v480M43 0v480"/>
+    </pattern>
+    <pattern id="stars" width="376" height="277" patternUnits="userSpaceOnUse">
+        <path stroke="{{ moon }}" stroke-width="2" stroke-linecap="round" d="M16 174h.1M37 192h.1M107 219h.1M198 48h.1M258 177h.1M324 53h.1M231 26h.1M329 65h.1M172 122h.1M79 53h.1M204 265h.1M309 258h.1"/>
+        <path fill="{{ c.accent }}" d="M208 163l1 6 5 1-5 1-1 6-1-6-5-1 5-1z"/>
+    </pattern>
+    <mask id="curtain"><ellipse cx="503" cy="135" rx="714" ry="245" fill="url(#silk)" transform="rotate(-14 503 135)"/></mask>
+    <radialGradient id="sky" gradientUnits="userSpaceOnUse" cx="1229" cy="304" r="1050">
+{% for offset, share in [(0.23, 0.85), (0.26, 0.68), (0.3, 0.55), (0.36, 0.42), (0.43, 0.31), (0.52, 0.2), (0.63, 0.1), (0.75, 0)] %}
+        <stop offset="{{ offset }}" stop-color="{{ ground | mix(glow, share) }}"/>
+{% endfor %}
+        <stop offset="1" stop-color="{{ c.base }}"/>
+    </radialGradient>
+    <radialGradient id="moon" cx="0.6" cy="0.36" r="0.72">
+<stop stop-color="{{ c.on_select }}"/>
+<stop offset=".64" stop-color="{{ moon }}"/>
+<stop offset="1" stop-color="{{ moon | mix(c.accent2, 0.42) }}"/>
+    </radialGradient>
+{% endblock %}
+    <path id="pine" d="M0-68C2-58 5-52 10-47L5-48C7-39 11-32 16-27L9-29C11-17 16-7 22 0Q0 7-22 0C-16-7-11-17-9-29L-16-27C-11-32-7-39-5-48L-10-47C-5-52-2-58 0-68Z"/>
+    <path id="leaf" d="M0 0C6-12 22-16 38-8C28 6 12 8 0 0Z"/>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+{% block sky %}
+<g fill="url(#silk)">
+    <ellipse cx="253" cy="134" rx="730" ry="158" transform="rotate(10 253 134)"/>
+    <ellipse cx="607" cy="119" rx="620" ry="162" transform="rotate(-21 607 119)"/>
+    <ellipse cx="499" cy="215" rx="531" ry="56" transform="rotate(-11 499 215)" opacity=".58"/>
+</g>
+<path d="M0 0H1300V460H0Z" fill="url(#folds)" mask="url(#curtain)"/>
+<path fill="url(#stars)" d="M0 0H1600V562H0Z"/>
+<path fill="{{ moon }}" d="M194 330l342-183-336 185-8 1zM337 345l147-94-142 94z"/>
+<path stroke="{{ moon }}" stroke-width="3" stroke-linecap="round" d="M84 96h.1M330 70h.1M668 212h.1M140 400h.1M498 420h.1M1330 80h.1M270 150h.1"/>
+<g id="moonrise">
+<circle cx="985" cy="300" r="370" fill="url(#lunar)"/>
+<circle cx="985" cy="300" r="240" fill="url(#moon)"/>
+<path d="M1010 118C1052 92 1120 118 1150 170C1180 216 1160 256 1122 250C1098 246 1096 222 1066 214C1040 206 1032 236 1006 226C980 214 978 140 1010 118ZM836 220C862 178 930 172 956 210C972 236 1002 236 1030 262C1060 292 1046 336 1008 344C976 350 962 330 930 344C900 356 866 342 852 312C838 284 816 256 836 220ZM1060 372C1096 356 1146 372 1140 408C1132 440 1098 432 1080 456C1064 476 1038 466 1034 436C1030 408 1036 382 1060 372ZM880 440a24 20 0 1 0 48 0a24 20 0 1 0-48 0ZM926 142a14 14 0 1 0 28 0a14 14 0 1 0-28 0Z" fill="{{ glow }}" fill-opacity="0.12"/>
+
+<path fill="{{ glow }}" opacity=".18" d="M940 364a15 13 0 1 0 .1 0M878 148a24 22 0 1 0 .1 0M898 199a9 9 0 1 0 .1 0M1116 253a22 20 0 1 0 .1 0M974 485a11 10 0 1 0 .1 0"/>
+<path fill="{{ moon }}" opacity=".32" d="M578 434Q939 418 1050 451Q934 432 578 434M1112 409Q1308 376 1562 387L1314 391Z"/>
+</g>
+{% endblock %}
+<g id="town">
+{{ ridge("far", 0.5, 0.7, 520, "M0 536C40 528 90 566 150 584C220 604 300 606 380 584C450 562 520 516 600 510C700 506 780 588 880 584S1040 536 1130 544S1290 602 1380 580S1530 500 1600 508") }}
+{{ ridge("mid", 0.34, 0.5, 590, "M0 640C90 640 150 575 260 575S430 645 560 664S760 612 860 622S1060 690 1180 676S1420 584 1600 604") }}
+{{ pines(0.32, [(118, 615, 0.4), (142, 607, 0.55), (406, 629, 0.5), (430, 638, 0.7), (458, 647, 0.5), (1316, 644, 0.5), (1342, 636, 0.65), (1372, 628, 0.5), (1402, 620, 0.7), (1432, 613, 0.5)]) }}
+{# The observatory, with its shutter open #}
+
+<g transform="translate(298 579)scale(1.62)">
+    <path fill="{{ night }}" d="M-32 8H76V24h-107Z"/>
+    <path d="M-32 12V-20H32V12ZM32 12V-6H76V12Z" fill="{{ night }}"/>
+    <path d="M-38-21A38 38 0 0 1 38-21Z" fill="{{ ground | mix(glow, 0.24) }}"/>
+    <path d="M8-58A38 38 0 0 1 38-21" fill="none" stroke="{{ moon | mix(glow, 0.3) }}" stroke-width="2.5"/>
+    <path stroke="{{ glow }}" d="M-42-20h84M-39-16h78M-35-12h70M-11-58Q12-54 12-21" fill="none"/>
+{% block shutter %}
+    <path d="M-30-44Q-22-53-12-57L-4-21H-27Z" fill="{{ c.base }}"/>
+    <path stroke="{{ c.accent }}" fill="none" d="M-28-45L-25-22H-6L-13-56"/>
+    <g transform="translate(-15 -32)rotate(-25)">
+        <path fill="{{ night }}" stroke="{{ glow }}" d="M-6 0V-57H6V0Z"/>
+        <path stroke="{{ moon }}" d="M5-12V-55"/>
+        <path fill="{{ glow }}" d="M-8-59H8V-54H-8ZM-7-30H7V-27H-7Z"/>
+    </g>
+    <path fill="{{ glow }}" d="M-21-22v-8h2v-4h7v4h2v8Z"/><circle cx="-16" cy="-32" r="2" fill="{{ night }}"/>
+{% endblock %}
+    <path stroke="{{ lamp }}" stroke-width="5" stroke-dasharray="3 5" d="M-26-4h54"/>
+{% if c == theme.dark %}
+    <ellipse rx="74" ry="14" fill="url(#bloom)"/>
+{% endif %}
+    <path d="M46 0h6v6h-6zM59 0h6v6h-6z" fill="{{ lamp }}"/>
+</g>
+<path fill="{{ night }}" d="M0 695Q247 568 390 608T705 759V900H0Z"/>
+<g id="copse" fill="{{ night }}">
+ <use href="#pine" transform="translate(212 623)scale(.65)"/>
+ <use href="#pine" transform="translate(183 635)scale(.48)"/>
+ <use href="#pine" transform="translate(235 620)scale(.4)"/>
+</g>
+<use href="#copse" x="238" y="14"/>
+<use href="#copse" x="268" y="43"/>
+{{ ridge("near", 0.2, 0.42, 660, "M0 660C120 640 240 638 360 706S640 742 800 724S1080 690 1240 712S1480 690 1600 668") }}
+{{ pines(0.17, [(196, 666, 0.9), (230, 673, 1.15), (264, 680, 0.8), (346, 704, 0.7), (378, 714, 0.95), (1318, 722, 0.9), (1352, 720, 1.2), (1390, 716, 0.8), (1452, 705, 1)]) }}
+{{ houses("back", 0.12, [
+    (468, 762, 0.62, "M6 14h12v14h-12z"),
+    (584, 762, 0.66, "M8 12h11v15h-11zM28 12h11v15h-11z"),
+    (690, 764, 0.6, "M-42 18h12v13h-12z"),
+    (868, 758, 0.68, "M-44 18h12v13h-12z"),
+    (976, 762, 0.6, "M14 12h12v14h-12z"),
+    (1072, 756, 0.66, "M8 12h11v15h-11zM28 12h11v15h-11z"),
+    (1188, 764, 0.6, "M22 12h12v15h-12z"),
+]) }}
+<path d="M0 800C300 776 560 794 800 792S1200 780 1600 800V900H0Z" fill="{{ ground | mix(glow, 0.12) }}"/>
+{{ pines(0.12, [(426, 798, 0.9), (640, 802, 0.9), (1026, 800, 0.95), (1240, 798, 1.1)]) }}
+{# The clock tower #}
+<g transform="translate(784 830)">
+    <path d="M-17 20V-88H17V20Z" fill="{{ night }}"/>
+    <path d="M-22-86L0-134 22-86Z" fill="{{ ground | mix(glow, 0.3) }}"/>
+    <path d="M0-134L22-86" stroke="{{ moon | mix(glow, 0.5) }}" stroke-width="2.5" stroke-linecap="round"/>
+    <path fill="none" stroke="{{ glow }}" stroke-width="2" d="M-20-82h40M-20-42h40m-32 6v15m6-15v15m6-15v15m6-15v15m6-15v15"/>
+{% if c == theme.dark %}
+    <circle cy="-66" r="48" fill="url(#bloom)"/>
+{% endif %}
+    <circle cy="-66" r="10" fill="{{ lamp }}"/>
+    <path d="M0-72V-66{{ "L-4-62" if c == theme.light else "L4-63" }}" fill="none" stroke="{{ night }}" stroke-width="2" stroke-linecap="round"/>
+</g>
+{{ houses("row", 0.04, [
+    (522, 806, 0.92, "M20 10h13v18h-13z"),
+    (714, 814, 0.84, "M12 10h12v17h-12z"),
+    (912, 810, 0.96, "M4 10h12v17h-12zM24 10h12v17h-12zM-42 18h12v13h-12z"),
+    (1138, 812, 0.88, "M20 12h13v17h-13z"),
+]) }}
+{{ ridge("front", 0.03, 0.05, 790, "M0 790C160 776 330 812 500 832S780 836 960 846S1360 830 1600 776") }}
+{{ pines(0.03, [(34, 796, 1.9), (92, 796, 2.5), (156, 798, 1.7), (214, 800, 2.1), (292, 808, 1.4), (1300, 834, 1.3), (1360, 826, 1.8), (1428, 816, 1.5)]) }}
+
+<path fill="{{ glow }}" opacity=".53" d="M492 900q314-22 189-49-27-6 51-12-42 10 0 12 225 10-64 49"/>
+<path stroke="{{ lamp }}" stroke-width="2" stroke-linecap="round" d="M701 847h9M714 852h6M739 863h16M756 873h24M715 883h30M693 888h16M689 891h5"/>
+</g>
+<g id="watch">
+{# The owl's tree #}
+<path d="M2200 246L1560 300C1470 316 1360 306 1250 318C1190 326 1130 316 1064 324C1130 334 1190 338 1252 332C1370 322 1470 340 1552 336L2200 359ZM1420 318C1390 290 1370 262 1326 250C1364 270 1376 300 1400 322ZM1330 326C1310 350 1290 362 1262 372C1300 368 1326 350 1350 328Z" fill="{{ night }}"/>
+<g fill="{{ night }}">
+{% for x, y, turn in [(1068, 324, 170), (1074, 322, 215), (1222, 320, -50), (1266, 371, 150), (1264, 372, 205), (1280, 368, 80), (1300, 316, -70), (1328, 252, 190), (1330, 252, 240), (1366, 280, -40), (1420, 330, 60), (1470, 314, -60)] %}
+    <use href="#leaf" transform="translate({{ x }} {{ y }})rotate({{ turn }})"/>
+{% endfor %}
+</g>
+<g transform="translate(1146 322)scale(1.33)">
+    <path d="M-31-124C-24-115-12-112 0-112S24-115 31-124C34-112 43-103 43-86C43-76 40-70 42-60C48-30 36-6 12 2L8 40C4 44-4 44-8 40L-12 2C-36-6-48-30-42-60C-40-70-43-76-43-86C-43-103-34-112-31-124Z" fill="{{ night }}"/>
+    <path d="M-40-78Q-26-6 0 0Q26-6 40-78M-32-119Q0-91 32-119L15-95H-15Z" fill="{{ glow }}" opacity=".34"/>
+    <path fill="none" stroke="{{ c.accent }}" d="M-32-123Q-49-97-42-68T-26-6M31-123Q51-93 41-69"/>
+    <g fill="none" stroke="{{ ground | mix(glow, 0.5) }}" stroke-width="2.5" stroke-linecap="round">
+        <path d="M-41-56C-31-42-30-20-19-6M41-56C31-42 30-20 19-6M-12-50l4 5 4-5M4-50l4 5 4-5M-4-37l4 5 4-5M-12-24l4 5 4-5M4-24l4 5 4-5"/>
+    </g>
+    <g fill="{{ ground | mix(glow, 0.5) }}"><circle cx="-17" cy="-85" r="19"/><circle cx="17" cy="-85" r="19"/></g>
+{% block eyes %}
+    <g fill="{{ lamp }}"><circle cx="-15" cy="-85" r="10"/><circle cx="15" cy="-85" r="10"/><path d="M-15-1h4v7h-4zM-8-1h4v7h-4zM4-1h4v7h-4zM11-1h4v7h-4z"/></g>
+    <g fill="{{ night }}"><circle cx="-15" cy="-85" r="5.5"/><circle cx="15" cy="-85" r="5.5"/><path d="M-6-80H6L0-66Z"/></g>
+    <path fill="{{ c.on_select }}" d="M-19-88a2 2 0 1 0 .1 0M11-88a2 2 0 1 0 .1 0"/>
+    <path fill="{{ lamp }}" d="M-4-80H4L0-69Z"/>
+    <path fill="none" stroke="{{ c.accent }}" d="M-34-103Q-27-114 0-99Q24-113 33-104M-34-72Q-25-62-13-67M34-72Q25-62 13-67" />
+</g>
+</g>
+{% endblock %}
+</svg>

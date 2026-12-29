@@ -1,0 +1,53 @@
+{% extends "themes/night-shift/scene-dark.svg.j2" %}
+
+{% block air %}
+<linearGradient id="sky" x2=".1" y2=".78">
+ <stop stop-color="{{ c.downloading | mix(c.raised, 0.54) }}"/>
+ <stop offset=".46" stop-color="{{ c.select }}"/>
+ <stop offset=".78" stop-color="{{ dawn }}"/>
+ <stop offset="1" stop-color="{{ moon }}"/>
+</linearGradient>
+<radialGradient id="sun">
+ <stop offset=".48" stop-color="{{ moon }}"/>
+ <stop offset=".57" stop-color="{{ dawn }}" stop-opacity=".68"/>
+ <stop offset="1" stop-color="{{ dawn }}" stop-opacity="0"/>
+</radialGradient>
+<g id="balloon">
+ <path fill="none" stroke="{{ night }}" stroke-width="2" d="M-17 65l8 28H9l8-28"/>
+ <path fill="{{ night }}" d="M-11 88H11L8 105H-8Z"/>
+ <path fill="currentColor" d="M-13 74C-29 47-67 23-60-19C-48-90 50-85 60-19C68 23 26 52 13 74Z"/>
+ <path fill="{{ moon }}" d="M-12 72C-29 32-73-39-13-65Q-48-46-7 72ZM6 72Q41-40 11-65C64-45 33 29 11 72Z"/>
+ <path fill="{{ night }}" opacity=".32" d="M-21-62Q-51-15-19 18T57 10Q54 29 13 74H-13C-20 50-104-17-21-62"/>
+ <path stroke="{{ night }}" stroke-width="5" d="M-14 73h28"/>
+</g>
+{% endblock %}
+
+{% block sky %}
+<g id="moonrise">
+ <circle cx="981" cy="299" r="428" fill="url(#sun)"/>
+ <circle cx="981" cy="299" r="200" fill="{{ c.raised }}" opacity=".89"/>
+</g>
+<path fill="{{ moon }}" opacity=".73" d="M0 295q38-48 112-32 59-100 147-26 52-12 76 32l194 25ZM649 122l154-21q59-48 124 1l144 15ZM1020 428l248-28q94-46 154-7 100-73 178-74v104Z"/>
+<path fill="{{ moon }}" opacity=".36" d="M980 493q250-24 490-8l-320 4ZM0 504q228-24 350 0l-149-7Z"/>
+<path fill="{{ c.base }}" opacity=".52" d="M0 306l533-4-137 13H0ZM302 429l138-4q56-41 113-5l249 14ZM1380 442l220-9v13Z"/>
+<use href="#balloon" transform="translate(150 331)scale(.52)" color="{{ c.accent }}"/>
+<use href="#balloon" transform="translate(354 205)rotate(5)scale(1.27)" color="{{ c.error | mix(c.raised, 0.32) }}"/>
+<use href="#balloon" transform="translate(494 364)scale(.32)" color="{{ c.accent2 }}"/>
+<path fill="{{ night }}" d="M212 149q26 0 31 16 14-14 32-8-20 3-34 18-7-18-29-26M95 202q16-5 23 5 6-10 21-7-15 4-20 14Z"/>
+{% endblock %}
+
+{% block shutter %}
+<path d="M-26-48Q-22-53-12-57L-4-21H-27Z" fill="{{ mist }}"/>
+<path stroke="{{ moon }}" d="M-24-49L-21-22M-14-56L-8-22"/>
+<path fill="{{ night }}" d="M-1-59q-3-6 4-9l-2-5 7-2 5 3-4 1-2 9 6 5Z"/>
+<path d="M-27-40h14m-14 6h16m-16 6h17" stroke="{{ night }}" opacity=".45"/>
+{% endblock %}
+
+{% block eyes %}
+<path stroke="{{ night }}" stroke-width="4" stroke-linecap="round" d="M-28-85q10 12 20 0M8-85q10 12 20 0" fill="none"/>
+    <path fill="{{ dawn }}" d="M-4-80H4L0-69ZM-15-1h4v7h-4zM-8-1h4v7h-4zM4-1h4v7h-4zM11-1h4v7h-4z"/>
+    <path stroke="{{ moon }}" stroke-width="2" d="M32-119Q47-91 41-69M-24-77h6m35 0h6" fill="none"/>
+</g>
+<path stroke="{{ dawn }}" stroke-width="2" d="M1208 322Q1322 313 1532 303M1329 250Q1365 259 1386 284" fill="none"/>
+</g>
+{% endblock %}
