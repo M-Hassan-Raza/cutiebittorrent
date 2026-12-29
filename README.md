@@ -23,6 +23,9 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/black-sun.webp" alt="Black Sun: login page and main window, light and dark"><br><b>Black Sun</b><br>Carbon, bone and silver. Heavy type and ranks of square lights under an eclipse.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/black-sun-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/black-sun-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/black-sun-webui.zip">WebUI</a></td>
+<td width="50%" valign="top"><img src="docs/construct.webp" alt="Construct: login page and main window, light and dark"><br><b>Construct</b><br>A bone-white training room and a black terminal lit with green phosphor.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/construct-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/construct-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/construct-webui.zip">WebUI</a></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="docs/mochi.webp" alt="Mochi: login page and main window, light and dark"><br><b>Mochi</b><br>Warm cream, strawberry and matcha, with every corner rounded off.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-webui.zip">WebUI</a></td>
 </tr>
 </table>

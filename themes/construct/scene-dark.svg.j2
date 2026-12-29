@@ -1,0 +1,171 @@
+{# Rain made of invented glyphs, falling on a wet black floor around the one lit doorway. #}
+{# Each glyph starts at the top left of a cell 10 wide and 12 high. #}
+{% set glyphs = [
+    "m1 2c0 8 8 8 8 0m-4-1v6m-2 4h4", "m2 1v10m0-5h6m0-3v6", "m1 11h8m-8-4c0-8 8-8 8 0", "m1 1v5h8v-5m-4 5v5",
+    "m1 11v-6l4-4 4 4v6m-5-4h2", "m1 1h8m-4 3v4m-4 3h8", "m1 4l4-3 4 3m-8 4l4-3 4 3m-8 3h8", "m1 6h3v-5h5m-5 10h5v-5",
+    "m3 1h6v4m0 2v4h-6m-2-7v4", "m2 2h1m4 0h1m-7 4h8m-7 5h1m4 0h1",
+] %}
+{# A string of them, from its head at the bottom up, fading as it goes. #}
+{% macro string(id, order) %}
+<g id="{{ id }}">
+<use href="#drops"/>
+{% for first, last, opacity in [(0, 1, 1), (1, 4, 0.9), (4, 8, 0.58), (8, 13, 0.32), (13, 20, 0.14)] %}
+<path opacity="{{ opacity }}"{% if first == 0 %} stroke="{{ c.accent2 }}"{% endif %} d="{% for i in range(first, last) %}M0-{{ i * 15 + 12 }}{{ glyphs[order[i] | int] }}{% endfor %}"/>
+{% endfor %}
+</g>
+{% endmacro %}
+{# A string that has reached the floor, with its reflection. #}
+{% macro landed(id, x, y, size) %}
+<use href="#{{ id }}" transform="translate({{ x }} {{ y }})scale({{ size }})"/>
+<use href="#{{ id }}" transform="translate({{ x }} {{ y }})scale({{ size }} -{{ size * 0.6 }})" opacity=".2"/>
+{% endmacro %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<style>
+@media(min-aspect-ratio:2/1){
+    #shaftLight {transform:translate(0,76px)}
+}
+@media(max-aspect-ratio:1/1){
+    #call {transform:translate(101.5px,421px) scale(.55)}
+    #frame {opacity:.52}
+    #front, #ripples {transform:translate(171px,0)}
+    #rain {transform:translate(406px,-55px) scale(.8)}
+    #shaftLight {display:none}
+}
+@media(max-aspect-ratio:1/1) and (max-height:700px){
+    #call {transform:translate(254px,546px) scale(.43)}
+}
+</style>
+<defs>
+<radialGradient id="halo">
+ <stop stop-color="{{ c.on_select }}"/><stop offset=".07" stop-color="{{ c.accent }}"/>
+ <stop offset=".3" stop-color="{{ c.accent }}" stop-opacity=".36"/>
+ <stop offset="1" stop-color="{{ c.accent }}" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="shaft" x2="0" y2="1">
+ <stop stop-color="{{ c.accent }}" stop-opacity="0"/>
+ <stop offset=".86" stop-color="{{ c.accent }}" stop-opacity=".22"/>
+ <stop offset="1" stop-color="{{ c.accent2 }}" stop-opacity=".26"/>
+</linearGradient>
+<radialGradient id="cone" cy=".1" r=".95">
+ <stop stop-color="{{ c.accent2 }}" stop-opacity=".36"/>
+ <stop offset=".4" stop-color="{{ c.accent }}" stop-opacity=".14"/>
+ <stop offset="1" stop-color="{{ c.accent }}" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="bakelite" x2=".1" y2="1">
+ <stop stop-color="{{ c.accent2 }}"/><stop offset=".04" stop-color="{{ c.outline }}"/>
+ <stop offset=".18" stop-color="{{ c.line }}"/><stop offset=".43" stop-color="{{ c.base }}"/>
+ <stop offset="1" stop-color="{{ c.on_accent }}"/>
+</linearGradient>
+{% from "themes/construct/telephone.svg.j2" import phone with context %}
+{{ phone(c.base, c.accent2, c.line, c.on_select) }}
+<g id="drops" stroke="none">
+ <ellipse rx="39" ry="55" cy="-8" cx="5" fill="url(#halo)" opacity=".48"/>
+ <path fill="{{ c.accent }}" d="M0 4h2v2H0zM11 12h4v4h-4zM-5 17h2v3h-2zM9 30h2v2H9z"/>
+</g>
+<g id="pool" stroke="{{ c.accent }}" fill="none">
+ <ellipse rx="34" ry="5"/><ellipse rx="62" ry="9" stroke-dasharray="63 27" opacity=".65"/>
+ <ellipse rx="100" ry="15" stroke-dasharray="37 88 143 58" opacity=".31"/>
+</g>
+{{ string("a", "03725918460372951846") }}
+{{ string("b", "81546307295814630729") }}
+{{ string("c", "46920385174692038517") }}
+<pattern id="jamb" x="8" width="16" height="120" patternUnits="userSpaceOnUse">
+<path fill="none" stroke="{{ c.accent }}" stroke-width="1.5" d="{% for glyph in "50836194" %}M3 {{ loop.index0 * 15 + 2 }}{{ glyphs[glyph | int] }}{% endfor %}"/>
+</pattern>
+<radialGradient id="haze" cy=".62" r=".6">
+<stop stop-color="{{ c.select }}"/>
+<stop offset=".5" stop-color="{{ c.select | mix(c.base, 0.7) }}"/>
+<stop offset="1" stop-color="{{ c.base }}"/>
+</radialGradient>
+<linearGradient id="floor" x2="0" y2="1">
+<stop stop-color="{{ c.base }}" stop-opacity="0"/>
+<stop offset=".3" stop-color="{{ c.base }}" stop-opacity=".85"/>
+</linearGradient>
+<radialGradient id="light" cy=".58" r=".62">
+<stop offset=".3" stop-color="{{ c.accent | mix(c.base, 0.3) }}"/>
+<stop offset="1" stop-color="{{ c.accent | mix(c.base, 0.86) }}"/>
+</radialGradient>
+<linearGradient id="spill" x2="0" y2="1">
+<stop stop-color="{{ c.accent }}" stop-opacity=".28"/>
+<stop offset="1" stop-color="{{ c.accent }}" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#haze)"/>
+<path d="M0 540H1600V900H0Z" fill="url(#floor)"/>
+<g fill="none" stroke="{{ c.accent }}" stroke-width="1.6">
+{# Reuse a whole bank of falling code at two distances. #}
+<g id="rain">
+<g id="curtain" opacity=".41">
+{% for i in range(20) %}
+<use href="#{{ "abc"[i % 3] }}" transform="translate({{ i * 23 + i * i * 7 % 17 }} {{ 612 - (i * 37 % 13) * 39 }})scale(.74)"/>
+{% endfor %}
+</g>
+<use href="#curtain" transform="translate(1600 0)scale(-1 1)"/>
+<use href="#curtain" transform="translate(180 -50)scale(.86 1.06)"/>
+<use href="#curtain" transform="translate(1030 10)scale(.92 .96)"/>
+<use href="#curtain" transform="translate(640 40)scale(1.1 .68)" opacity=".55"/>
+<use href="#curtain" transform="translate(48 927)scale(1.1 -.45)" opacity=".18"/>
+<use href="#curtain" transform="translate(1520 927)scale(-1 -.45)" opacity=".18"/>
+</g>
+<g opacity=".6">
+{% for x, y in [(14, 640), (96, 470), (166, 656), (232, 380), (306, 648), (352, 560), (424, 660), (476, 420), (540, 652), (1052, 660), (1104, 390), (1160, 650), (1236, 520), (1282, 662), (1350, 640), (1424, 340), (1498, 656), (1566, 500)] %}
+{% if y > 600 %}
+{{ landed("abc"[loop.index0 % 3], x, y, 0.8) }}
+{% else %}
+<use href="#{{ "abc"[loop.index0 % 3] }}" transform="translate({{ x }} {{ y }})scale(.8)"/>
+{% endif %}
+{% endfor %}
+</g>
+</g>
+{# The doorway, and frame after frame of the corridor behind it. #}
+<g id="frame">
+<ellipse cx="800" cy="720" rx="754" ry="115" fill="url(#halo)"/>
+<path d="M600 720H1000L1144 900H456Z" fill="url(#spill)"/>
+<path d="M600 720H1000L1133 900H467Z" fill="url(#spill)"/>
+<path d="M600 110H1000V720H600Z" fill="url(#light)"/>
+<g fill="none" stroke="{{ c.base }}">
+{% for size, width in [(0.96, 14), (0.84, 10), (0.74, 7), (0.66, 5)] %}
+<path stroke-width="{{ width }}" opacity="{{ 0.8 - loop.index0 * 0.17 }}" d="M{{ 800 - 200 * size }} {{ 470 + 250 * size }}V{{ 470 - 360 * size }}H{{ 800 + 200 * size }}V{{ 470 + 250 * size }}"/>
+{% endfor %}
+</g>
+<path d="M600 720L720 570H880L1000 720Z" fill="url(#shaft)"/>
+<path d="M600 720H1000M545 775H1055M456 866H1144M687 720L618 900M913 720L982 900" stroke="{{ c.accent2 }}" opacity=".34"/>
+<path d="M584 720V94H1016V720H1000V110H600V720Z" fill="{{ c.base }}"/>
+<path d="M584 720V94H600V720ZM1000 720V94H1016V720Z" fill="url(#jamb)"/>
+<path d="M600 720V110H1000V720" fill="none" stroke="{{ c.accent2 }}" stroke-width="2"/>
+<ellipse cx="800" cy="107" rx="285" ry="14" fill="url(#halo)"/>
+<ellipse cx="800" cy="720" rx="457" ry="17" fill="url(#halo)"/>
+</g>
+<g id="front" fill="none" stroke="{{ c.accent }}" stroke-width="1.6">
+{% for x, y, size in [(60, 742, 1.7), (196, 600, 1.5), (268, 800, 2.1), (398, 750, 1.6), (506, 846, 2.4), (1086, 780, 1.9), (1240, 405, 1.8), (1380, 524, 1.3), (1474, 760, 1.7)] %}
+{% set strand = "cab"[loop.index0 % 3] %}
+{% if y < 640 %}
+<use href="#{{ strand }}" transform="translate({{ x }} {{ y }})scale({{ size }})"/>
+{% else %}
+{{ landed(strand, x, y, size) }}
+{% endif %}
+{% endfor %}
+</g>
+<g id="ripples" opacity=".56">
+ <use href="#pool" x="279" y="800"/><use href="#pool" x="406" y="750"/>
+ <use href="#pool" x="518" y="846"/><use href="#pool" x="1096" y="780"/>
+ <use href="#pool" x="1483" y="760"/>
+</g>
+<g id="call">
+ <g id="shaftLight">
+  <path fill="url(#cone)" d="M1216 103h111l302 590H910Z"/>
+  <path d="M1225-80V88m90 0V-80" stroke="{{ c.outline }}" stroke-width="2"/>
+  <path d="M1209 104l13-21h96l13 21Z" fill="{{ c.base }}" stroke="{{ c.outline }}"/>
+  <ellipse fill="url(#halo)" cx="1270" cy="104" rx="154" ry="36"/>
+  <path stroke="{{ c.on_select }}" d="M1215 104h110" stroke-width="4"/>
+ </g>
+ <ellipse fill="url(#halo)" cx="1274" cy="694" rx="322" ry="64" opacity=".62"/>
+ <ellipse fill="{{ c.base }}" cx="1270" cy="696" rx="146" ry="9" opacity=".85"/>
+ <use href="#phone" transform="translate(1270 694)scale(1 -.82)" opacity=".24"/>
+ <g stroke="{{ c.base }}" stroke-width="9"><path id="lead" fill="none" d="M1392 554C1490 580 1344 702 1448 714S1650 817 1500 812 1331 754 1280 789 1149 863 1120 848Q960 816 845 1020"/>
+ </g><use href="#lead" stroke="{{ c.outline }}" stroke-width="7" stroke-dasharray="2 4"/>
+ <use href="#phone" x="1270" y="694"/>
+ <path d="M1150 694h243" stroke="{{ c.accent }}" opacity=".5"/>
+</g>
+<path stroke="{{ c.base }}" opacity=".27" stroke-width="2" stroke-dasharray="41 45 129 19 32 58" d="M150 730h340M0 750h490M-80 785h530M230 797h190M40 819h380M-60 860h440"/>
+</svg>
