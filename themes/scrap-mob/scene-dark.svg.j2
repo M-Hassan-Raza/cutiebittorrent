@@ -1,0 +1,139 @@
+{# The midnight shift leaves the foundry. A moving scrap heap built around a pair of enormous tyres. #}
+{% set day = c == theme.light %}
+{% set tar, steel, tin, lime, yolk, rust, hot = (c.text, c.muted, c.outline, c.accent | mix(c.hover, 0.29), c.select, c.error, c.raised) if day else (c.base, c.line, c.outline, c.accent, c.seeding, c.error, c.on_select) %}
+{% set moss = lime | mix(tar, 0.52) %}
+{% set ochre = yolk | mix(tar, 0.38) %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="smog" x2="0" y2="1">
+{% block sky %}
+<stop stop-color="{{ tar }}"/><stop offset=".39" stop-color="{{ moss }}"/><stop offset=".69" stop-color="{{ lime }}"/><stop offset="1" stop-color="{{ yolk }}"/>
+{% endblock %}
+</linearGradient>
+<linearGradient id="road" x2="0" y2=".8"><stop stop-color="{{ tin }}"/><stop offset="1" stop-color="{{ tar }}"/></linearGradient>
+<linearGradient id="paint" x2=".2" y2="1"><stop stop-color="{{ lime }}"/><stop offset=".58" stop-color="{{ moss }}"/><stop offset="1" stop-color="{{ steel }}"/></linearGradient>
+<linearGradient id="pipe"><stop stop-color="{{ steel }}"/><stop offset=".3" stop-color="{{ tin }}"/><stop offset=".37" stop-color="{{ steel }}"/><stop offset="1" stop-color="{{ tar }}"/></linearGradient>
+<pattern id="checks" width="40" height="40" patternUnits="userSpaceOnUse">
+<path fill="{{ tar }}" d="M0 0H40V40H0Z"/><path fill="{{ hot }}" d="M0 0H20V20H0ZM20 20H40V40H20Z"/>
+</pattern>
+<radialGradient id="flash"><stop stop-color="{{ hot }}"/><stop offset=".22" stop-color="{{ yolk }}"/><stop offset="1" stop-color="{{ yolk }}" stop-opacity="0"/></radialGradient>
+<g id="nut"><path d="M-9 0L-5-8H5L9 0L5 8H-5Z" fill="{{ tin }}" stroke="{{ tar }}" stroke-width="3"/><path d="M-5 2L5-3" stroke="{{ tar }}" stroke-width="3"/></g>
+<g id="wheel">
+<circle r="110" fill="{{ tar }}" stroke="{{ tar }}" stroke-width="17" stroke-dasharray="22 9"/>
+<circle r="100" fill="none" stroke="{{ steel }}" stroke-width="15" stroke-dasharray="22 7"/>
+<circle r="80" fill="{{ steel }}" stroke="{{ tin }}" stroke-width="3"/>
+<circle r="63" fill="{{ tar }}" stroke="{{ yolk }}" stroke-width="12" stroke-dasharray="45 4"/>
+<circle r="47" fill="url(#pipe)" stroke="{{ tin }}" stroke-width="8" stroke-dasharray="6 13"/>
+<circle r="31" fill="{{ steel }}" stroke="{{ tar }}" stroke-width="5"/><use href="#nut" transform="scale(2)"/>
+</g>
+<g id="stack">
+<path d="M-22 284V0H23V284" fill="url(#pipe)" stroke="{{ tar }}" stroke-width="6"/>
+<path d="M-29 0H30V21H-29ZM-27 128H29V153H-27Z" fill="{{ ochre }}" stroke="{{ tar }}" stroke-width="5"/>
+<path d="M-25 153H26V213H-25Z" fill="url(#checks)"/>
+<path d="M-10 40V115M8 40V115" stroke="{{ tar }}" stroke-width="10" stroke-dasharray="14 8"/>
+</g>
+<path id="cloud" d="M0 0Q-54-22-31-65Q-116-52-119-122Q-217-91-265-193Q-416-135-451-286L-281-329Q-187-330-170-250Q-61-251-64-171Q10-170 25-108Q68-66 30-37Z"/>
+<g id="driver" stroke="{{ tar }}" stroke-width="5">
+<path d="M-100 94Q-91 20-32 20H44Q102 13 101 90" fill="{{ steel }}"/>
+<path d="M-46-6L-86-37L-65 9L-43 17L-28 58L17 69L49 46L60 1L83-46L45-20L34-54L-22-56Z" fill="{{ lime }}"/>
+<path d="M-41 3L-27 44L-8 56L31 48L46 21L22 32L-28 16M-72-20L-52 6L-53-9M52-4L69-25L54 5" fill="{{ moss }}" stroke="none"/>
+<path d="M-29 8L6 17L44 6L35 40L-3 51L-26 36Z" fill="{{ tar }}"/>
+<path d="M-18 19L-7 22L-12 32ZM-4 23L9 24L5 36ZM14 22L27 18L21 32Z" fill="{{ hot }}" stroke="none"/>
+<path d="M-16 45L-40 2L-34 42ZM24 46L53 0L42 42Z" fill="{{ hot }}" stroke-width="3"/>
+<path d="M-52-24Q-56-86 8-82Q49-75 49-31L63-24L-57-12Z" fill="{{ yolk }}"/>
+<path d="M-48-27L-40-47L40-57L48-37Z" fill="url(#checks)" stroke="none"/>
+<path d="M-45-14L-7-5L-14 7L-34 2ZM11-5L46-20L38-3L17 5Z" fill="{{ rust }}"/>
+<path d="M-6-9L-11 9L8 12L10-6" fill="{{ moss }}"/>
+</g>
+<g id="buggy">
+<path d="M-122-66L-168-307" stroke="{{ tar }}" stroke-width="9"/>
+<path d="M-165-287L-331-278L-300-243L-322-214L-150-220Z" fill="url(#checks)" stroke="{{ tar }}" stroke-width="5"/>
+<use href="#driver" transform="translate(-58 -192) rotate(5) scale(.91)"/>
+<path d="M47-82L76-176L98-173L94-99L124-156L149-144L136-59" fill="url(#pipe)" stroke="{{ tar }}" stroke-width="6"/>
+<path d="M64-165L104-154M114-140L151-124" stroke="{{ rust }}" stroke-width="11"/>
+<path d="M-195-74L-155-135H12L63-88L188-65L169 5H-151Z" fill="url(#paint)" stroke="{{ tar }}" stroke-width="12"/>
+<path d="M-152-118H20L41-90H-163M54-73H177V-47H54Z" fill="{{ yolk }}"/>
+<path d="M-175-91L-197-128L-239-136L-227-77L-186-62M128-66L223-90L185-32L215-39L188-6" fill="{{ yolk }}" stroke="{{ tar }}" stroke-width="6"/>
+<path d="M-47-108H14M-137-111H-79" stroke="{{ tar }}" stroke-width="10" stroke-dasharray="4 8"/>
+<path d="M-49-77H78V-38H-49Z" fill="url(#checks)"/>
+<use href="#wheel" transform="translate(-125) scale(.67)"/><use href="#wheel" transform="translate(124 5) scale(.56)"/>
+</g>
+</defs>
+<rect width="1600" height="960" fill="url(#smog)"/>
+{% block hour %}
+<g fill="{{ yolk }}" opacity=".21"><path d="M1211 612L786 0H1009Z"/><path d="M992 650L1251 0H1489Z"/></g>
+<g fill="{{ steel }}"><use href="#cloud" transform="translate(1362 242) scale(.84)"/><use href="#cloud" transform="translate(1505 317) scale(.73)"/></g>
+<g fill="{{ tar }}">
+<path d="M660 665L1069 530L1119 339L1144 344L1165 488L1222 461V379L1290 427L1334 236H1372L1401 503L1448 456L1480 308H1519L1554 432L1600 403V717H660"/>
+<path d="M1286 344H1535M1280 359H1542M1163 454V274M1180 448V244" stroke="{{ tar }}" stroke-width="9"/>
+</g>
+<path d="M986 551V497H1158L1230 404V343H1282V460H1470L1524 380H1600M1232 424H1452M1186 416H1321M1077 558V428H1197V318" fill="none" stroke="{{ tar }}" stroke-width="10"/>
+<path d="M1088 549V453H1135M1262 405H1291M1410 368H1490M1520 403H1596" fill="none" stroke="{{ tin }}" stroke-width="4"/>
+<path d="M1050 451L1061 393L1071 410L1096 329L1119 413L1111 451" fill="url(#flash)"/>
+<path d="M1330 264H1378M1474 327H1528M1194 490H1572M1040 580H1289M1202 527H1536" stroke="{{ yolk }}" stroke-dasharray="21 8 6 9" stroke-width="10"/>
+<ellipse cx="1367" cy="507" rx="413" ry="159" fill="url(#flash)" opacity=".68"/>
+{% endblock %}
+<path d="M0 536L339 619L750 563L874 621L1084 580L1280 666L1600 526V960H0" fill="{{ steel }}"/>
+<path d="M0 653L890 639L1324 694L1600 597V960H0" fill="url(#road)"/>
+<path d="M1600 766L693 676L1600 807M632 693L1591 960H1233M789 960L621 750L711 960" fill="{{ tar }}" opacity=".65"/>
+{% block race %}
+<use href="#buggy" transform="translate(904 650) scale(.32)"/>
+<use href="#buggy" transform="translate(1131 714) rotate(-4) scale(.41)"/>
+<use href="#buggy" transform="translate(1431 789) rotate(-6) scale(.89)"/>
+<ellipse cx="1425" cy="878" rx="258" ry="16" fill="{{ tar }}"/>
+<path d="M1006 828L1286 783L1127 841L1172 843L928 896L1089 845L869 874" fill="{{ yolk }}"/>
+{% endblock %}
+<ellipse cx="266" cy="849" rx="435" ry="62" fill="{{ tar }}"/>
+<g transform="translate(280 457) rotate(-6)">
+{% block engine %}
+<g fill="{{ tar }}"><use href="#cloud" transform="translate(-161 -273) scale(.87)"/><use href="#cloud" transform="translate(-83 -370) scale(.73)"/></g>
+<path d="M-170-249L-209-363L-166-330L-144-416L-140-274M-110-341L-118-390L-87-372L-75-438L-71-334" fill="{{ yolk }}"/>
+{% endblock %}
+<use href="#stack" x="-159" y="-282"/><use href="#stack" x="-86" y="-352"/>
+<use href="#wheel" transform="translate(-207 195) scale(1.37)"/><use href="#wheel" transform="translate(97 274) scale(1.18)"/>
+<path d="M-288 123L-308-91L-238-175H31L98-82L225-61L254 137L102 205L-14 139Z" fill="url(#paint)" stroke="{{ tar }}" stroke-width="13"/>
+<path d="M-307-81H-101V70H-302Z" fill="url(#checks)" stroke="{{ tar }}" stroke-width="10"/>
+<path d="M-232-158H-58L-69-112H-259Z" fill="{{ ochre }}"/>
+<path d="M-211-73V52M-181-78V52M-151-77V50" stroke="{{ steel }}" stroke-width="17"/>
+<path d="M-283 157L-246 47L-102 18L-4 101L-38 162L-121 87L-220 105Z" fill="{{ yolk }}" stroke="{{ tar }}" stroke-width="10"/>
+<path d="M-207 120L-119 111L-64 169L-98 147L-139 163L-120 201L-198 192Z" fill="{{ tar }}"/>
+<path d="M-167 185L-113 245L-26 257M-180 211L-126 270L-35 282" stroke="{{ tin }}" stroke-width="16" fill="none"/>
+<path d="M-201 178L-157 237L-61 244" stroke="{{ steel }}" stroke-width="18" fill="none"/>
+{# The driver leans over the top hatch. #}
+<use href="#driver" transform="translate(63 -203) scale(1.25)"/>
+<path d="M-56-127L156-149L192-76H-77Z" fill="{{ yolk }}" stroke="{{ tar }}" stroke-width="10"/>
+<path d="M-6-121L-26-93M33-125L13-97M72-128L52-100M111-132L91-104" stroke="{{ tar }}" stroke-width="17"/>
+{% block crew %}
+<path d="M-38-153L-53-119L-8-118L6-137L-3-156ZM104-160L110-128L158-136L160-155L136-171Z" fill="{{ lime }}" stroke="{{ tar }}" stroke-width="6"/>
+<path d="M-33-146L-36-122M-19-148L-21-121M-6-148L-9-125M122-152L125-132M134-155L138-135M147-154L150-140" stroke="{{ tar }}" stroke-width="4"/>
+{% endblock %}
+<path d="M-84-76H232L269-30L292 136L209 211H-44L-91 154Z" fill="url(#paint)" stroke="{{ tar }}" stroke-width="12"/>
+<path d="M-85-34H258L273 67H-80Z" fill="{{ tar }}"/>
+<path d="M-63-20L79 13L62 44L-37 31ZM132 13L244-19L232 28L147 42Z" fill="{{ yolk }}"/>
+<path d="M-98-73L81-56L101 4L-91-34M116-53L232-77L270-37L112 7" fill="url(#paint)" stroke="{{ tar }}" stroke-width="6"/>
+<path d="M89-16H120L142 78H69Z" fill="url(#pipe)" stroke="{{ tar }}" stroke-width="8"/>
+<path d="M-93 54L286 55L302 193L219 248H-56L-101 183Z" fill="{{ tar }}" stroke="{{ steel }}" stroke-width="8"/>
+<path d="M-53 68L-13 136L22 68L70 146L100 69L143 139L183 68L215 128L261 68M-29 204L8 140L40 203L100 151L129 203L174 145L198 207L253 130L260 201" fill="{{ hot }}"/>
+<path d="M-101 215L-129 65L-55 182L225 199L312 54L293 238L211 285L-39 279Z" fill="{{ yolk }}" stroke="{{ tar }}" stroke-width="10"/>
+<path d="M-21 220H199V260H-21Z" fill="url(#checks)"/>
+<path d="M-50 68L-18 121L13 68L-14 111L-29 70M32 68L67 131L93 68L71 107L59 68M109 68L143 130L175 68L134 103M194 68L217 110L251 68L223 91M-6 187L8 143L-23 187M61 189L98 154L81 190M146 191L175 147L185 195" fill="{{ tin }}" opacity=".66"/>
+<path d="M-120 101L-81 211L-20 269L174 275L-33 276L-98 214M237 213L303 91L284 213L253 247M-189-137L-116-144L-174-132M22 208L66 203L51 213L83 208M-195 61L-158 47L-174 64L-112 49M182-58L224-61L241-53L199-55" fill="{{ ochre }}"/>
+<path d="M-106 235L-134 286L-112 333L-66 314L-55 289L-33 308L-61 351L-110 358L-153 323L-163 281Z" fill="url(#pipe)" stroke="{{ tar }}" stroke-width="6"/>
+<path d="M-67 290L-48 256L-23 270L-53 310L-90 315Z" fill="{{ steel }}" stroke="{{ tar }}" stroke-width="6"/>
+<path d="M-185-256L-174-259M-125-96L-111-97M-56-59L-21-55M-234 72L-193 63M-72 190L-45 209M163-67L182-71M262 219L277 174M230 245L239 238" stroke="{{ hot }}" stroke-width="4"/>
+<path d="M-258-101L-179-119L-237-98M-81-72L-26-60L-73-60M162-47L194-63L192-54L210-58L157-38M258 170L282 147L268 174L285 163L271 193M-67 239L-31 254L-70 249M-188 71L-164 63L-182 79" fill="{{ tar }}"/>
+<path d="M-252 72L-137 47M-54-51L27-41M149-42L216-55M-72 210L-44 237M229 249L266 225" stroke="{{ tar }}" stroke-width="11" stroke-linecap="round" stroke-dasharray="1 21"/>
+<use href="#nut" x="-88" y="66"/><use href="#nut" x="106" y="41"/><use href="#nut" x="264" y="91"/><use href="#nut" x="-35" y="-106"/>
+{% block headlights %}
+<ellipse cx="18" cy="11" rx="128" ry="76" fill="url(#flash)"/><ellipse cx="194" cy="12" rx="127" ry="76" fill="url(#flash)"/>
+<path d="M-31 0L66 24H-8M151 20L232-4L208 18" fill="{{ hot }}"/>
+<linearGradient id="beam"><stop stop-color="{{ yolk }}" stop-opacity=".16"/><stop offset=".8" stop-color="{{ yolk }}" stop-opacity="0"/></linearGradient>
+<path d="M165 13L1190-33V236L202 24" fill="url(#beam)"/>
+{% endblock %}
+</g>
+<path d="M62 872L112 842M481 871L578 857M1000 836L1150 810M678 833L900 891M1087 912L1354 897M1293 939L1600 932" stroke="{{ tin }}" stroke-width="5" stroke-dasharray="57 7 3 5 22 7"/>
+<path d="M499 804L573 753L554 776M531 781L541 754L569 731M48 817L9 848L57 826M604 802L654 779L614 805M838 712L902 703L878 713M1130 847L1024 895L1042 879" fill="{{ hot }}"/>
+<path d="M596 753l14-24 13 14-5 9ZM551 742l4-10 6 7ZM1118 831l10-16 6 9-8 10ZM670 853l19-17 19 16-18 8ZM1168 802l-13-10 16-9 10 10Z" fill="{{ tar }}"/>
+<path d="M0 939L433 908L289 930L671 891L432 937L471 949L182 960M1341 913L1600 899L1589 911L1355 938L1428 917" fill="{{ tin }}"/>
+<path d="M432 847L489 812L474 835L553 786L504 836L624 821L528 858L557 869L435 863M12 882L65 887L121 873L67 895" fill="{{ yolk }}"/>
+</svg>

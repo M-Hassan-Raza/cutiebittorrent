@@ -1,0 +1,56 @@
+/* Two rows of racing checks in the rolled edge of the panel. */
+{% set bolt = c.outline | mix(c.raised, 0.45) %}
+:root {
+    --checks: repeating-conic-gradient(var(--accent2) 0 25%, var(--base) 25% 50%);
+    --bolt: radial-gradient(circle, {{ bolt }} 2px, var(--line) 2px 3px, transparent 3px);
+}
+
+.filterTitle, fieldset legend {
+    color: var(--accent2);
+    font-weight: 700;
+    letter-spacing: 0.07em;
+}
+
+.tab-menu li.selected a {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+}
+
+#mochaToolbar, .mochaTitlebar {
+    background-image: linear-gradient(var(--raised), var(--window));
+    box-shadow: inset 0 -2px var(--line);
+}
+
+body:has(#loginform) #main {
+    background:
+        var(--bolt) 3px 3px / 14px 14px no-repeat,
+        var(--bolt) right 3px top 3px / 14px 14px no-repeat,
+        var(--checks) bottom / 14px 14px repeat-x,
+        var(--window);
+    border-color: var(--outline);
+    box-shadow: 6px 7px var(--line), 0 15px 40px var(--shadow);
+}
+
+#main h1 {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+#main #loginButton {
+    box-shadow: inset 0 -3px {{ c.accent | mix(c.on_accent, 0.24) }};
+}
+
+@media (orientation: portrait) {
+    body:has(#loginform) {
+        background-position: 10% center;
+        justify-content: end;
+    }
+}
+
+@media (min-aspect-ratio: 2/1) {
+    body:has(#loginform) {
+        background-position: center 46%;
+    }
+}
