@@ -1,0 +1,152 @@
+{# Noon, the first working well in days. The wind blows towards the west. #}
+{% set ink = c.text %}
+{% set rust = c.accent_hover %}
+{% set clay = c.warning | mix(c.raised,0.31) %}
+{% set fire = c.accent %}
+{% set gold = c.window %}
+{% set sun = c.raised %}
+{% set salt = c.select | mix(sun,0.37) %}
+{% set sky = c.accent2 | mix(sun,0.53) %}
+{% set steel = c.accent2 | mix(ink,0.42) %}
+{% set enamel = fire %}
+{% set trim = c.line %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMax slice">
+<defs>
+{% include "themes/wasteland/scrap.svg.j2" %}
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="{{ c.accent2 | mix(sky,0.3) }}"/><stop offset=".42" stop-color="{{ sky }}"/>
+    <stop offset=".86" stop-color="{{ sun }}"/><stop offset="1" stop-color="{{ salt }}"/>
+  </linearGradient>
+  <radialGradient id="glare">
+    <stop offset=".23" stop-color="{{ sun }}" stop-opacity=".57"/><stop offset=".48" stop-color="{{ sun }}" stop-opacity=".25"/>
+    <stop offset="1" stop-color="{{ sun }}" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="salt" x2="0" y2="1">
+    <stop stop-color="{{ sun }}"/><stop offset=".23" stop-color="{{ salt }}"/>
+    <stop offset=".81" stop-color="{{ clay }}"/><stop offset="1" stop-color="{{ rust }}"/>
+  </linearGradient>
+  <linearGradient id="steel" x2="0" y2="1">
+    <stop stop-color="{{ sun }}"/><stop offset=".14" stop-color="{{ sky }}"/><stop offset=".43" stop-color="{{ c.accent2 }}"/>
+    <stop offset=".68" stop-color="{{ steel }}"/><stop offset=".98" stop-color="{{ c.outline }}"/>
+  </linearGradient>
+  <linearGradient id="drum">
+    <stop stop-color="{{ ink }}"/><stop offset=".53" stop-color="{{ steel }}"/>
+    <stop offset=".78" stop-color="{{ sky }}"/><stop offset="1" stop-color="{{ sun }}"/>
+  </linearGradient>
+  <linearGradient id="rock" x2="0" y2="1">
+    <stop stop-color="{{ rust }}"/><stop offset=".54" stop-color="{{ fire }}"/>
+    <stop offset="1" stop-color="{{ clay }}"/>
+  </linearGradient>
+  <g id="blade">
+    <path d="M-4-35L-23-116 10-122 6-36Z" stroke="{{ ink }}" stroke-width="2" fill="url(#drum)"/>
+    <path d="M-23-116L-19-99 10-104V-122Z" fill="{{ fire }}"/>
+    <path d="M0 0L-5-103M4-38L8-101" stroke="{{ ink }}" stroke-width="2"/>
+  </g>
+  <path id="kite" d="M-51-12L-33-8-18-9-4-3 0-6 4-4 19-12 35-13 49-19 44-12 23-5 7 3 10 10-5 11-7 5-25 0-41-3Z"/>
+  <path id="crack" d="M0 0L44-25 72-20 108-39 155-37 202-46M106-38L92-57 152-77M45-25L10-43-65-35M72-20L85 2 168 17 188 36M164 17L241-12 281-13" stroke="currentColor" fill="none" stroke-width="2"/>
+  <g id="can">
+    <path d="M-17 0V-39L-9-45H10L17-38V0Z" fill="{{ fire }}" stroke="{{ ink }}" stroke-width="3"/>
+    <path d="M-13-36H15M-11-31L11-5M-11-5L11-31M-6-44V-49H8V-44" fill="none" stroke="{{ ink }}" stroke-width="3"/>
+    <path d="M14-3V-35L9-40" stroke="{{ salt }}" stroke-width="2" fill="none"/>
+  </g>
+</defs>
+<path fill="url(#sky)" d="M0 0H1600V641H0Z"/>
+<circle cx="1171" cy="168" r="472" fill="url(#glare)"/>
+<circle cx="1171" cy="168" r="103" fill="{{ sun }}"/>
+<g fill="{{ sun }}" opacity=".77">
+  <path d="M0 232Q69 203 169 220Q186 199 244 206L487 252 0 258ZM471 295L569 276 532 270Q639 252 716 292L906 310ZM1304 286L1425 271Q1490 237 1600 226V299Z"/>
+  <use href="#rift" transform="translate(33 281)scale(1.6 .64)"/>
+  <use href="#rift" transform="translate(1230 326)scale(1.4 .55)"/>
+  <use href="#rift" transform="translate(679 85)rotate(-6)scale(.8 .46)"/>
+</g>
+<g fill="{{ steel }}">
+  <use href="#kite" transform="translate(662 161)rotate(16)scale(.7)"/>
+  <use href="#kite" transform="translate(755 132)rotate(-8)scale(.46)"/>
+  <use href="#kite" transform="translate(1035 252)rotate(22)scale(.52)"/>
+</g>
+{# Strata and haze in the canyon. #}
+<path fill="{{ c.select }}" d="M0 417L358 491 404 453 480 450 527 518 666 583 884 573 1064 482 1288 519 1600 349V664H0Z"/>
+<path fill="{{ clay }}" d="M0 453L168 463 191 538 322 570 556 601 624 548 643 494 683 491 704 541 780 607 982 600 1038 564 1054 498 1149 493 1357 542 1600 524V642H0Z"/>
+<path fill="{{ salt }}" d="M678 493L689 552 728 580 699 573 758 611 841 623 769 596 705 539 684 492ZM425 523L497 548 479 452 531 522 598 566 546 598Z"/>
+<path fill="url(#rock)" d="M0 374L92 389 109 464 195 497 229 559 442 610V644H0ZM914 626L1168 546 1200 435 1229 419 1233 369 1302 367 1328 419 1401 465 1440 371 1482 361 1499 300 1600 285V641Z"/>
+<path fill="{{ clay }}" d="M1234 369L1302 367 1328 419 1389 460 1310 440 1271 397 1266 444 1237 473 1251 407ZM1500 301L1552 294 1534 344 1545 391 1518 444 1455 484 1480 420 1474 388 1496 356ZM0 408L79 419 90 468 27 459 39 518 0 527Z"/>
+<path fill="{{ rust }}" d="M1137 601L1203 504 1218 514 1212 543 1347 454 1320 489 1411 481 1443 392 1438 479 1358 545 1560 496 1600 461V599L1475 571 1291 622Z"/>
+<g fill="{{ steel }}" color="{{ steel }}">
+  <use href="#stack" transform="translate(1258 375)scale(.76)"/>
+  <use href="#stack" transform="translate(1284 373)scale(.52)"/>
+  <path d="M1223 423V346H1263M1285 340H1322V423M1250 317H1288V331H1250" stroke="{{ steel }}" stroke-width="4" fill="none"/>
+</g>
+<path d="M0 539Q359 613 596 603L865 620 1241 598 1114 613 1600 549V652H0Z" fill="{{ salt }}" opacity=".66"/>
+<path fill="url(#salt)" d="M0 621H1600V960H0Z"/>
+<g fill="{{ sun }}">
+  <use href="#rift" transform="translate(90 650)scale(2 1.8)"/><use href="#rift" transform="translate(987 633)scale(1.6 .61)"/>
+  <use href="#rift" transform="translate(435 688)scale(2.7 1.34)"/>
+</g>
+<path fill="{{ c.outline }}" d="M797 621H812L1479 960H166Z"/>
+<path fill="{{ c.muted }}" d="M797 621H812L1346 960H302Z"/>
+<path fill="{{ salt }}" d="M798 636h3v9h-4M796 656h6v19h-8M790 699h11v36h-14M781 785h20v76h-25M752 951h42v9h-43ZM683 688L252 960H226M931 689L1397 960H1430"/>
+<g color="{{ ink }}" opacity=".43">
+  <use href="#crack" x="576" y="892"/>
+  <use href="#crack" transform="translate(1106 765)scale(1.4 .8)"/>
+  <use href="#crack" transform="translate(155 889)scale(1.8 1)"/>
+  <use href="#crack" transform="translate(711 758)scale(.72 .5)"/>
+</g>
+<path fill="url(#scour)" opacity=".37" d="M0 623H1600V960H0Z"/>
+<g color="{{ ink }}">
+  <use href="#tower" transform="translate(1014 668)scale(.29)" opacity=".56"/>
+  <use href="#tower" transform="translate(1128 695)scale(.46)" opacity=".8"/>
+  <use href="#tower" transform="translate(1485 805)rotate(7)scale(1.16)"/>
+  <path fill="none" stroke="{{ ink }}" stroke-width="2" d="M987 567Q1043 566 1084 534Q1253 566 1425 390M1425 390Q1546 343 1622 280M1042 567Q1122 568 1172 534Q1370 532 1645 387M994 543Q1065 541 1096 497Q1260 530 1465 300Q1553 217 1635 111M1034 543Q1118 530 1160 497Q1295 497 1337 422l4 5 8-7"/>
+</g>
+<path d="M1417 793L1158 837 1186 840 1423 799ZM1552 810L1260 849H1303L1559 814ZM1417 797L1460 825 1282 817 1332 847 1210 828 1222 826 1311 839 1263 814 1442 821ZM1100 695L1048 704H1068L1110 695ZM995 669L957 673H974L1009 669Z" fill="{{ ink }}" opacity=".52"/>
+{# Salvaged wind pump and corrugated cistern. #}
+<g transform="translate(389 200)">
+  <path d="M-66 540L-12-12H12L66 540M-49 382H49L-38 282H38L-30 195H30L-15 82H15L-8 0M-49 382L38 282-30 195 15 82-8 0M-31 193H30M-59 469H59M0 0V469" stroke="{{ ink }}" stroke-width="6" fill="none"/>
+  <circle r="97" stroke="{{ ink }}" stroke-width="4" fill="none"/>
+{% for a in range(0,360,24) %}
+  <use href="#blade" transform="rotate({{ a }})"/>
+{% endfor %}
+  <circle r="15" fill="{{ fire }}" stroke="{{ ink }}" stroke-width="5"/>
+  <circle r="6" fill="{{ sun }}"/>
+</g>
+<g transform="translate(153 554)" stroke="{{ ink }}">
+  <path d="M-87 193L-71-12H71L87 193M-77 0L81 162M77 0L-81 162M-92 55H92M-101 0H101" fill="none" stroke-width="9"/>
+  <path d="M-93 0V-126L0-161 93-126V0Z" fill="url(#drum)" stroke-width="5"/>
+  <path d="M-109-124L0-165 109-124Z" fill="{{ rust }}" stroke-width="5"/>
+  <path stroke-width="190" stroke-dasharray="2 10" d="M0-124V0" opacity=".53"/>
+  <path d="M-85 0V-133M-65 0V-138M87-3V35H113V72M-80-110H-65M-80-92H-65M-80-74H-65M-80-56H-65" stroke-width="4" fill="none"/>
+</g>
+<path d="M69 553L43 747M89 553L63 747M59 615L79 618M56 634L76 637M53 653L73 656M50 672L70 675M47 691L67 694M44 710L64 713M41 729L61 732" fill="none" stroke="{{ ink }}" stroke-width="3"/>
+<path d="M52 465H256M52 507H256M52 533H256" stroke="{{ steel }}" stroke-width="6"/>
+<path d="M99 434H148V550H99Z" fill="{{ ink }}" opacity=".33"/>
+<path d="M156 394V359H176V397M153 465V424H200V454M388 400L442 368M405 383V537M395 389V537M395 412H405M395 432H405M395 452H405M395 472H405M395 492H405M395 512H405M395 532H405" fill="none" stroke="{{ ink }}" stroke-width="4"/>
+<path d="M92 560Q240 593 373 439" stroke="{{ ink }}" fill="none" stroke-width="3"/>
+<path d="M0 734L152 732 262 747 116 775 552 793 613 809 466 825 0 819ZM0 764L39 749H0Z" fill="{{ ink }}" opacity=".58"/>
+<g transform="translate(403 808)" fill="{{ ink }}">
+{% include "themes/wasteland/rig.svg.j2" %}
+</g>
+<path d="M86 557Q230 607 371 438L347 492Q284 542 237 557L220 562 214 572 201 570Q140 600 93 591Z" fill="{{ fire }}"/>
+<path d="M86 557Q230 607 371 438L332 471Q227 566 86 557" fill="{{ rust }}"/>
+<path stroke="{{ ink }}" stroke-width="3" d="M0 549L86 557M371 438L405 418M347 492L389 497M93 591L70 604"/>
+<path d="M105 570L124 571 128 584 108 582ZM266 531L302 510 291 534 260 546Z" fill="{{ rust }}"/>
+<path stroke="{{ salt }}" opacity=".7" stroke-dasharray="3 5" stroke-width="2" fill="none" d="M94 586Q197 604 349 487M180 570L178 582"/>
+<path fill="none" stroke="{{ ink }}" stroke-width="8" d="M266 621Q264 669 222 675"/>
+<g transform="translate(502 824)">
+  <path d="M-48-1L-99 11H-70L-40 6-3 9 18 2ZM64 14L18 25H68L113 16Z" fill="{{ ink }}" opacity=".76"/>
+  <use href="#can" transform="translate(-58 2)rotate(-10)"/>
+  <use href="#can"/>
+  <use href="#can" transform="translate(67 0)rotate(90)"/>
+</g>
+{# The chassis of a car half swallowed by the bank. #}
+<g transform="translate(1387 896)rotate(-9)" fill="{{ ink }}">
+  <path d="M-148 0V-19L-137-42-53-51-9-89 86-86 133-46 188-37 215-3Z"/>
+  <path fill="{{ salt }}" d="M-40-53L-6-81H29V-54ZM43-80L81-78 112-49 41-53Z"/>
+  <path fill="{{ rust }}" d="M-141-33L-51-46 123-44 174-28 28-36-72-23Z"/>
+  <path d="M-57-50L-122-89M0-88H80L121-53M-41-29V-8H39V-28M48-26H92M-133-18H-112" stroke="{{ clay }}" stroke-width="4" fill="none"/>
+  <use href="#tire" x="-86"/><use href="#tire" x="127"/>
+</g>
+<path fill="{{ ink }}" d="M0 890L90 882 151 907 268 935 311 960H0ZM1096 960L1229 902 1380 887 1447 865 1600 823V960Z"/>
+<path fill="{{ rust }}" d="M0 856L121 875 197 915 91 890 0 902ZM1379 904L1517 863 1600 844V813L1496 851Z"/>
+<use href="#grit" transform="translate(1170 907)scale(1.7 .72)" fill="{{ clay }}" color="{{ clay }}"/>
+<path d="M0 0H1600V960H0Z" fill="url(#scour)" opacity=".081"/>
+</svg>

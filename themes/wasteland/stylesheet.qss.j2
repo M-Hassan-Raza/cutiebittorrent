@@ -1,0 +1,48 @@
+/* Wasteland: buttons and headers are pressed from one sheet of metal, lit from above. */
+
+{% if c == theme.light %}
+{% set lit = c.line %}
+{% set shaded = c.outline %}
+{% else %}
+{% set lit = c.outline | mix(c.text, 0.18) %}
+{% set shaded = c.outline | mix(c.base, 0.45) %}
+{% endif %}
+QDialog QPushButton:enabled:!default:!hover:!focus:!pressed:!checked {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 {{ c.raised }}, stop: 1 {{ c.window }});
+    border-top-color: {{ lit }};
+    border-bottom-color: {{ shaded }};
+}
+
+QHeaderView::section {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, stop: 0 {{ c.raised }}, stop: 1 {{ c.window }});
+    border-bottom-color: {{ c.outline | mix(c.window, 0.4) }};
+    text-transform: uppercase;
+}
+
+QHeaderView::section:hover {
+    background-color: {{ c.hover }};
+}
+
+QToolBar, QStatusBar {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 {{ c.line }}, stop: 0.06 {{ c.raised }}, stop: 1 {{ c.window }});
+}
+
+QGroupBox::title:enabled, TransferListFiltersWidget QCheckBox:enabled {
+    color: {{ c.accent_hover }};
+}
+
+QDialog QPushButton:default:enabled:!hover:!pressed,
+QTabBar::tab:selected:enabled, PropertiesWidget > QPushButton:pressed:enabled {
+    color: {{ c.on_accent }};
+    background-color: {{ c.accent }};
+    border-color: {{ c.accent }};
+{% if c == theme.light %}
+    border-top-color: {{ c.accent | mix(c.raised, 0.32) }};
+    border-bottom-color: {{ c.accent_hover }};
+{% else %}
+    border-top-color: {{ c.accent_hover }};
+    border-bottom-color: {{ c.accent | mix(c.base, 0.3) }};
+{% endif %}
+}
