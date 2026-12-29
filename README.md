@@ -37,7 +37,7 @@ PRs are open too, including the vibe-coded ones. A few house rules:
 - **Add a screenshot.** It's the first thing people look at.
 - **Actually run it first.** If the text is invisible, that's not minimalism.
 - **One theme per PR.** Please don't spam me lmao, I am one person.
-- **Credit yer plunder.** If ye pillaged a palette from another ship, name the ship. Even pirates have a code, arrr.
+- **Credit yer plunder.** If ye pillaged a palette from another ship, name the ship. Even pirates have a code.
 
 Something look cursed? Open an issue with a screenshot, your OS, your qBittorrent version and whether it's the desktop app or the WebUI. All screenshots are assumed to contain Linux ISOs.
 
