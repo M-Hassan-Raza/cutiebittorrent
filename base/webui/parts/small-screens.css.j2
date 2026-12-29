@@ -8,6 +8,62 @@
     #filtersColumn {
         max-width: 120px;
     }
+
+    /* A torrent's details come three pairs to a row. Here each pair gets its own line. */
+    tr:has(> td.generalLabel) {
+        display: grid;
+        grid-template-columns: 9.5em minmax(0, 1fr);
+    }
+
+    tr:has(> td.generalLabel) > td {
+        overflow-wrap: anywhere;
+        white-space: normal;
+        width: auto;
+    }
+
+}
+
+/* Dialogs are pages of their own, and narrow on any screen, so width alone would not mean a phone. */
+@media (max-width: 600px) and (pointer: coarse) {
+    /* Forms put labels and fields side by side. Tables with headings are real tables, and stay. */
+    fieldset table:not(:has(th)),
+    fieldset table:not(:has(th)) :is(tbody, tr, td) {
+        display: block;
+    }
+
+    fieldset table:not(:has(th)) td {
+        padding-block: 3px;
+        text-align: start;
+    }
+
+    /* Or a fieldset is never narrower than the widest thing in it. */
+    fieldset {
+        min-width: 0;
+    }
+
+    :is(input, select, textarea):not([type="checkbox"], [type="radio"]) {
+        box-sizing: border-box;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    #watched_folders_tab {
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    #watched_folders_tab input[id^="text_watch"] {
+        width: 100%;
+    }
+
+    #watched_folders_tab .select-watched-folder-editable {
+        width: auto;
+    }
+
+    /* Upstream's four columns, as a label and its choice above a number and its unit. */
+    #shareLimitsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 900px) {
@@ -23,13 +79,19 @@
         font-size: 16px;
     }
 
+    /* Larger text makes these taller, which would push the buttons below out of sight. */
+    textarea {
+        max-height: 45vh;
+    }
+
     .mochaToolButton {
         box-sizing: content-box;
         margin-right: 0;
         padding: 10px;
     }
 
-    :is(#desktopNavbar > ul > li > a, #mainWindowTabs .tab-menu li a, ul.filterList span.link) {
+    :is(#desktopNavbar > ul > li > a, #mainWindowTabs .tab-menu li a),
+    ul.filterList :is(a, span.link) {
         padding-block: 12px;
     }
 

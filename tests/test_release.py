@@ -8,7 +8,7 @@ import pytest
 
 from cutie import desktop, release, webui
 from cutie.sources import QBITTORRENT
-from cutie.theme import load
+from cutie.theme import MODES, load
 
 
 def test_release_has_every_theme_for_both_apps_and_notes_that_link_to_them(
@@ -16,7 +16,8 @@ def test_release_has_every_theme_for_both_apps_and_notes_that_link_to_them(
 ):
     monkeypatch.setattr(release, "slugs", lambda: ["mochi"])
     mochi = load("mochi")
-    desktop.build(mochi, tmp_path)
+    for mode in MODES:
+        desktop.build(mochi, mode, tmp_path)
     with pytest.raises(FileNotFoundError, match="build mochi first"):
         release.package(tmp_path)
     for line in QBITTORRENT:
@@ -26,7 +27,7 @@ def test_release_has_every_theme_for_both_apps_and_notes_that_link_to_them(
     with ZipFile(downloads[release.EVERYTHING]) as everything:
         names = set(everything.namelist())
     pages = {f"webui/mochi/{line}/public/index.html" for line in QBITTORRENT}
-    assert {"desktop/mochi.qbtheme", "LICENSE", *pages} <= names
+    assert {"desktop/mochi-light.qbtheme", "desktop/mochi-dark.qbtheme", "LICENSE", *pages} <= names
     with ZipFile(downloads["mochi-webui.zip"]) as one:
         assert {page.removeprefix("webui/mochi/") for page in pages} <= set(one.namelist())
 

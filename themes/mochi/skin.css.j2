@@ -2,13 +2,13 @@
 
 :root {
     --radius-control: 13px; /* half a control's height, so buttons and fields end in half circles */
-    --shadow: {{ c.accent }}24;
+    --shadow: {{ c.accent | alpha(0.14) }};
 }
 
 textarea {
     border-radius: 10px;
 }
 
-ul.filterList {{ "a" if line == "5.0" else "span.link" }} {
+ul.filterList :is(a, span.link) {
     border-radius: 999px;
 }

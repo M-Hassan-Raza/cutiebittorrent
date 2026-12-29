@@ -71,6 +71,13 @@ div#rssDownloaderDisabled {
 }
 
 {% endif %}
+/* Removing torrents. Upstream turns this button grey while the choice is not remembered, and grey is
+   not a colour of every theme. */
+#rememberBtn.disabled {
+    filter: none;
+    opacity: 0.6;
+}
+
 /* Adding torrents */
 
 div:has(> #fileselect) {
@@ -80,10 +87,12 @@ div:has(> #fileselect) {
 #btn-group-tagsSelect button {
     background-color: var(--raised);
 }
+{% if line == "5.0" %}
 
 #operation_btns {
     background: transparent !important; /* the page sets it inline */
 }
+{% endif %}
 {% if line in ("5.0", "5.1") %}
 
 /* Speed limit slider, which became a native one in 5.2 */

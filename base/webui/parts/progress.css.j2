@@ -36,7 +36,7 @@
     --bar-fill: repeating-linear-gradient(
         115deg,
         var(--bar, var(--progress)) 0 7px,
-        color-mix(in srgb, var(--bar, var(--progress)), {{ "white" if theme.mode == "dark" else "black" }} 22%) 7px 14px
+        color-mix(in srgb, var(--bar, var(--progress)), light-dark(black, white) 22%) 7px 14px
     );
 {% elif look.progress == "segmented" %}
     --bar-fill: repeating-linear-gradient(

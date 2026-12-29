@@ -17,10 +17,11 @@ Out = Annotated[Path, typer.Option(help="Output folder.")]
 
 @app.command()
 def build(slugs: Slugs = None, out: Out = theme.ROOT / "dist", line: str | None = None) -> None:
-    """Build themes into OUT: <slug>.qbtheme and webui/<slug>/<qBittorrent line>/."""
+    """Build themes into OUT: <slug>-<mode>.qbtheme and webui/<slug>/<qBittorrent line>/."""
     for slug in slugs or theme.slugs():
         spec = theme.load(slug)
-        desktop.build(spec, out)
+        for mode in theme.MODES:
+            desktop.build(spec, mode, out)
         for each in [line] if line else sources.QBITTORRENT:
             webui.build(spec, each, out / "webui" / slug / each)
         typer.echo(f"built {spec.name}")

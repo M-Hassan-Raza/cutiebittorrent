@@ -16,6 +16,8 @@ PIECE = 4 * 1024 * 1024
 MB = 1024 * 1024
 NEWEST = datetime(2026, 12, 28, 9, tzinfo=UTC)
 TRACKER = "http://seeder:9000/announce"
+# Nobody answers there, so qBittorrent keeps them on its list. It drops one that says 404.
+MIRRORS = ("http://mirror.invalid/films/", "http://archive.invalid/pub/films/")
 
 
 @dataclass(frozen=True)
@@ -31,6 +33,7 @@ class Torrent:
     files: tuple[str, ...] = ()  # names inside a multi-file torrent
     broken: bool = False  # saved somewhere unwritable, so it errors
     trackers: tuple[str, ...] = (TRACKER,)
+    mirrors: tuple[str, ...] = ()  # HTTP sources
 
     @property
     def downloads(self) -> bool:
@@ -81,7 +84,7 @@ TORRENTS = [
         trackers=(TRACKER, "udp://tracker.invalid:1337/announce"),
     ),
     Torrent("Sintel (2010) Director's Cut", 1100, "Open movies", 100),
-    Torrent("Tears of Steel (2012) 4K", 1900, "Open movies", 6, limit_kb=900),
+    Torrent("Tears of Steel (2012) 4K", 1900, "Open movies", 6, limit_kb=900, mirrors=MIRRORS),
     Torrent("ubuntu-26.10-desktop-amd64.iso", 3400, "Linux ISOs", 93, tags="weekly", limit_kb=60),
     Torrent("Wikipedia English 2026-12 (Kiwix)", 3900, "Archives", 0, seeded=False),
 ]
@@ -121,6 +124,7 @@ def metainfo(torrent: Torrent) -> bytes:
             "created by": "cutiebittorrent",
             "creation date": 1798000000,
             "info": info,
+            "url-list": list(torrent.mirrors),
         }
     )
 

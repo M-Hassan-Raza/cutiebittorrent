@@ -1,11 +1,10 @@
 """Check boxes, radio buttons and arrows, drawn for a theme. Qt stylesheets can only load images."""
 
 from cutie.icons import glyph
-from cutie.theme import Theme
+from cutie.theme import Palette, Theme
 
 
-def render(theme: Theme) -> dict[str, str]:
-    c = theme.palette
+def render(theme: Theme, c: Palette) -> dict[str, str]:
     arrows = {
         f"arrow-{side}{suffix}": glyph(theme, f"caret-{side}", colour, weight="bold")
         for side in ("up", "down", "left", "right")
@@ -15,8 +14,8 @@ def render(theme: Theme) -> dict[str, str]:
         **arrows,
         "close": glyph(theme, "x", c.muted, weight="bold"),
         "close-hover": glyph(theme, "x", c.error, weight="bold"),
-        **_boxes(theme),
-        **_radios(theme),
+        **_boxes(theme, c),
+        **_radios(c),
     }
 
 
@@ -27,8 +26,7 @@ def _svg(body: str) -> str:
     )
 
 
-def _boxes(theme: Theme) -> dict[str, str]:
-    c = theme.palette
+def _boxes(theme: Theme, c: Palette) -> dict[str, str]:
     corner = min(theme.look.radius, 4)
 
     def box(fill: str, stroke: str, mark: str = "") -> str:
@@ -57,9 +55,7 @@ def _boxes(theme: Theme) -> dict[str, str]:
     }
 
 
-def _radios(theme: Theme) -> dict[str, str]:
-    c = theme.palette
-
+def _radios(c: Palette) -> dict[str, str]:
     def ring(fill: str, stroke: str, dot: str = "") -> str:
         inner = f'<circle cx="7" cy="7" r="2.8" fill="{dot}"/>' if dot else ""
         return _svg(f'<circle cx="7" cy="7" r="6.5" fill="{fill}" stroke="{stroke}"/>{inner}')

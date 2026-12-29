@@ -1,9 +1,30 @@
-/* Tokens. Both of upstream's colour schemes resolve to the theme. */
+/* Tokens. Every colour is a `light-dark()` pair, so all that decides the mode is `color-scheme`.
+   Upstream marks the page as dark, except for the login page, which follows the system. */
 
+:root {
+    color-scheme: light;
+}
+
+:root.dark {
+    color-scheme: dark;
+}
+
+:root:has(#loginform) {
+    color-scheme: light dark;
+}
+
+/* Registered, so scripts that paint on a canvas can read the colour in use instead of the pair. */
+{% for name in ["accent2", "line", "progress"] %}
+@property --{{ name }} {
+    inherits: true;
+    initial-value: transparent;
+    syntax: "<color>";
+}
+
+{% endfor %}
 :root,
 :root.dark,
 :root:not(.dark) {
-    color-scheme: {{ theme.mode }};
 
     --window: {{ c.window }};
     --base: {{ c.base }};
@@ -24,12 +45,12 @@
     --on-select: {{ c.on_select }};
     --progress: {{ c.progress }};
     --on-progress: {{ c.on_progress }};
-{% for state in ["downloading", "seeding", "stalled", "queued", "checking", "stopped", "completed", "error", "warning"] %}
+{% for state in STATES %}
     --{{ state }}: {{ c[state] }};
 {% endfor %}
     --track: {{ c.line | mix(c.base, 0.15) }};
-    --shadow: {{ "rgb(0 0 0 / 45%)" if theme.mode == "dark" else "rgb(40 28 20 / 18%)" }};
-    --scrim: {{ "rgb(0 0 0 / 55%)" if theme.mode == "dark" else "rgb(40 28 20 / 28%)" }};
+    --shadow: light-dark(rgb(40 28 20 / 18%), rgb(0 0 0 / 45%));
+    --scrim: light-dark(rgb(40 28 20 / 28%), rgb(0 0 0 / 55%));
     --ring: {{ c.accent | mix(c.window, 0.55) }};
     --radius: {{ look.radius }}px;
     --radius-control: {{ [look.radius, 8] | min }}px;

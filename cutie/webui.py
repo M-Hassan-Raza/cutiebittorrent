@@ -13,8 +13,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from cutie import icons, notices, patches, sources
-from cutie.render import render, render_with_signature
-from cutie.theme import Theme
+from cutie.render import both, render, render_with_signature
+from cutie.theme import MODES, Theme
 
 
 def build(theme: Theme, line: str, out: Path) -> Path:
@@ -30,6 +30,11 @@ def build(theme: Theme, line: str, out: Path) -> Path:
     return out
 
 
+def stylesheet(theme: Theme, line: str) -> str:
+    """Our own rules, without the fonts and the upstream rules that a build puts before them."""
+    return render_with_signature("base/webui/skin.css.j2", theme, both(theme), line=line)
+
+
 def _assemble(theme: Theme, line: str, version: str, source: Path, out: Path) -> None:
     www = source / "src" / "webui" / "www"
     for part in ("public", "private"):
@@ -40,23 +45,18 @@ def _assemble(theme: Theme, line: str, version: str, source: Path, out: Path) ->
     # The server falls back from private/ to public/, so one copy serves the login page too.
     skin = out / "public" / "cutie"
     skin.mkdir()
-    (skin / "skin.css").write_text(
-        render_with_signature(
-            "base/webui/skin.css.j2",
-            theme,
-            line=line,
-            fonts=_fonts(theme, skin),
-            upstream=patches.absorb_late_stylesheets(out / "private"),
-        ),
-        encoding="utf-8",
-    )
-    scene = render(f"themes/{theme.slug}/scene.svg.j2", theme)
-    (skin / "scene.svg").write_text(scene, encoding="utf-8")
-    for name, colour in (("chevron", theme.palette.icon), ("chevron-off", theme.palette.faint)):
+    before = _fonts(theme, skin) + "\n\n" + patches.absorb_late_stylesheets(out / "private")
+    (skin / "skin.css").write_text(f"{before}\n\n{stylesheet(theme, line)}", encoding="utf-8")
+    for mode in MODES:
+        scene = render(f"themes/{theme.slug}/scene-{mode}.svg.j2", theme, theme.palette(mode))
+        (skin / f"scene-{mode}.svg").write_text(scene, encoding="utf-8")
+    c = both(theme)
+    for name, colour in (("chevron", c.icon), ("chevron-off", c.faint)):
         arrow = icons.glyph(theme, "caret-down", colour, weight="bold")
         (skin / f"{name}.svg").write_text(arrow, encoding="utf-8")
     patches.link_skin(theme, out)
-    patches.colour_scripts(theme, line, out / "private")
+    patches.colour_scripts(line, out / "private")
+    patches.follow_mode(out / "private")
     patches.stamp_images(out)
 
     (out / "LICENSES.txt").write_text(
@@ -91,20 +91,22 @@ def _translations(source: Path) -> Path:
 
 
 def _icons(theme: Theme, out: Path) -> None:
-    c = theme.palette
+    c = both(theme)
     drawn = {
-        **icons.render(theme),
+        **icons.render(theme, c),
         "collapse": icons.glyph(theme, "caret-down", c.muted, weight="bold"),
         "handle-icon": _dots(8, 20, [(4, 6), (4, 10), (4, 14)], c.outline),
         "handle-icon-horizontal": _dots(20, 6, [(6, 3), (10, 3), (14, 3)], c.outline),
         "toolbox-divider": (
-            '<svg xmlns="http://www.w3.org/2000/svg" width="2" height="20">'
+            '<svg xmlns="http://www.w3.org/2000/svg" width="2" height="20" '
+            f"{icons.BOTH_MODES}>"
             f'<path d="M0 0h1v20H0z" fill="{c.line}"/></svg>'
         ),
         "arrow-right": icons.glyph(theme, "caret-right", c.muted, weight="bold"),
-        "spinner": render("base/webui/spinner.svg.j2", theme),
+        "spinner": render("base/webui/spinner.svg.j2", theme, c),
         "L": (
-            '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18">'
+            '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" '
+            f"{icons.BOTH_MODES}>"
             f'<path d="M7.5 0v9M7 8.5h11" stroke="{c.faint}" stroke-dasharray="1 1"/></svg>'
         ),
     }
@@ -118,7 +120,8 @@ def _icons(theme: Theme, out: Path) -> None:
 def _dots(width: int, height: int, centres: list[tuple[int, int]], colour: str) -> str:
     dots = "".join(f'<circle cx="{x}" cy="{y}" r="1"/>' for x, y in centres)
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f"{icons.BOTH_MODES}>"
         f'<g fill="{colour}">{dots}</g></svg>'
     )
 

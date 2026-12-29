@@ -12,7 +12,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 from PySide6.QtCore import QResource, QSize, Qt
-from PySide6.QtGui import QColor, QPalette
+from PySide6.QtGui import QColor, QPalette, QPixmapCache
 from PySide6.QtUiTools import QUiLoader
 from PySide6.QtWidgets import (
     QApplication,
@@ -45,6 +45,15 @@ def photograph(bundle: Path, line: str, out: Path, scheme: str) -> list[Path]:
     Each is drawn twice: opened in that scheme, and left open while the system switches to it.
     """
     app = _wear(bundle, scheme)
+    try:
+        return _draw(app, line, out, scheme)
+    finally:  # the next theme has other pictures under the same names
+        app.setStyleSheet("")
+        QResource.unregisterResource(str(bundle), "/uitheme")
+        QPixmapCache.clear()
+
+
+def _draw(app: QApplication, line: str, out: Path, scheme: str) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
     pictures = []
     for name, widget in (*_shipped(line), *_made_in_code()):

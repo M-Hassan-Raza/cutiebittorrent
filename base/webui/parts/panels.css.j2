@@ -48,19 +48,23 @@ ul.filterList {
     padding: 0 6px;
 }
 
-{% set link = "a" if line == "5.0" else "span.link" %}
-ul.filterList {{ link }} {
-    border-radius: var(--radius-small);
-    color: var(--text);
-    padding: 4px 8px;
+/* An entry is a link or a span, and in 5.0 it depends on the list. The highlight goes on it, so it
+   can have corners; upstream puts it on the whole row. */
+ul.filterList li:is(:hover, .selectedFilter) {
+    background-color: transparent{{ " !important" if line == "5.0" }}; /* as is upstream's, in 5.0 */
 }
 
-ul.filterList li > {{ link }}:hover {
+ul.filterList :is(a, span.link) {
+    border-radius: var(--radius-small);
+    color: var(--text);
+    padding: 4px 6px; /* the left one is what upstream writes into nested categories */
+}
+
+ul.filterList li:hover > :is(a, span.link) {
     background-color: var(--hover);
 }
 
-ul.filterList li.selectedFilter > {{ link }},
-ul.filterList li.selectedFilter > {{ link }}:hover {
+ul.filterList li.selectedFilter > :is(a, span.link) {
     background-color: var(--select);
     color: var(--on-select);
 }

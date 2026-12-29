@@ -1,6 +1,7 @@
 /* Progress bars. qBittorrent draws the list's bars through a hidden QProgressBar, so these rules
    style those too. Qt has one text colour for the filled and the empty part, and no colour reads
-   well on both, so the number sits beside the bar. */
+   well on both, so the number sits beside the bar. The bars keep the theme's colour even with "Make
+   progress bars follow text colors" on: Qt hands that colour over in a way stylesheets cannot see. */
 
 QProgressBar {
     background-color: {{ c.line }};

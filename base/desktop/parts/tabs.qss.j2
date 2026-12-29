@@ -143,12 +143,13 @@ PropertiesWidget > QPushButton {
 {% endif %}
 }
 
-PropertiesWidget > QPushButton:focus {
+/* Without a colour of its own, each side would take the one buttons have in that state. */
+PropertiesWidget > QPushButton:focus, PropertiesWidget > QPushButton:hover {
     background-color: {{ c.hover }};
+    border-color: transparent;
 }
 
 PropertiesWidget > QPushButton:hover {
-    background-color: {{ c.hover }};
     color: {{ c.text }};
 }
 
@@ -156,10 +157,12 @@ PropertiesWidget > QPushButton:pressed {
 {% if look.tabs == "underline" %}
     background-color: transparent;
     color: {{ c.text }};
+    border-color: transparent;
     border-bottom: 2px solid {{ c.accent }};
 {% elif look.tabs == "pill" %}
     background-color: {{ c.select }};
     color: {{ c.on_select }};
+    border-color: transparent;
 {% else %}
     background-color: {{ c.raised }};
     color: {{ c.text }};

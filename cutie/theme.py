@@ -24,6 +24,9 @@ STATES = (
     "warning",
 )
 
+Mode = Literal["light", "dark"]
+MODES: tuple[Mode, ...] = ("light", "dark")
+
 # WCAG AA: 4.5 for text, 3.0 for controls and other meaningful non-text marks.
 TEXT, MARK = 4.5, 3.0
 
@@ -70,7 +73,7 @@ class Palette(Strict):
             *((fg, bg, TEXT) for fg in ("text", "muted") for bg in surfaces),
             *((state, bg, TEXT) for state in STATES for bg in ("base", "alt")),
             *((fg, bg, MARK) for fg in (*STATES, "icon", "accent2") for bg in ("select", "hover")),
-            *((fg, bg, MARK) for fg in ("icon", "accent", "accent2") for bg in surfaces),
+            *((fg, bg, MARK) for fg in ("icon", "accent2") for bg in surfaces),
             ("text", "hover", TEXT),
             ("on_select", "select", TEXT),
             ("on_select", "hover", TEXT),
@@ -78,6 +81,8 @@ class Palette(Strict):
             ("on_accent", "accent_hover", TEXT),
             ("on_progress", "progress", TEXT),
             ("progress", "base", MARK),
+            *(("outline", bg, MARK) for bg in ("window", "base", "raised")),
+            *(("accent", bg, TEXT) for bg in ("window", "base", "alt")),  # links
         ]
         return [
             f"{fg} on {bg}: {ratio:.2f} < {minimum}"
@@ -110,17 +115,25 @@ class Theme(Strict):
     inspired_by: str
     summary: str
     credit: str | None = None
-    mode: Literal["dark", "light"]
     look: Look
-    palette: Palette
+    light: Palette
+    dark: Palette
     font: Font
     heading_font: Font | None = None
 
     @model_validator(mode="after")
     def readable(self) -> Self:
-        if failures := self.palette.contrast_failures():
+        failures = [
+            f"{mode}: {failure}"
+            for mode in MODES
+            for failure in self.palette(mode).contrast_failures()
+        ]
+        if failures:
             raise ValueError("unreadable colours: " + "; ".join(failures))
         return self
+
+    def palette(self, mode: Mode) -> Palette:
+        return self.light if mode == "light" else self.dark
 
     @property
     def fonts(self) -> list[Font]:

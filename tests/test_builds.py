@@ -10,8 +10,8 @@ from PySide6.QtWidgets import QApplication, QWidget
 
 from cutie import desktop, patches, webui
 from cutie.patches import SKIN
-from cutie.sources import QBITTORRENT, qbittorrent
-from cutie.theme import load, slugs
+from cutie.sources import LATEST, QBITTORRENT, qbittorrent
+from cutie.theme import MODES, Mode, load, slugs
 
 
 @pytest.fixture(scope="session")
@@ -19,13 +19,14 @@ def qt() -> QApplication:
     return QApplication(["tests", "-platform", "offscreen"])
 
 
+@pytest.mark.parametrize("mode", MODES)
 @pytest.mark.parametrize("slug", slugs())
-def test_qt_understands_the_whole_stylesheet(slug: str, qt: QApplication):
+def test_qt_understands_the_whole_stylesheet(slug: str, mode: Mode, qt: QApplication):
     """One mistake, and Qt drops all of it with nothing but a warning."""
     warnings: list[str] = []
     qInstallMessageHandler(lambda kind, context, text: warnings.append(text))
     try:
-        qt.setStyleSheet(desktop.files(load(slug))["stylesheet.qss"])
+        qt.setStyleSheet(desktop.files(load(slug), mode)["stylesheet.qss"])
         QWidget().ensurePolished()
     finally:
         qt.setStyleSheet("")
@@ -33,9 +34,12 @@ def test_qt_understands_the_whole_stylesheet(slug: str, qt: QApplication):
     assert [text for text in warnings if "stylesheet" in text or "property" in text] == []
 
 
+@pytest.mark.parametrize("mode", MODES)
 @pytest.mark.parametrize("slug", slugs())
-def test_desktop_theme_loads_in_qt_and_brings_every_picture_it_uses(slug: str, tmp_path: Path):
-    bundle = desktop.build(load(slug), tmp_path / "not-there-yet")
+def test_desktop_theme_loads_in_qt_and_brings_every_picture_it_uses(
+    slug: str, mode: Mode, tmp_path: Path
+):
+    bundle = desktop.build(load(slug), mode, tmp_path / "not-there-yet")
     root = f"/{slug}"
     assert QResource.registerResource(str(bundle), root)
     try:
@@ -68,12 +72,12 @@ def test_webui_is_one_qbittorrent_accepts_and_brings_every_file_it_uses(
 def test_browsers_cannot_show_the_icons_of_the_previous_theme(tmp_path: Path):
     """They keep images for a week, so an icon that looks different needs another address."""
     mochi = load("mochi")
-    recoloured = mochi.palette.model_copy(update={"icon": mochi.palette.accent})
-    other = mochi.model_copy(update={"palette": recoloured})
+    recoloured = mochi.dark.model_copy(update={"icon": mochi.dark.accent})
+    other = mochi.model_copy(update={"dark": recoloured})
     icon = re.compile(r"images/slow_off\.svg[^\"]*")
     addresses = {
         icon.search(
-            (webui.build(t, "5.3", tmp_path / "webui") / "private/index.html").read_text("utf-8")
+            (webui.build(t, LATEST, tmp_path / "webui") / "private/index.html").read_text("utf-8")
         )[0]
         for t in (mochi, other)
     }
@@ -81,10 +85,10 @@ def test_browsers_cannot_show_the_icons_of_the_previous_theme(tmp_path: Path):
 
 
 def test_webui_build_stops_when_upstream_moved_something_a_theme_relies_on(tmp_path: Path):
-    built = webui.build(load("mochi"), "5.3", tmp_path / "webui")
+    built = webui.build(load("mochi"), LATEST, tmp_path / "webui")
     # Already themed, so the colours it looks for are gone, as after an upstream change.
     with pytest.raises(RuntimeError, match="upstream no longer contains"):
-        patches.colour_scripts(load("mochi"), "5.3", built / "private")
+        patches.colour_scripts(LATEST, built / "private")
 
 
 def _read(resource: str) -> str:

@@ -7,17 +7,19 @@ from pathlib import Path
 
 from playwright.sync_api import Browser, Page, Response, sync_playwright
 
-from tests.lab.audit import cut_off, overflowing, unreadable
+from cutie.sources import QBITTORRENT
+from tests.lab.audit import cut_off, overflowing, sideways, unreadable
 from tests.lab.stray import stray
 from tests.lab.webui_screens import DEVICES, SCREENS, open_app
 
 WORKERS = 2
 TIME_LIMIT = 480  # seconds, for a whole walk
-# Requests that are meant to fail, or fail in stock qBittorrent too, and in which lines.
+# Requests and scripts that are meant to fail, or fail in stock qBittorrent too, and in which lines.
 REFUSED = (
-    ("auth/login", ("5.0", "5.1", "5.2", "5.3")),  # the wrong password on purpose
-    ("hash=undefined", ("5.0", "5.1", "5.2", "5.3")),  # after a right click on a column heading
+    ("auth/login", tuple(QBITTORRENT)),  # the wrong password on purpose
+    ("hash=undefined", tuple(QBITTORRENT)),  # after a right click on a column heading
     ("getFreeSpaceAtPath", ("5.2",)),  # asked for a release too early: qBittorrent issue 24989
+    ("reading 'nodeName'", ("5.0",)),  # a right click beside the RSS feeds; fixed in 5.1
 )
 
 
@@ -66,11 +68,15 @@ def _listen(page: Page, line: str) -> set[str]:
     problems: set[str] = set()
     refused = [text for text, lines in REFUSED if line in lines]
 
-    def answered(response: Response) -> None:
-        if response.status >= 400 and not any(text in response.url for text in refused):
-            problems.add(f"{response.status} {response.url}")
+    def failed(problem: str) -> None:
+        if not any(text in problem for text in refused):
+            problems.add(problem)
 
-    page.on("pageerror", lambda error: problems.add(f"script error: {error}"))
+    def answered(response: Response) -> None:
+        if response.status >= 400:
+            failed(f"{response.status} {response.url}")
+
+    page.on("pageerror", lambda error: failed(f"script error: {error}"))
     page.on("response", answered)
     return problems
 
@@ -89,6 +95,8 @@ def _visit(browser: Browser, target: Walk, name: str) -> list[str]:
         fits = target.line >= screen.fits_since
         if fits and screen.device not in ("tablet", "phone"):  # where every dialog scrolls
             problems.update(overflowing(page))
+        if screen.device == "phone":
+            problems.update(sideways(page))
     except Exception as error:  # one broken screen must not hide the rest
         page.screenshot(path=target.out / f"{name}.png")
         problems.add(f"could not open: {str(error).splitlines()[0]}")
