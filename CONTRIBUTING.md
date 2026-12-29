@@ -77,4 +77,4 @@ Pull requests run it for the themes they touch: every WebUI version, five versio
 1. Move the notes under `Unreleased` in `CHANGELOG.md` to a new version heading, and merge that.
 2. Tag it: `git tag v1.2.0 && git push origin v1.2.0`.
 
-The release runs every check, then builds itself: a file for the desktop app and a zip for the WebUI per theme, one zip with everything, checksums, and the changelog's notes. `uv run cutie notes 1.2.0` shows those before you tag. New themes are a minor version, fixes are a patch.
+The release runs every check, then builds itself: a file for the desktop app and a zip for the WebUI per theme, one zip per app with all of them, checksums, and the changelog's notes. `uv run cutie notes 1.2.0` shows those before you tag. New themes are a minor version, fixes are a patch.

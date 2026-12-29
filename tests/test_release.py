@@ -24,12 +24,14 @@ def test_release_has_every_theme_for_both_apps_and_notes_that_link_to_them(
         webui.build(mochi, line, tmp_path / "webui" / "mochi" / line)
     downloads = {path.name: path for path in release.package(tmp_path)}
 
-    with ZipFile(downloads[release.EVERYTHING]) as everything:
-        names = set(everything.namelist())
-    pages = {f"webui/mochi/{line}/public/index.html" for line in QBITTORRENT}
-    assert {"desktop/mochi-light.qbtheme", "desktop/mochi-dark.qbtheme", "LICENSE", *pages} <= names
-    with ZipFile(downloads["mochi-webui.zip"]) as one:
-        assert {page.removeprefix("webui/mochi/") for page in pages} <= set(one.namelist())
+    pages = {f"{line}/public/index.html" for line in QBITTORRENT}
+    for archive, wanted in {
+        release.ALL_DESKTOP: {"mochi-light.qbtheme", "mochi-dark.qbtheme", "LICENSE"},
+        release.ALL_WEBUI: {"LICENSE", *(f"mochi/{page}" for page in pages)},
+        "mochi-webui.zip": pages,
+    }.items():
+        with ZipFile(downloads[archive]) as bundle:
+            assert wanted <= set(bundle.namelist())
 
     changelog = tmp_path / "CHANGELOG.md"
     changelog.write_text("## [1.1.0] - 2027-01-01\n\n- New.\n\n## [1.0.0] - 2026-12-31\n\n- Old.\n")

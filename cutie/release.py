@@ -1,5 +1,5 @@
-"""What a release on GitHub offers: a download per theme, everything in one zip, its notes, and the
-README's gallery that links to them."""
+"""What a release on GitHub offers: downloads per theme, one zip of them all per app, its notes,
+and the README's gallery that links to them."""
 
 import re
 import shutil
@@ -11,12 +11,14 @@ from cutie import sources
 from cutie.theme import MODES, ROOT, Theme, load, slugs
 
 REPOSITORY = "https://github.com/M-Hassan-Raza/cutiebittorrent"
-EVERYTHING = "cutiebittorrent-all-themes.zip"
+# The WebUI has its own, because qBittorrent's translations make it hundreds of times larger.
+ALL_DESKTOP = "all-desktop-themes.zip"
+ALL_WEBUI = "all-webui-themes.zip"
 READ_ME = f"""cutiebittorrent: themes for qBittorrent
 
-desktop/  Themes for the desktop app, a light and a dark file each.
-webui/    Themes for the WebUI. They switch between light and dark by themselves.
-          Inside each is a folder per qBittorrent version.
+Desktop app: a light and a dark file for each theme.
+WebUI: a folder for each theme, with one inside for each qBittorrent version. These switch between
+light and dark by themselves.
 
 How to install them: {REPOSITORY}#install
 """
@@ -24,23 +26,35 @@ How to install them: {REPOSITORY}#install
 
 def package(out: Path) -> list[Path]:
     """Turn a finished build of every theme into the files people download."""
-    downloads = []
-    with ZipFile(out / EVERYTHING, "w", ZIP_DEFLATED) as everything:
-        everything.writestr("README.txt", READ_ME)
-        everything.write(ROOT / "LICENSE", "LICENSE")
-        for slug in slugs():
-            bundles = [out / f"{slug}-{mode}.qbtheme" for mode in MODES]
-            webui = out / "webui" / slug
-            wanted = [*bundles, *(webui / line for line in sources.QBITTORRENT)]
-            if missing := [str(path.relative_to(out)) for path in wanted if not path.exists()]:
-                raise FileNotFoundError(f"build {slug} first, it lacks {', '.join(missing)}")
-            for bundle in bundles:
-                everything.write(bundle, f"desktop/{bundle.name}")
-            for file in sorted(webui.rglob("*")):
-                everything.write(file, file.relative_to(out))
-            archive = shutil.make_archive(str(out / f"{slug}-webui"), "zip", webui)
-            downloads += [*bundles, Path(archive)]
-    return [*downloads, out / EVERYTHING]
+    bundles, webuis = [], []
+    for slug in slugs():
+        desktop = [out / f"{slug}-{mode}.qbtheme" for mode in MODES]
+        webui = out / "webui" / slug
+        wanted = [*desktop, *(webui / line for line in sources.QBITTORRENT)]
+        if missing := [str(path.relative_to(out)) for path in wanted if not path.exists()]:
+            raise FileNotFoundError(f"build {slug} first, it lacks {', '.join(missing)}")
+        bundles += desktop
+        webuis.append(webui)
+    archives = [
+        Path(shutil.make_archive(str(out / f"{webui.name}-webui"), "zip", webui))
+        for webui in webuis
+    ]
+    pages = [file for webui in webuis for file in sorted(webui.rglob("*"))]
+    return [
+        *bundles,
+        *archives,
+        _bundle(out / ALL_DESKTOP, out, bundles),
+        _bundle(out / ALL_WEBUI, out / "webui", pages),
+    ]
+
+
+def _bundle(archive: Path, root: Path, files: list[Path]) -> Path:
+    with ZipFile(archive, "w", ZIP_DEFLATED) as bundle:
+        bundle.writestr("README.txt", READ_ME)
+        bundle.write(ROOT / "LICENSE", "LICENSE")
+        for file in files:
+            bundle.write(file, file.relative_to(root))
+    return archive
 
 
 def notes(version: str) -> str:
@@ -63,7 +77,8 @@ def notes(version: str) -> str:
     ]
     return "\n".join(
         [
-            f"**[Download every theme in one zip]({files}/{EVERYTHING})**, or pick your favourite. "
+            f"Every theme at once: **[desktop app]({files}/{ALL_DESKTOP})** or "
+            f"**[WebUI]({files}/{ALL_WEBUI})** (large). Or pick your favourite. "
             f"[How to install]({REPOSITORY}#install)",
             "",
             "| Theme | | | | |",
