@@ -19,6 +19,9 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/aquifer.webp" alt="Aquifer: login page and main window, light and dark"><br><b>Aquifer</b><br>Hanging gardens in a sandstone canyon, and a spring that glows once the lamps are lit.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/aquifer-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/aquifer-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/aquifer-webui.zip">WebUI</a></td>
+<td width="50%" valign="top"><img src="docs/bathhouse.webp" alt="Bathhouse: login page and main window, light and dark"><br><b>Bathhouse</b><br>Apricot paper and jade tiles in spring, lantern gold and red lacquer after dusk.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/bathhouse-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/bathhouse-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/bathhouse-webui.zip">WebUI</a></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src="docs/mochi.webp" alt="Mochi: login page and main window, light and dark"><br><b>Mochi</b><br>Warm cream, strawberry and matcha, with every corner rounded off.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-webui.zip">WebUI</a></td>
 </tr>
 </table>

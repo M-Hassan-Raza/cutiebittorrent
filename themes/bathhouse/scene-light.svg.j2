@@ -1,0 +1,104 @@
+{% extends "themes/bathhouse/scene-dark.svg.j2" %}
+{# Carp festival. The ferry is away and the lanterns are still cold. #}
+{% set ink = c.text | mix(c.accent2, 0.42) %}
+{% set gold = c.select %}
+{% set red = c.accent | mix(c.warning, 0.2) %}
+{% set fog = c.accent2 | mix(c.window, 0.44) %}
+{% set blush = c.error | mix(c.window, 0.65) %}
+
+{% block weather %}
+<linearGradient id="sky" x2=".12" y2="1">
+ <stop stop-color="{{ c.accent2 | mix(c.raised, 0.48) }}"/>
+ <stop offset=".58" stop-color="{{ c.window }}"/><stop offset="1" stop-color="{{ gold }}"/>
+</linearGradient>
+<linearGradient id="water" x2="0" y2="1">
+ <stop stop-color="{{ c.window }}"/><stop offset=".43" stop-color="{{ fog }}"/><stop offset="1" stop-color="{{ c.accent2 }}"/>
+</linearGradient>
+<radialGradient id="steam"><stop stop-color="{{ c.raised }}"/><stop offset="1" stop-color="{{ c.raised }}" stop-opacity="0"/></radialGradient>
+<linearGradient id="roof" x2=".16" y2="1">
+ <stop stop-color="{{ fog }}"/><stop offset=".48" stop-color="{{ c.accent2 }}"/><stop offset="1" stop-color="{{ ink }}"/>
+</linearGradient>
+{% endblock %}
+
+{% block screens %}
+<path fill="{{ c.window }}" d="M0 0h52v64H0z"/>
+ <path fill="{{ c.line }}" d="M3 0h45v25H3Z"/>
+ <path stroke="{{ ink }}" stroke-width="2" d="M5 0v52M17 0v52M34 0v52M0 14h52M0 38h52"/>
+ <path stroke="{{ red }}" stroke-width="5" d="M2 0v64M0 54h52"/>
+{% endblock %}
+
+{% block lantern %}
+<g id="light">
+ <path d="M-9-19H9V19H-9Z" fill="{{ ink }}"/>
+ <rect x="-15" y="-16" width="30" height="32" rx="12" fill="{{ red }}"/>
+ <path d="M-8-13Q-15 0-8 13" stroke="{{ gold }}" stroke-width="4" opacity=".72" fill="none"/>
+</g>
+{% endblock %}
+
+{% block hills %}
+<circle cx="505" cy="234" r="275" fill="url(#steam)"/>
+<circle cx="505" cy="234" r="78" fill="{{ c.raised }}"/>
+<path fill="{{ c.base }}" opacity=".69" d="M0 319q74-27 125-15 34-56 101-17 26-15 55 13l270 12ZM975 192q41-51 79-38 56-80 116 12l360 20Z"/>
+<path fill="{{ fog }}" opacity=".55" d="M0 482L168 412 287 432 486 314 592 394 680 378 864 488 1312 316 1600 417V728H0Z"/>
+<path fill="{{ c.base }}" d="M401 365l85-51 54 41-39-13 14 16-36-19-31 22 6-14Z"/>
+<path fill="{{ c.accent2 }}" opacity=".63" d="M0 474Q165 412 286 510T566 532Q750 450 876 525T1210 508L1600 363V726H0Z"/>
+<path d="M483 321q14-3 22 7 2-11 18-17-12 11-15 24zM544 294q11-1 17 6 0-10 15-16l-14 22z" fill="{{ ink }}"/>
+{% endblock %}
+
+{% block heat %}
+<path stroke="{{ ink }}" stroke-width="3" d="M1383 492V278"/>
+<path d="M1383 282q31 18 79 6l-26 20 31 15q-51 15-84-3Z" fill="{{ red }}"/>
+{% endblock %}
+
+{% block passenger %}
+<path fill="{{ ink }}" d="M445 586q-9-28 12-27l6-13 6 9 9-8 4 22 13 13-10 24-30 9Z"/>
+<path d="M460 600q-52 21-38-16" stroke="{{ ink }}" fill="none" stroke-width="8" stroke-linecap="round"/>
+{% endblock %}
+
+{% block crossing %}
+<g id="boat">
+ <g id="skiff">
+  <path d="M198 822Q318 813 423 824Q342 837 198 822" fill="{{ ink }}" opacity=".5"/>
+  <path d="M221 783l91-61 55 63Z" fill="{{ c.raised }}"/>
+  <path d="M312 722l-35 65 90-2Z" fill="{{ c.line }}"/>
+  <path d="M192 764l114 24 116-28-43 59H238Z" fill="{{ red }}"/>
+  <path d="M192 764l114 24-68 31Z" fill="{{ c.accent_hover }}"/>
+  <path d="M238 819l184-59-43 59Z" fill="{{ gold }}"/>
+  <path d="M188 827h109m13 0h48m-96 10h76m12-4h40" stroke="{{ c.window }}" stroke-width="3"/>
+ </g>
+ <use href="#skiff" transform="translate(371 439)scale(.45)"/>
+ <use href="#skiff" transform="translate(54 555)scale(.32)"/>
+</g>
+{% endblock %}
+
+{% block festival %}
+<defs>
+  <path id="cloud" d="M-95 13q-4-46 28-47 2-30 40-25 43-44 77 4 35-1 36 35 37 16 12 46-26 20-56 9-38 33-81 6-36 16-56-28Z"/>
+  <g id="cherry">
+   <use href="#cloud" fill="{{ c.error | mix(c.window, 0.46) }}"/>
+   <use href="#cloud" y="-18" fill="{{ blush }}"/>
+   <use href="#cloud" x="7" y="-32" fill="{{ c.error | mix(c.raised, 0.84) }}"/>
+   <path d="M-60 0l6 6m11-8 4 6M25 18l7-6M-6-5l8 5m25-34 5 7M71-6l7-7" stroke="{{ c.raised }}" stroke-width="6"/>
+  </g>
+  <g id="carp">
+   <path d="M0 0l36-27v54Z" stroke="{{ ink }}" stroke-width="2" fill="none"/>
+   <path fill="currentColor" d="M36-27C111-58 161 13 238-24L215 7 239 32C156 46 118 3 36 27Z"/>
+   <path d="M38 16C138-12 148 41 217 17L239 32C156 46 118 3 36 27Z" fill="{{ ink }}" opacity=".34"/>
+   <path d="M38-24V24M84-30Q108-4 83 17M105-23q17 9 0 17t0 18M129-14q16 10 0 18t0 16M155-6q15 7 0 15t0 16M177-4q16 9 1 17" fill="none" stroke="{{ c.window }}" stroke-width="4"/>
+   <circle cx="63" cy="-8" r="15" fill="{{ c.base }}"/><circle cx="60" cy="-8" r="9" fill="{{ ink }}"/>
+   <circle cx="57" cy="-12" r="3" fill="{{ c.raised }}"/>
+  </g>
+ </defs>
+ <path d="M0 14Q166 91 351 9L222 94 95 100 0 152Z" fill="{{ ink }}"/>
+ <path d="M115 76v198" stroke="{{ ink }}" stroke-width="4"/>
+ <use href="#carp" transform="translate(115 172)rotate(-6)scale(1.22)" color="{{ red }}"/>
+ <use href="#carp" transform="translate(115 265)rotate(3)scale(.76)" color="{{ c.accent2 }}"/>
+ <use href="#cherry" transform="translate(20 68)scale(1.44)"/>
+ <use href="#cherry" x="183" y="50"/>
+ <use href="#cherry" x="345" y="12"/>
+</g>
+<use href="#cherry" transform="translate(1585 69)scale(1.6)"/>
+<use href="#cherry" x="1432" y="22"/>
+<use href="#cherry" x="34" y="899"/>
+<path stroke="{{ blush }}" stroke-width="7" stroke-linecap="round" d="M57 203l7 4M229 379l4-6M490 89l6 3M529 119l8-4M415 497l5 7M657 201l5 5M126 721l9 1M1379 784l9 1M1415 223l4-5M1533 325l8 4M934 88l7-6M774 853h8M586 808h7"/>
+{% endblock %}

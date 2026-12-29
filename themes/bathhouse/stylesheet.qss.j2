@@ -1,0 +1,38 @@
+/* Bathhouse: red lacquer edges whatever opens over the page, and bars burn like a lantern. */
+
+{% set lacquer = c.select | mix(c.error, 0.4) %}
+QMenu, QToolTip, QComboBox QAbstractItemView {
+    border-color: {{ lacquer }};
+}
+
+QTabBar::tab:selected, QTabBar::tab:right:selected, PropertiesWidget > QPushButton:pressed {
+    border-color: {{ lacquer }};
+}
+
+QProgressBar::chunk:enabled {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
+        stop: 0 {{ c.warning }}, stop: 0.6 {{ c.progress }});
+}
+
+TransferListFiltersWidget QCheckBox:enabled, QGroupBox::title:enabled {
+    color: {{ c.accent2 if c == theme.light else c.queued }};
+}
+
+QToolBar {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 {{ c.raised | mix(c.window, 0.4) }}, stop: 1 {{ c.window }});
+    border-bottom-color: {{ c.base }};
+}
+
+QTabBar::tab:selected, QTabBar::tab:right:selected, PropertiesWidget > QPushButton:pressed,
+QListWidget#tabSelection::item:selected, TransferListFiltersWidget QAbstractItemView::item:selected {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 {{ c.base if c == theme.light else lacquer }}, stop: 0.4 {{ c.select }}, stop: 1 {{ c.select | mix(c.base, 0.2) }});
+}
+
+QMenu, QDialog QPushButton:enabled:!default:!hover:!pressed:!focus:!checked {
+    border-top-color: {{ lacquer | mix(c.queued, 0.45) }};
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 {{ c.raised | mix(c.queued, 0.08) }}, stop: 0.32 {{ c.raised }},
+        stop: 1 {{ c.raised | mix(c.base, 0.4) }});
+}
