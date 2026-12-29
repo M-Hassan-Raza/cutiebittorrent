@@ -13,6 +13,8 @@ That opens a real qBittorrent WebUI in your browser, wearing Mochi and full of p
 ```sh
 uv run cutie new my-theme --like mochi      # copies Mochi to themes/my-theme
 uv run python -m tests.lab try my-theme     # look at it while you work
+uv run python -m tests.lab gallery my-theme # its picture for the README
+uv run cutie readme                         # its place in the README
 uv run python -m tests.lab check my-theme   # everything a pull request has to pass
 ```
 

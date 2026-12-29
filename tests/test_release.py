@@ -8,7 +8,7 @@ import pytest
 
 from cutie import desktop, release, webui
 from cutie.sources import QBITTORRENT
-from cutie.theme import MODES, load
+from cutie.theme import MODES, ROOT, load, slugs
 
 
 def test_release_has_every_theme_for_both_apps_and_notes_that_link_to_them(
@@ -39,3 +39,10 @@ def test_release_has_every_theme_for_both_apps_and_notes_that_link_to_them(
     assert set(re.findall(r"/v1\.1\.0/([^)]+)", notes)) == downloads.keys()
     with pytest.raises(LookupError):
         release.notes("9.9.9")
+
+
+def test_readme_shows_every_theme():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert readme == release.gallery(readme), "run `uv run cutie readme`"
+    missing = [slug for slug in slugs() if not (ROOT / "docs" / f"{slug}.webp").exists()]
+    assert not missing, "run `uv run python -m tests.lab gallery <slug>` for each"
