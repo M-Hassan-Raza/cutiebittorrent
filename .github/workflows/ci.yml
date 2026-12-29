@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the version comes from the tags
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run cutie build
+      - run: uv run pytest
+
+  # What the desktop app looks like where Qt uses the system's own style.
+  dialogs:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked
+      - run: |
+          failed=0
+          for theme in $(ls themes); do
+            uv run python -m tests.lab native "$theme" --line 5.3 || failed=1
+          done
+          exit $failed
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: dialogs-${{ matrix.os }}
+          path: tests/shots/native
+          retention-days: 7
+
+  # Every screen of the real WebUI, in every theme.
+  webui:
+    strategy:
+      fail-fast: false
+      matrix:
+        line: ["5.0", "5.1", "5.2", "5.3"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked
+      - run: |
+          failed=0
+          for theme in $(ls themes); do
+            uv run python -m tests.lab web "$theme" --line ${{ matrix.line }} || failed=1
+          done
+          exit $failed
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: webui-${{ matrix.line }}
+          path: tests/shots/web
+          retention-days: 7
