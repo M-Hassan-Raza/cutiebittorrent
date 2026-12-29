@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_call: # a release has to pass all of this too
 
 permissions:
   contents: read
@@ -44,8 +45,8 @@ jobs:
       - run: uv sync --locked
       - run: |
           failed=0
-          for theme in $(ls themes); do
-            uv run python -m tests.lab native "$theme" --line 5.3 || failed=1
+          for theme in themes/*/; do
+            uv run python -m tests.lab native "$(basename "$theme")" --line 5.3 || failed=1
           done
           exit $failed
       - uses: actions/upload-artifact@v7
@@ -70,8 +71,8 @@ jobs:
       - run: uv sync --locked
       - run: |
           failed=0
-          for theme in $(ls themes); do
-            uv run python -m tests.lab web "$theme" --line ${{ matrix.line }} || failed=1
+          for theme in themes/*/; do
+            uv run python -m tests.lab web "$(basename "$theme")" --line ${{ matrix.line }} || failed=1
           done
           exit $failed
       - uses: actions/upload-artifact@v7
