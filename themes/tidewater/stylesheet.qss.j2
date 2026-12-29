@@ -1,0 +1,21 @@
+/* Soft enamel and a line of brass. */
+QToolBar, QStatusBar {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 {{ c.window }}, stop: 1 {{ c.window | mix(c.accent, 0.07) }});
+}
+
+QGroupBox::title:enabled, TransferListFiltersWidget QCheckBox:enabled {
+    color: {{ c.accent }};
+}
+
+QTabBar::tab:top:selected:enabled, PropertiesWidget > QPushButton:pressed:enabled {
+    background-color: {{ c.select }};
+    border-bottom-color: {{ c.accent2 }};
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    color: {{ c.on_select }};
+}
+
+QPushButton {
+    border-radius: 11px;
+}
