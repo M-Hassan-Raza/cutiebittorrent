@@ -1,0 +1,137 @@
+/* Dialogs */
+
+.mocha {
+    background-color: var(--window);
+    border: 1px solid {{ c.outline | mix(c.window, 0.4) }};
+    border-radius: {{ [look.radius, 12] | min }}px;
+    box-shadow: 0 16px 48px var(--shadow);
+}
+
+.mochaOverlay,
+.mochaTitlebar {
+    background-color: var(--window);
+    border-radius: 0;
+}
+
+.mochaTitlebar h3 {
+    color: var(--text);
+}
+
+/* Without its lower line, the empty strip under every dialog reads as plain padding. */
+.mochaContentBorder {
+    border-color: var(--line);
+    border-bottom-color: transparent;
+}
+
+.mochaContentWrapper,
+.mochaToolbarWrapper {
+    background-color: var(--window);
+}
+
+/* Pages in a frame paint over that strip, which keeps their buttons in
+   view. Only the frame grows: upstream measures the wrapper to save and restore dialog sizes. */
+.mochaContentWrapper:has(> .mochaContent > iframe) {
+    overflow: visible !important;
+}
+
+.mochaContent:has(> iframe) {
+    height: 100%;
+}
+
+.mochaContent > .mochaIframe {
+    height: calc(100% + 24px) !important;
+}
+
+/* Dialogs open at a fixed size, so on a small screen they have to give way. */
+.mocha {
+    max-height: 100dvh;
+    max-width: 100vw;
+}
+
+.mocha :is(.mochaOverlay, .mochaTitlebar, .mochaContentBorder, .mochaContentWrapper) {
+    max-width: calc(100vw - 2px);
+}
+
+.mochaContentWrapper {
+    max-height: calc(100dvh - 60px);
+}
+
+.mocha.notification {
+    background-color: var(--raised);
+}
+
+.mocha .cornerSE {
+    background-color: transparent;
+}
+
+{% if line in ("5.0", "5.1") %}
+/* These lines draw their buttons on a canvas, which is turned off. The shapes are later ones'. */
+:is(.mochaMinimizeButton, .mochaMaximizeButton, .mochaCloseButton) {
+    background-color: transparent;
+    position: relative;
+}
+
+.mochaMinimizeButton::before,
+:is(.mochaMaximizeButton, .mochaCloseButton)::before,
+:is(.mochaMaximizeButton, .mochaCloseButton)::after {
+    border-radius: 1px;
+    content: "";
+    height: 2px;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    translate: -50% -50%;
+    width: 9px;
+}
+
+.mochaMaximizeButton::after {
+    rotate: 90deg;
+}
+
+.mochaCloseButton::before {
+    rotate: 45deg;
+}
+
+.mochaCloseButton::after {
+    rotate: -45deg;
+}
+
+{% endif %}
+:is(.mochaMinimizeButton, .mochaMaximizeButton, .mochaCloseButton)::before,
+:is(.mochaMinimizeButton, .mochaMaximizeButton, .mochaCloseButton)::after {
+    background-color: var(--muted);
+}
+
+:is(.mochaMinimizeButton, .mochaMaximizeButton):hover::before,
+.mochaMaximizeButton:hover::after {
+    background-color: var(--text);
+}
+
+.mochaCloseButton:hover::before,
+.mochaCloseButton:hover::after {
+    background-color: var(--error);
+}
+
+#modalOverlay {
+    background: var(--scrim);
+}
+
+#windowUnderlay {
+    background: var(--window);
+}
+
+#statisticsContent table {
+    background-color: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+#watched_folders_tab,
+#watched_folders_tab td,
+#watched_folders_tab th {
+    border-color: var(--line) !important; /* the page sets it inline */
+}
+
+.vsb-main button {
+    border-radius: var(--radius-control);
+}

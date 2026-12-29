@@ -1,0 +1,168 @@
+/* Tabs */
+
+QTabWidget::pane {
+    background-color: {{ c.window }};
+    border: none;
+    border-top: 1px solid {{ c.line }};
+}
+
+QTabBar {
+    background-color: transparent;
+    qproperty-drawBase: 0;
+    /* Tabs that do not fit scroll everywhere, where macOS would shorten their names. */
+    qproperty-elideMode: ElideNone;
+    qproperty-usesScrollButtons: 1;
+}
+
+QTabBar::tab {
+    background-color: transparent;
+    color: {{ c.muted }};
+    padding: 6px 14px;
+{% if look.tabs == "underline" %}
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-right: 4px;
+{% elif look.tabs == "pill" %}
+    border: 1px solid transparent;
+    border-radius: {{ [look.radius, 12] | min }}px;
+    margin: 3px 4px 5px 0;
+{% else %}
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-top-left-radius: {{ [look.radius, 4] | min }}px;
+    border-top-right-radius: {{ [look.radius, 4] | min }}px;
+    margin-right: 2px;
+{% endif %}
+}
+
+QTabBar::tab:hover {
+    background-color: {{ c.hover }};
+    color: {{ c.text }};
+}
+
+QTabBar::tab:selected {
+{% if look.tabs == "underline" %}
+    background-color: transparent;
+    color: {{ c.text }};
+    border-bottom: 2px solid {{ c.accent }};
+{% elif look.tabs == "pill" %}
+    background-color: {{ c.select }};
+    color: {{ c.on_select }};
+{% else %}
+    background-color: {{ c.raised }};
+    color: {{ c.text }};
+    border-color: {{ c.outline }};
+{% endif %}
+}
+
+QTabBar::tab:disabled {
+    color: {{ c.faint }};
+}
+
+/* The execution log has its tabs on the right. */
+QTabBar::tab:right {
+    padding: 14px 6px;
+    margin: 0 0 4px 4px;
+    border: 1px solid transparent;
+    border-radius: {{ [look.radius, 6] | min }}px;
+}
+
+QTabBar::tab:right:selected {
+    background-color: {{ c.select }};
+    color: {{ c.on_select }};
+    border-color: transparent;
+}
+
+QTabWidget::pane:right {
+    border: none;
+}
+
+QTabBar::close-button {
+    image: url(:/uitheme/controls/close.svg);
+    subcontrol-position: right;
+    width: 12px;
+    height: 12px;
+}
+
+QTabBar::close-button:hover {
+    image: url(:/uitheme/controls/close-hover.svg);
+}
+
+/* The torn edge that marks tabs scrolled out of view */
+QTabBar::tear {
+    image: none;
+    width: 0;
+}
+
+QTabBar::scroller {
+    width: 40px;
+}
+
+QTabBar QToolButton {
+    background-color: {{ c.raised }};
+    border: 1px solid {{ c.line }};
+    border-radius: {{ [look.radius, 4] | min }}px;
+    padding: 0;
+}
+
+QTabBar QToolButton::left-arrow {
+    image: url(:/uitheme/controls/arrow-left.svg);
+    width: 10px;
+    height: 10px;
+}
+
+QTabBar QToolButton::right-arrow {
+    image: url(:/uitheme/controls/arrow-right.svg);
+    width: 10px;
+    height: 10px;
+}
+
+QTabBar QToolButton::left-arrow:disabled {
+    image: url(:/uitheme/controls/arrow-left-off.svg);
+}
+
+QTabBar QToolButton::right-arrow:disabled {
+    image: url(:/uitheme/controls/arrow-right-off.svg);
+}
+
+/* The details panel's tabs are push buttons held down, not a tab bar. */
+
+PropertiesWidget > QPushButton {
+    background-color: transparent;
+    color: {{ c.muted }};
+    border: 1px solid transparent;
+    padding: 2px 10px; /* with the panel closed the bar is 22px high, and the names need 16 */
+    min-height: 0;
+{% if look.tabs == "underline" %}
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+{% elif look.tabs == "pill" %}
+    border-radius: {{ [look.radius, 9] | min }}px; /* Qt squares a corner rounder than half the height */
+{% else %}
+    border-radius: {{ [look.radius, 4] | min }}px;
+{% endif %}
+}
+
+PropertiesWidget > QPushButton:focus {
+    background-color: {{ c.hover }};
+}
+
+PropertiesWidget > QPushButton:hover {
+    background-color: {{ c.hover }};
+    color: {{ c.text }};
+}
+
+PropertiesWidget > QPushButton:pressed {
+{% if look.tabs == "underline" %}
+    background-color: transparent;
+    color: {{ c.text }};
+    border-bottom: 2px solid {{ c.accent }};
+{% elif look.tabs == "pill" %}
+    background-color: {{ c.select }};
+    color: {{ c.on_select }};
+{% else %}
+    background-color: {{ c.raised }};
+    color: {{ c.text }};
+    border-color: {{ c.outline }};
+{% endif %}
+}

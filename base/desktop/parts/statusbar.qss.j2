@@ -1,0 +1,25 @@
+/* Status bar */
+
+QStatusBar {
+    background-color: {{ c.window }};
+    color: {{ c.muted }};
+    border-top: 1px solid {{ c.line }};
+}
+
+QStatusBar QLabel {
+    color: {{ c.muted }};
+}
+
+QStatusBar QPushButton {
+    background-color: transparent;
+    color: {{ c.text }};
+    border: none;
+    border-radius: {{ [look.radius, 4] | min }}px;
+    padding: 3px 6px;
+    min-height: 0;
+}
+
+QStatusBar QPushButton:hover {
+    background-color: {{ c.hover }};
+    color: {{ c.on_select }};
+}

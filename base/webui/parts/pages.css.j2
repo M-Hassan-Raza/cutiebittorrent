@@ -1,0 +1,101 @@
+/* Pages that carry their own <style> block. It loads after this file, so these outrank it. */
+
+/* Search boxes, which differ from page to page upstream. */
+
+input#searchPattern,
+input#filterTextInput,
+#rssView #rssButtonBar input {
+    background-color: var(--base);
+    background-position: 7px center;
+    background-size: 16px;
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-control);
+    padding: 3px 8px 3px 29px;
+}
+
+:is(input#searchPattern, input#filterTextInput, #rssView #rssButtonBar input):focus {
+    border-color: var(--accent);
+}
+
+/* RSS */
+
+#rssView #rssButtonBar {
+    height: auto;
+    margin-bottom: 8px;
+}
+
+#rssView #rssTorrentDetailsName {
+    background-color: transparent;
+    color: var(--text);
+    font-size: 15px;
+    padding: 2px 10px 6px;
+}
+
+#rssDetailsView :is(#rssTorrentDetailsAuthor, #rssTorrentDetailsDate, #rssTorrentDetailsLink) {
+    background-color: transparent;
+    color: var(--muted);
+    padding: 0 10px 4px;
+}
+
+#RssDownloader .imageButton {
+    background-color: var(--raised);
+    background-repeat: no-repeat;
+    background-size: 15px;
+    border-color: var(--outline);
+    border-radius: var(--radius-small);
+    padding: 0;
+}
+
+#RssDownloader .imageButton:hover {
+    background-color: var(--hover);
+    border-color: var(--accent);
+}
+
+#RssDownloader .imageButton:active {
+    background-color: var(--select);
+}
+
+#rssView .unreadArticle:not(.selected) {
+    color: var(--seeding);
+}
+
+div#rssFetchingDisabled,
+div#rssDownloaderDisabled {
+    color: var(--error);
+}
+
+{% if line != "5.0" %}
+/* Upstream turns these icons white in its dark scheme. Ours are drawn for the theme. */
+:root.dark :is(#rssButtonBar, #startSearchButton, #manageSearchPlugins) img {
+    filter: none;
+}
+
+{% endif %}
+/* Adding torrents */
+
+div:has(> #fileselect) {
+    border-color: var(--outline) !important; /* the page sets it inline */
+}
+
+#btn-group-tagsSelect button {
+    background-color: var(--raised);
+}
+
+#operation_btns {
+    background: transparent !important; /* the page sets it inline */
+}
+{% if line in ("5.0", "5.1") %}
+
+/* Speed limit slider, which became a native one in 5.2 */
+
+.sliderarea {
+    background: var(--track);
+    border: none;
+    border-radius: 4px;
+}
+
+.sliderknob {
+    background: var(--accent);
+    border-radius: 5px;
+}
+{% endif %}

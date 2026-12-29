@@ -1,0 +1,48 @@
+[project]
+name = "cutiebittorrent"
+description = "Builds the cutiebittorrent themes for the qBittorrent desktop app and WebUI."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dynamic = ["version"]
+dependencies = [
+    "coloraide>=8.20",
+    "jinja2>=3.1.6",
+    "pooch>=1.9.0",
+    "pydantic>=2.14.4",
+    "pyside6-essentials>=6.12.1",
+    "typer>=0.30.3",
+]
+
+[project.scripts]
+cutie = "cutie.cli:app"
+
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "vcs"
+fallback-version = "0.0.0"
+
+[tool.hatch.build.targets.wheel]
+packages = ["cutie"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# PLW1514: without an explicit encoding, the build breaks on Windows.
+select = ["E", "F", "I", "UP", "B", "SIM", "PTH", "RUF", "PLW1514"]
+preview = true
+explicit-preview-rules = true
+
+[dependency-groups]
+dev = [
+    "bencode2>=0.3.38",
+    "pillow>=13.0.0",
+    "playwright>=1.66.1",
+    "pytest>=9.2.0",
+    "qbittorrent-api>=2026.12.1",
+    "ruff>=0.17.8",
+]
