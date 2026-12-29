@@ -1,5 +1,6 @@
 """The house rules a theme has to follow, for what the build itself cannot notice."""
 
+import gzip
 import re
 from pathlib import Path
 
@@ -14,7 +15,7 @@ SHEETS = [
     *(ROOT / "base").rglob("*.j2"),
     *THEMES.glob("*/*.j2"),
 ]
-SCENE_LIMIT = 16_000  # characters; it loads before anyone has logged in
+SCENE_LIMIT = 40_000  # bytes as qBittorrent sends it, compressed: less than one font file
 
 
 def _name(path: Path) -> str:
@@ -46,7 +47,7 @@ def test_login_scene_is_only_a_picture(slug: str, mode: Mode):
     """It is shown before login, so it must not run anything or call anyone."""
     theme = load(slug)
     scene = render(f"themes/{slug}/scene-{mode}.svg.j2", theme, theme.palette(mode))
-    assert len(scene) <= SCENE_LIMIT
+    assert len(gzip.compress(scene.encode(), 6)) <= SCENE_LIMIT
     found = re.findall(
         r"<script|<foreignObject|\bon\w+=|javascript:|@import|(?:href|src)=[\"'](?!#)|url\([\"']?(?!#)",
         scene,
