@@ -133,7 +133,7 @@ That's it. To go back to the normal look, untick **Use custom UI Theme** and res
 
 ### WebUI
 
-Works with qBittorrent 5.0, 5.1, 5.2 and 5.3.
+Works with qBittorrent 5.0, 5.1, 5.2 and 5.3, in any browser updated since mid-2024.
 
 1. Check your version: in the WebUI, click **Help**, then **About**. You only need the first two numbers, so 5.3.2 counts as **5.3**.
 2. Under the theme you like, click **WebUI** to get a zip, such as `mochi-webui.zip`. Unzip it on the computer that runs qBittorrent. Inside is a folder for each version. Yours is the one with your number.
