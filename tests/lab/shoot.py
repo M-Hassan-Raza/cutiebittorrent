@@ -7,6 +7,7 @@ from pathlib import Path
 
 from playwright.sync_api import Browser, Page, Response, sync_playwright
 
+from cutie.sources import QBITTORRENT
 from tests.lab.audit import cut_off, overflowing, unreadable
 from tests.lab.stray import stray
 from tests.lab.webui_screens import DEVICES, SCREENS, open_app
@@ -15,8 +16,8 @@ WORKERS = 2
 TIME_LIMIT = 480  # seconds, for a whole walk
 # Requests that are meant to fail, or fail in stock qBittorrent too, and in which lines.
 REFUSED = (
-    ("auth/login", ("5.0", "5.1", "5.2", "5.3")),  # the wrong password on purpose
-    ("hash=undefined", ("5.0", "5.1", "5.2", "5.3")),  # after a right click on a column heading
+    ("auth/login", tuple(QBITTORRENT)),  # the wrong password on purpose
+    ("hash=undefined", tuple(QBITTORRENT)),  # after a right click on a column heading
     ("getFreeSpaceAtPath", ("5.2",)),  # asked for a release too early: qBittorrent issue 24989
 )
 

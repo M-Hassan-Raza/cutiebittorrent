@@ -18,6 +18,7 @@ from playwright.sync_api import sync_playwright
 
 from cutie import desktop as desktop_theme
 from cutie import webui
+from cutie.sources import LATEST, QBITTORRENT
 from cutie.theme import Theme, load, slugs
 from tests.lab import desktop as desktop_app
 from tests.lab import lab
@@ -37,7 +38,7 @@ AT_ONCE = 2  # clients running side by side; more only makes each of them slower
 @app.command("try")
 def try_on(
     theme: str,
-    line: Annotated[str, typer.Option(help="qBittorrent release line")] = "5.3",
+    line: Annotated[str, typer.Option(help="qBittorrent release line")] = LATEST,
 ) -> None:
     """Open a real WebUI in a theme, full of pretend torrents. Enter rebuilds it, Ctrl+C ends it."""
     lab.need_swarm()
@@ -75,7 +76,7 @@ def check(theme: Annotated[list[str] | None, typer.Argument(help="Default: all")
     for slug in theme or slugs():
         shots = f"tests/shots/%s/{slug}/ has the pictures"
         steps += [
-            (f"{slug}: dialogs", [*lab_command, "native", slug, "--line", "5.3"], shots % "native"),
+            (f"{slug}: dialogs", [*lab_command, "native", slug], shots % "native"),
             (f"{slug}: WebUI", [*lab_command, "web", slug], shots % "web"),
         ]
     failed = False
@@ -123,7 +124,7 @@ def web(
 
     failed = False
     with ThreadPoolExecutor(AT_ONCE) as pool:
-        for name, problems in pool.map(check, line or lab.NOX_VERSIONS):
+        for name, problems in pool.map(check, line or QBITTORRENT):
             typer.echo(f"{theme} on {name}: {'problems' if problems else 'clean'}")
             _report(problems)
             failed |= bool(problems)
@@ -152,7 +153,7 @@ def desktop(
 @app.command()
 def native(
     theme: str,
-    line: Annotated[list[str] | None, typer.Option(help="Default: every line")] = None,
+    line: Annotated[list[str] | None, typer.Option(help="Default: the newest line")] = None,
 ) -> None:
     """Draw qBittorrent's dialogs in this system's own style, and report foreign colours."""
     from tests.lab import native as native_style  # Qt, which only this command needs
@@ -164,7 +165,7 @@ def native(
         out = SHOTS / "native" / theme / line
         return line, native_style.photograph(bundle, line, out, OPPOSITE[worn.mode])
 
-    _judge(worn, map(photograph, line or lab.NOX_VERSIONS))
+    _judge(worn, map(photograph, line or [LATEST]))
 
 
 def _judge(theme: Theme, runs: Iterable[tuple[str, list[Path]]]) -> None:
@@ -195,8 +196,8 @@ def gallery(theme: list[str] = typer.Argument(None)) -> None:  # noqa: B008
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="chrome")
         for slug in theme or slugs():
-            built = webui.build(load(slug), "5.3", BUILT / "webui" / slug / "5.3")
-            with lab.web_client("5.3", built) as url:
+            built = webui.build(load(slug), LATEST, BUILT / "webui" / slug / LATEST)
+            with lab.web_client(LATEST, built) as url:
                 page = browser.new_page(
                     viewport={"width": 1360, "height": 820}, device_scale_factor=2
                 )
