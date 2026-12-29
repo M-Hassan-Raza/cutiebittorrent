@@ -1,0 +1,51 @@
+body {
+    --radius-control: 13px;
+    --ring: {{ c.accent | mix(c.window, 0.72) }};
+}
+
+.tab-menu li.selected a {
+    background-color: {{ c.window | mix(c.accent, 0.15) }};
+    color: var(--text);
+}
+
+ul.filterList :is(a, span.link) {
+    border-radius: var(--radius);
+}
+
+.dynamicTable th {
+    border-right-color: transparent;
+}
+
+.dynamicTable th:hover {
+    background-color: var(--hover);
+}
+
+fieldset, fieldset.settings {
+    background-color: var(--base);
+    border-color: transparent;
+}
+
+fieldset legend, fieldset.settings legend, .filterTitle {
+    color: var(--accent2);
+}
+
+body:has(#loginform) #main {
+    background-color: var(--base);
+    border-color: var(--line);
+    box-shadow: 0 14px 40px {{ c.on_select.light | alpha(0.12) }};
+}
+
+/* In portrait the branch grows up from the lower edge, clear of the form. */
+@media (orientation: portrait) {
+    body:has(#loginform) {
+        background-size: auto 64dvh;
+        background-position: left top 63dvh;
+    }
+}
+
+@media (orientation: portrait) and (prefers-color-scheme: dark) {
+    body:has(#loginform) {
+        background-color: var(--base);
+        background-position: right top 61dvh;
+    }
+}
