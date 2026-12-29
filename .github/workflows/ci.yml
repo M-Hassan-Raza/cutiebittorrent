@@ -135,3 +135,12 @@ jobs:
           name: webui-${{ matrix.theme }}-${{ matrix.line }}
           path: tests/shots/web
           retention-days: 7
+
+  # The one check that main requires, because the names of the others change with every theme.
+  passed:
+    needs: [build, dialogs, desktop, webui]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
