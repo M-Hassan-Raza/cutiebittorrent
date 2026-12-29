@@ -4,7 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
-  workflow_call: # a release has to pass all of this too
+  workflow_call: # a release has to pass all of this too, with every theme
+  workflow_dispatch: # every theme, by hand
 
 permissions:
   contents: read
@@ -17,25 +18,41 @@ jobs:
   build:
     runs-on: ubuntu-latest
     outputs:
-      lines: ${{ steps.lines.outputs.lines }}
+      themes: ${{ steps.matrix.outputs.themes }}
+      lines: ${{ steps.matrix.outputs.lines }}
+      versions: ${{ steps.matrix.outputs.versions }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # the version comes from the tags
       - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync --locked
-      - id: lines
-        run: >-
-          uv run python -c "import json; from cutie.sources import QBITTORRENT;
-          print('lines=' + json.dumps(list(QBITTORRENT)))" >> "$GITHUB_OUTPUT"
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run cutie build
       - run: sudo apt-get install -qq libegl1 libgl1 libxkbcommon0 libdbus-1-3 libfontconfig1 # for Qt
       - run: uv run pytest
+      # A pull request tests the themes it can touch. Main was tested in its pull requests.
+      - id: matrix
+        run: |
+          case "$GITHUB_EVENT_NAME $GITHUB_REF" in
+            pull_request*) themes=$(uv run python -m tests.lab affected "origin/$GITHUB_BASE_REF") ;;
+            "push refs/heads/"*) themes='[]' ;;
+            *) themes=$(uv run python -c "import json; from cutie.theme import slugs; print(json.dumps(list(slugs())))") ;;
+          esac
+          echo "themes=$themes" >> "$GITHUB_OUTPUT"
+          uv run python >> "$GITHUB_OUTPUT" <<'PYTHON'
+          import json
+          from cutie.sources import QBITTORRENT
+          from tests.lab.desktop import VERSIONS
+          print("lines=" + json.dumps(list(QBITTORRENT)))
+          print("versions=" + json.dumps(list(VERSIONS)))
+          PYTHON
 
   # What the desktop app looks like where Qt uses the system's own style.
   dialogs:
+    needs: build
+    if: needs.build.outputs.themes != '[]'
     strategy:
       fail-fast: false
       matrix:
@@ -44,6 +61,8 @@ jobs:
     defaults:
       run:
         shell: bash
+    env:
+      THEMES: ${{ join(fromJSON(needs.build.outputs.themes), ' ') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -52,8 +71,8 @@ jobs:
       - run: uv sync --locked
       - run: |
           failed=0
-          for theme in themes/*/; do
-            uv run python -m tests.lab native "$(basename "$theme")" || failed=1
+          for theme in $THEMES; do
+            uv run python -m tests.lab native "$theme" || failed=1
           done
           exit $failed
       - uses: actions/upload-artifact@v7
@@ -63,29 +82,65 @@ jobs:
           path: tests/shots/native
           retention-days: 7
 
-  # Every screen of the real WebUI, in every theme.
-  webui:
+  # Every window of the real desktop app.
+  desktop:
     needs: build
+    if: needs.build.outputs.themes != '[]'
     strategy:
       fail-fast: false
       matrix:
-        line: ${{ fromJSON(needs.build.outputs.lines) }}
+        theme: ${{ fromJSON(needs.build.outputs.themes) }}
+        version: ${{ fromJSON(needs.build.outputs.versions) }}
     runs-on: ubuntu-latest
+    env:
+      THEME: ${{ matrix.theme }}
+      VERSION: ${{ matrix.version }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync --locked
-      - run: |
-          failed=0
-          for theme in themes/*/; do
-            uv run python -m tests.lab web "$(basename "$theme")" --line ${{ matrix.line }} || failed=1
-          done
-          exit $failed
+      - run: uv run python -m tests.lab desktop "$THEME" --version "$VERSION"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: webui-${{ matrix.line }}
+          name: desktop-${{ matrix.theme }}-${{ matrix.version }}
+          path: tests/shots/desktop
+          retention-days: 7
+
+  # Every screen of the real WebUI.
+  webui:
+    needs: build
+    if: needs.build.outputs.themes != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: ${{ fromJSON(needs.build.outputs.themes) }}
+        line: ${{ fromJSON(needs.build.outputs.lines) }}
+    runs-on: ubuntu-latest
+    env:
+      THEME: ${{ matrix.theme }}
+      LINE: ${{ matrix.line }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked
+      - run: uv run python -m tests.lab web "$THEME" --line "$LINE"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: webui-${{ matrix.theme }}-${{ matrix.line }}
           path: tests/shots/web
           retention-days: 7
+
+  # The one check that main requires, because the names of the others change with every theme.
+  passed:
+    needs: [build, dialogs, desktop, webui]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
