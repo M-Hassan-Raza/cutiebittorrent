@@ -72,4 +72,4 @@ Pull requests run it on every WebUI version, and draw the desktop app's dialogs 
 1. Move the notes under `Unreleased` in `CHANGELOG.md` to a new version heading, and merge that.
 2. Tag it: `git tag v1.2.0 && git push origin v1.2.0`.
 
-The release builds itself, with the changelog's notes. New themes are a minor version, fixes are a patch.
+The release runs every check, then builds itself: a file for the desktop app and a zip for the WebUI per theme, one zip with everything, checksums, and the changelog's notes. `uv run cutie notes 1.2.0` shows those before you tag. New themes are a minor version, fixes are a patch.
