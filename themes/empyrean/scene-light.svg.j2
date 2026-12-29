@@ -1,0 +1,53 @@
+{% extends "themes/empyrean/scene-dark.svg.j2" %}
+{% block sky %}
+{% set sunrise = c.queued | mix(c.base, 0.78) %}
+<stop stop-color="{{ pearl }}"/><stop offset=".15" stop-color="{{ pearl | mix(sunrise, 0.35) }}"/>
+<stop offset=".36" stop-color="{{ sunrise }}"/><stop offset=".46" stop-color="{{ sunrise | mix(c.select, 0.25) }}"/>
+<stop offset=".57" stop-color="{{ sunrise | mix(c.select, 0.5) }}"/>
+<stop offset=".67" stop-color="{{ sunrise | mix(c.select, 0.75) }}"/><stop offset=".77" stop-color="{{ c.select }}"/>
+<stop offset="1" stop-color="{{ c.outline }}"/>
+{% endblock %}
+{% block skyward %}
+{# At ebb tide the eye shuts and a shoal of translucent rays rises through its orbit. #}
+<circle cx="1224" cy="317" r="300" fill="url(#glint)"/>
+<circle cx="1224" cy="317" r="192" fill="{{ pearl }}"/>
+<g transform="translate(1224 317) rotate(-27)">
+<ellipse rx="338" ry="68" stroke="{{ pink }}" fill="none" stroke-width="2"/>
+<ellipse rx="398" ry="88" stroke="{{ iris }}" fill="none" stroke-dasharray="1 11" stroke-width="5"/>
+<path d="M-156-113Q-82-238 110-140L170-63L129-9L-142 0L-175-51Z" fill="{{ pearl }}"/>
+<path d="M-409 5Q-287 150 395 14Q-32 145-409 5" fill="url(#tide)"/>
+<circle cx="-321" cy="21" r="13" fill="{{ iris }}"/>
+<circle cx="241" cy="-48" r="29" fill="url(#tide)"/>
+</g>
+<defs><g id="ray">
+<path d="M-74-15Q-116-40-189-23Q-145-28-121 0Q-82 26-36 7Q-4 95 84 113Q21 48 69 8L106 1L79-4L101-16L58-15Q44-85 136-131Q-26-115-74-15" fill="url(#tide)"/>
+<path d="M-76-10L-267 24L-79-1L-31 5L21 61L1 11L57-6L13-6L76-90L-23-22Z" fill="{{ indigo }}"/>
+<path d="M-37-10Q19-87 91-111M-17 4Q6 71 59 94M-59 0L-269 23" stroke="{{ pearl }}" fill="none" stroke-width="3"/>
+<path d="M-25-12Q14-90 91-106M-21 12L39 84" stroke="{{ pearl }}" stroke-width="4" stroke-dasharray="1 6" fill="none"/>
+<circle cx="52" cy="-7" r="4" fill="{{ pearl }}"/>
+</g></defs>
+<use href="#ray" transform="translate(1215 334) rotate(-15)"/>
+<use href="#ray" transform="translate(1442 381) rotate(-26) scale(.45)"/>
+<use href="#ray" transform="translate(1076 467) rotate(-9) scale(.39)"/>
+<use href="#ray" transform="translate(982 512) rotate(-12) scale(.21)"/>
+<path d="M572 568Q863 520 1134 553L975 559L1600 450L1214 551L1511 533L992 630Z" fill="{{ pearl }}" opacity=".68"/>
+<path d="M0 333Q277 278 659 357Q483 335 165 376M1265 66L1600 12V79L1454 54Z" fill="{{ pearl }}" opacity=".47"/>
+{% endblock %}
+{% block rig %}
+<path d="M-70-232Q54-201 172-50L76-71L31-131L-39-75ZM-87-208Q-191-161-181-44L-101-86Z" fill="url(#tide)" stroke="{{ pearl }}" stroke-width="3"/>
+<path d="M-70-232L-14-105M-70-232L54-99M-70-232L108-64M-89-195L-167-56" stroke="{{ pearl }}" fill="none" stroke-width="2"/>
+{% endblock %}
+{% block tide %}
+<path d="M0 612Q340 558 618 635T1218 611T1600 571V960H0" fill="{{ c.select }}"/>
+<path d="M0 626Q346 570 728 675Q1078 734 1600 562V960H0" fill="url(#deep)" opacity=".44"/>
+<path d="M1106 609H1378L1220 633L1440 621L1166 680L1241 654L1043 679L1265 621Z" fill="{{ pearl }}"/>
+{% endblock %}
+{% block wake %}
+<path d="M0 657L232 639L195 658L485 660L320 678L398 708L134 682L0 693Z" fill="{{ indigo }}" opacity=".63"/>
+<path d="M0 692C383 648 642 779 948 727S1345 661 1600 687V960H0" fill="url(#crest)"/>
+<path d="M25 691Q219 640 412 711L295 685L580 741L509 703L881 763M1128 763L1595 696L1404 742L1600 723V787L1127 807L1371 760" fill="{{ ice | mix(c.select, 0.46) }}"/>
+<path d="M75 723L354 731M124 748H493M209 759H343M1252 737H1512M1383 726H1544M1149 778H1323M279 720L372 723" stroke="{{ pearl }}" stroke-width="2"/>
+<path d="M983 746L1386 677L1217 715L1443 691L1083 761L1145 734ZM0 721L414 734L225 743M612 773L1067 756L927 776Z" fill="{{ pearl }}"/>
+<use href="#spark" transform="translate(1081 732) scale(.64)"/>
+<use href="#spark" transform="translate(1273 716) scale(.35)"/>
+{% endblock %}
