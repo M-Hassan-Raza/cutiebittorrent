@@ -7,7 +7,7 @@ import pytest
 from PIL import Image, ImageDraw
 
 from cutie.render import render
-from cutie.theme import ROOT, THEMES, Palette, load, slugs
+from cutie.theme import ROOT, THEMES, Theme, load, slugs
 from tests.lab.stray import colours_of, stray
 
 SHEETS = [
@@ -25,8 +25,8 @@ def _name(path: Path) -> str:
 def test_colours_come_from_the_palette(sheet: Path):
     """A colour written by hand skips the contrast check, and stays when the palette changes."""
     source = re.sub(r"url\([\"']?#[\w-]+[\"']?\)", "", sheet.read_text(encoding="utf-8"))
-    # Shadows are black or brown at some opacity, and are named once, here.
-    source = "" if sheet.name == "tokens.css.j2" else source
+    if sheet.name == "tokens.css.j2":  # shadows are black or brown at some opacity, named once
+        source = re.sub(r"--(?:shadow|scrim):.*", "", source)
     invented = re.findall(r"#[0-9A-Fa-f]{3,8}\b(?![-\w])|\b(?:rgb|hsl)a?\([^)]*\)", source)
     assert invented == [], "use {{ c.name }}, or mix two with {{ c.one | mix(c.other, 0.3) }}"
 
@@ -54,10 +54,10 @@ def test_login_scene_is_only_a_picture(slug: str):
 
 
 def test_unreadable_palette_is_refused_by_name():
-    readable = load("mochi").palette.model_dump()
-    assert Palette(**readable).contrast_failures() == []
-    failures = Palette(**{**readable, "text": readable["window"]}).contrast_failures()
-    assert any(line.startswith("text on window") for line in failures)
+    mochi = load("mochi").model_dump()
+    mochi["palette"]["text"] = mochi["palette"]["window"]
+    with pytest.raises(ValueError, match="text on window"):
+        Theme(**mochi)
 
 
 def test_lab_notices_one_text_field_the_theme_missed(tmp_path: Path):

@@ -30,6 +30,11 @@ def build(theme: Theme, line: str, out: Path) -> Path:
     return out
 
 
+def stylesheet(theme: Theme, line: str) -> str:
+    """Our own rules, without the fonts and the upstream rules that a build puts before them."""
+    return render_with_signature("base/webui/skin.css.j2", theme, line=line)
+
+
 def _assemble(theme: Theme, line: str, version: str, source: Path, out: Path) -> None:
     www = source / "src" / "webui" / "www"
     for part in ("public", "private"):
@@ -40,16 +45,8 @@ def _assemble(theme: Theme, line: str, version: str, source: Path, out: Path) ->
     # The server falls back from private/ to public/, so one copy serves the login page too.
     skin = out / "public" / "cutie"
     skin.mkdir()
-    (skin / "skin.css").write_text(
-        render_with_signature(
-            "base/webui/skin.css.j2",
-            theme,
-            line=line,
-            fonts=_fonts(theme, skin),
-            upstream=patches.absorb_late_stylesheets(out / "private"),
-        ),
-        encoding="utf-8",
-    )
+    before = _fonts(theme, skin) + "\n\n" + patches.absorb_late_stylesheets(out / "private")
+    (skin / "skin.css").write_text(f"{before}\n\n{stylesheet(theme, line)}", encoding="utf-8")
     scene = render(f"themes/{theme.slug}/scene.svg.j2", theme)
     (skin / "scene.svg").write_text(scene, encoding="utf-8")
     for name, colour in (("chevron", theme.palette.icon), ("chevron-off", theme.palette.faint)):

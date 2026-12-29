@@ -24,7 +24,7 @@
     --on-select: {{ c.on_select }};
     --progress: {{ c.progress }};
     --on-progress: {{ c.on_progress }};
-{% for state in ["downloading", "seeding", "stalled", "queued", "checking", "stopped", "completed", "error", "warning"] %}
+{% for state in STATES %}
     --{{ state }}: {{ c[state] }};
 {% endfor %}
     --track: {{ c.line | mix(c.base, 0.15) }};
