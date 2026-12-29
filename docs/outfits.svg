@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -50 2700 1220" role="img" aria-label="The round blue mascot ten times over, dressed for each theme: desert goggles, a candlelit hood, a nightcap, a bow, dark glasses, headphones, a bathhouse towel, a desert wrap, a space helmet and a glowing visor">
+  <defs>
+    <radialGradient id="skin" cx="0.36" cy="0.26" r="0.85">
+      <stop offset="0" stop-color="#8CC8FF"/>
+      <stop offset="0.5" stop-color="#4C93F0"/>
+      <stop offset="1" stop-color="#2C62CC"/>
+    </radialGradient>
+    <linearGradient id="silk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF9DB8"/>
+      <stop offset="1" stop-color="#E2527C"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD08A"/>
+      <stop offset="1" stop-color="#E2571A"/>
+    </linearGradient>
+    <clipPath id="body-shape">
+      <path d="M256 70C382 70 470 158 470 282C470 402 384 472 256 472S42 402 42 282C42 158 130 70 256 70Z"/>
+    </clipPath>
+
+    <!-- The pupils take the colour of whoever uses it. -->
+    <symbol id="qb" viewBox="0 0 512 512">
+      <g fill="#2855B4">
+        <ellipse cx="190" cy="470" rx="44" ry="24"/>
+        <ellipse cx="322" cy="470" rx="44" ry="24"/>
+      </g>
+      <path d="M256 70C382 70 470 158 470 282C470 402 384 472 256 472S42 402 42 282C42 158 130 70 256 70Z" fill="url(#skin)"/>
+      <ellipse cx="150" cy="146" rx="46" ry="22" fill="#FFFFFF" opacity="0.5" transform="rotate(-34 150 146)"/>
+      <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round">
+        <circle cx="168" cy="278" r="50"/>
+        <path d="M230 240V352"/>
+        <circle cx="344" cy="278" r="50"/>
+        <path d="M282 316V200"/>
+      </g>
+      <g fill="currentColor">
+        <circle cx="176" cy="280" r="35"/>
+        <circle cx="336" cy="280" r="35"/>
+      </g>
+      <g fill="#FFFFFF">
+        <circle cx="188" cy="266" r="12"/>
+        <circle cx="348" cy="266" r="12"/>
+        <circle cx="165" cy="294" r="6"/>
+        <circle cx="325" cy="294" r="6"/>
+      </g>
+      <g fill="#FF9DB8" opacity="0.85">
+        <ellipse cx="112" cy="362" rx="30" ry="17"/>
+        <ellipse cx="400" cy="362" rx="30" ry="17"/>
+      </g>
+      <path d="M234 392Q256 418 278 392" fill="none" stroke="#1D2B52" stroke-width="10" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+
+  <g color="#1D2B52">
+    <!-- Wasteland: goggles pushed up, scarf on -->
+    <g transform="translate(14 40)">
+      <use href="#qb" width="512" height="512"/>
+      <g clip-path="url(#body-shape)">
+        <path d="M30 184C150 128 362 128 482 184V140C362 84 150 84 30 140Z" fill="#4A2E1F"/>
+        <path d="M30 384C150 456 362 456 482 384V490H30Z" fill="#C4501B"/>
+        <path d="M30 384C150 456 362 456 482 384" fill="none" stroke="#F08A45" stroke-width="10"/>
+      </g>
+      <path d="M402 418L468 492L408 504L370 442Z" fill="#A53F12"/>
+      <g fill="url(#amber)" stroke="#B9A48C" stroke-width="16">
+        <circle cx="184" cy="136" r="50"/>
+        <circle cx="328" cy="136" r="50"/>
+      </g>
+      <path d="M236 132Q256 118 276 132" fill="none" stroke="#B9A48C" stroke-width="16"/>
+      <g fill="none" stroke="#FFF1DC" stroke-width="10" stroke-linecap="round" opacity="0.8">
+        <path d="M158 126Q164 108 182 104"/>
+        <path d="M302 126Q308 108 326 104"/>
+      </g>
+    </g>
+
+    <!-- Reliquary: a hood with brass trim, and a candle -->
+    <g transform="translate(554 40)">
+      <use href="#qb" width="512" height="512"/>
+      <path d="M256 44C400 44 492 150 492 292C492 390 446 452 384 478C424 420 440 360 436 300C430 206 356 158 256 158S82 206 76 300C72 360 88 420 128 478C66 452 20 390 20 292C20 150 112 44 256 44Z" fill="#7A2B35"/>
+      <path d="M128 478C88 420 72 360 76 300C82 206 156 158 256 158S430 206 436 300C440 360 424 420 384 478" fill="none" stroke="#C8A04A" stroke-width="12"/>
+      <path d="M226 62V4Q256 -8 286 4V62Q256 74 226 62Z" fill="#F2E6CC"/>
+      <path d="M226 20Q234 44 244 22Q254 58 268 24Q278 40 286 18V4Q256 -8 226 4Z" fill="#FFF8E8"/>
+      <path d="M256 -78C282 -46 280 -10 256 -10S230 -46 256 -78Z" fill="#F59A32"/>
+      <path d="M256 -48C268 -32 268 -14 256 -14S244 -32 256 -48Z" fill="#FFE9A8"/>
+    </g>
+
+    <!-- Night Shift: a nightcap -->
+    <g transform="translate(1094 40)">
+      <use href="#qb" width="512" height="512"/>
+      <path d="M84 168C96 40 236 -50 372 6C450 38 492 116 486 206C444 150 420 134 402 138C408 150 412 160 428 178C320 118 190 118 84 168Z" fill="#5B4BB0"/>
+      <path d="M372 6C450 38 492 116 486 206C444 150 420 134 402 138C396 90 388 44 372 6Z" fill="#46398F"/>
+      <path d="M72 176C184 112 328 112 440 176" fill="none" stroke="#EDE9FF" stroke-width="44" stroke-linecap="round"/>
+      <circle cx="486" cy="226" r="34" fill="#EDE9FF"/>
+      <g fill="#7FDBCA">
+        <path d="M212 34L221 55L244 57L226 72L232 94L212 82L192 94L198 72L180 57L203 55Z"/>
+        <circle cx="306" cy="52" r="8"/>
+        <circle cx="146" cy="104" r="7"/>
+      </g>
+    </g>
+
+    <!-- Mochi: the bow -->
+    <g transform="translate(1634 40)">
+      <use href="#qb" width="512" height="512"/>
+      <g transform="translate(362 96) rotate(16)">
+        <path d="M-10 6C-34 -44 -92 -56 -98 -20C-104 18 -88 58 -62 54C-38 50 -20 28 -10 6Z" fill="url(#silk)"/>
+        <path d="M10 6C34 -44 92 -56 98 -20C104 18 88 58 62 54C38 50 20 28 10 6Z" fill="url(#silk)"/>
+        <g fill="none" stroke="#C23A66" stroke-width="6" stroke-linecap="round">
+          <path d="M-24 2C-40 -10 -54 -14 -68 -12"/>
+          <path d="M24 2C40 -10 54 -14 68 -12"/>
+        </g>
+        <rect x="-22" y="-20" width="44" height="50" rx="18" fill="#FFB9CC"/>
+      </g>
+    </g>
+
+    <!-- Construct: dark glasses with green light in them -->
+    <g transform="translate(2174 40)">
+      <use href="#qb" width="512" height="512"/>
+      <path d="M44 236L104 248M468 236L408 248" stroke="#0B120D" stroke-width="16" stroke-linecap="round"/>
+      <g fill="#0B120D" stroke="#3C7A50" stroke-width="8">
+        <path d="M92 226H244L236 304Q228 340 188 340H146Q108 340 102 304Z"/>
+        <path d="M268 226H420L410 304Q404 340 366 340H324Q284 340 276 304Z"/>
+      </g>
+      <path d="M240 244Q256 232 272 244" fill="none" stroke="#0B120D" stroke-width="16"/>
+      <g stroke="#3DF07F" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 17">
+        <path d="M130 250V310M156 246V326M182 254V296M208 248V312"/>
+        <path d="M306 254V300M332 246V326M358 250V310M384 248V292"/>
+      </g>
+    </g>
+
+    <!-- Section 9: headphones -->
+    <g transform="translate(14 640)">
+      <use href="#qb" width="512" height="512"/>
+      <path d="M44 268C36 112 132 32 256 32S476 112 468 268" fill="none" stroke="#23606D" stroke-width="34"/>
+      <path d="M96 128C136 74 192 50 256 50S376 74 416 128" fill="none" stroke="#6FB3BF" stroke-width="8"/>
+      <g fill="#23606D">
+        <rect x="6" y="224" width="72" height="136" rx="32"/>
+        <rect x="434" y="224" width="72" height="136" rx="32"/>
+      </g>
+      <g fill="#FF7A66">
+        <rect x="26" y="258" width="16" height="68" rx="8"/>
+        <rect x="470" y="258" width="16" height="68" rx="8"/>
+      </g>
+      <path d="M42 352C52 420 116 444 176 428" fill="none" stroke="#23606D" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="184" cy="426" r="14" fill="#FF7A66"/>
+    </g>
+
+    <!-- Bathhouse: a folded towel, and a lantern -->
+    <g transform="translate(554 640)">
+      <use href="#qb" width="512" height="512"/>
+      <g transform="rotate(-5 256 66)">
+        <path d="M134 40Q136 22 156 22H360Q380 22 382 40V84Q382 104 360 106H152Q134 104 134 84Z" fill="#FFF7E8"/>
+        <path d="M134 64H382" stroke="#E4D2B4" stroke-width="7"/>
+        <path d="M176 22V106M198 22V106" stroke="#C23B2E" stroke-width="9"/>
+      </g>
+      <path d="M424 322Q462 306 474 344" fill="none" stroke="#5C2A1E" stroke-width="9" stroke-linecap="round"/>
+      <g transform="translate(474 398)">
+        <ellipse rx="44" ry="50" fill="#F2B84B"/>
+        <g fill="none" stroke="#D98A2B" stroke-width="5">
+          <path d="M-38 -24Q0 -10 38 -24M-44 0Q0 14 44 0M-38 24Q0 38 38 24"/>
+        </g>
+        <rect x="-22" y="-58" width="44" height="14" rx="5" fill="#A32A22"/>
+        <rect x="-22" y="44" width="44" height="14" rx="5" fill="#A32A22"/>
+        <path d="M0 58V82" stroke="#A32A22" stroke-width="7" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Spice: a desert wrap, and very blue eyes -->
+    <g transform="translate(1094 640)">
+      <use href="#qb" width="512" height="512" color="#0B4FD0"/>
+      <path d="M28 262C24 118 126 40 256 40S488 118 484 262C440 196 356 170 256 170S72 196 28 262Z" fill="#E3C391"/>
+      <g fill="none" stroke="#BF9558" stroke-width="8" stroke-linecap="round">
+        <path d="M50 206C120 138 204 122 300 128"/>
+        <path d="M98 126C184 74 316 76 440 160"/>
+      </g>
+      <g clip-path="url(#body-shape)">
+        <path d="M30 380C150 456 362 456 482 380V500H30Z" fill="#E3C391"/>
+        <path d="M60 442C160 480 352 480 452 442" fill="none" stroke="#BF9558" stroke-width="8"/>
+      </g>
+      <path d="M432 408C476 430 484 474 468 520L424 502C434 474 424 452 398 438Z" fill="#D2AD73"/>
+    </g>
+
+    <!-- Pod Bay: a helmet with one red light -->
+    <g transform="translate(1634 640)">
+      <use href="#qb" width="512" height="512"/>
+      <path fill-rule="evenodd" d="M256 18C410 18 504 120 504 262S410 474 256 474S8 404 8 262S102 18 256 18ZM256 136C142 136 66 186 66 286S142 440 256 440S446 386 446 286S370 136 256 136Z" fill="#F1F2F0"/>
+      <path d="M256 136C142 136 66 186 66 286S142 440 256 440S446 386 446 286S370 136 256 136Z" fill="#DDEBFF" fill-opacity="0.16" stroke="#B9BDBD" stroke-width="12"/>
+      <path d="M104 236C118 196 152 174 196 164" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+      <path d="M150 74C214 46 298 46 362 74" fill="none" stroke="#CFD3D2" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="256" cy="94" r="22" fill="#2A2D2E"/>
+      <circle cx="256" cy="94" r="13" fill="#E3202B"/>
+      <circle cx="251" cy="89" r="4" fill="#FFC9C4"/>
+    </g>
+
+    <!-- Gridline: a suit edged in light -->
+    <g transform="translate(2174 640)">
+      <use href="#qb" width="512" height="512"/>
+      <g clip-path="url(#body-shape)">
+        <path d="M30 60H482V196C352 150 160 150 30 196Z" fill="#17323F"/>
+        <path d="M30 392C150 456 362 456 482 392V500H30Z" fill="#17323F"/>
+        <g fill="none" stroke="#3FB9DC" stroke-width="28">
+          <path d="M30 196C160 150 352 150 482 196"/>
+          <path d="M30 392C150 456 362 456 482 392"/>
+        </g>
+        <g fill="none" stroke="#D6F8FF" stroke-width="10">
+          <path d="M30 196C160 150 352 150 482 196"/>
+          <path d="M30 392C150 456 362 456 482 392"/>
+          <path d="M256 160V122L288 98H340"/>
+        </g>
+      </g>
+      <circle cx="350" cy="98" r="12" fill="#D6F8FF"/>
+    </g>
+  </g>
+</svg>
