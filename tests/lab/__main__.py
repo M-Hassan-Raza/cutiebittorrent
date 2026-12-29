@@ -3,6 +3,9 @@
 Needs Docker, Google Chrome, and for the desktop app the images described in tests/desktop.
 """
 
+import shutil
+import subprocess
+import sys
 from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
@@ -10,6 +13,7 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
+from jinja2 import TemplateError
 from playwright.sync_api import sync_playwright
 
 from cutie import desktop as desktop_theme
@@ -30,10 +34,60 @@ OPPOSITE = {"dark": "light", "light": "dark"}
 AT_ONCE = 2  # clients running side by side; more only makes each of them slower
 
 
+@app.command("try")
+def try_on(
+    theme: str,
+    line: Annotated[str, typer.Option(help="qBittorrent release line")] = "5.3",
+) -> None:
+    """Open a real WebUI in a theme, full of pretend torrents. Enter rebuilds it, Ctrl+C ends it."""
+    lab.need_swarm()
+    served = BUILT / "try" / theme / line
+    webui.build(load(theme), line, served)
+    with lab.web_client(line, served) as url:
+        typer.launch(url)
+        typer.echo(f"{theme} is at {url}")
+        while True:
+            try:
+                input("Change something in themes/ or base/, then press Enter. Ctrl+C to stop. ")
+            except (KeyboardInterrupt, EOFError):
+                typer.echo("\nCleaning up.")
+                return
+            try:
+                fresh = webui.build(load(theme), line, BUILT / "try" / theme / "next")
+            except (ValueError, TemplateError) as mistake:
+                typer.echo(f"Not rebuilt. {mistake}")
+                continue
+            # Into the same folder, which the running qBittorrent has open.
+            shutil.copytree(fresh, served, dirs_exist_ok=True)
+            typer.echo("Rebuilt. Reload the page without its cache (Shift+reload).")
+
+
 @app.command()
-def up() -> None:
-    """Start the private swarm the other commands download from."""
-    lab.start_swarm()
+def check(theme: Annotated[list[str] | None, typer.Argument(help="Default: all")] = None) -> None:
+    """Everything a pull request has to pass, with a way forward for whatever does not."""
+    python = [sys.executable, "-m"]
+    lab_command = [*python, "tests.lab"]
+    steps = [
+        ("Code style", [*python, "ruff", "check", "."], "uv run ruff check --fix ."),
+        ("Formatting", [*python, "ruff", "format", "--check", "."], "uv run ruff format ."),
+        ("Builds and rules", [*python, "pytest", "-q"], "the lines starting with E say what"),
+    ]
+    for slug in theme or slugs():
+        shots = f"tests/shots/%s/{slug}/ has the pictures"
+        steps += [
+            (f"{slug}: dialogs", [*lab_command, "native", slug, "--line", "5.3"], shots % "native"),
+            (f"{slug}: WebUI", [*lab_command, "web", slug], shots % "web"),
+        ]
+    failed = False
+    for name, command, way_forward in steps:
+        done = subprocess.run(command, cwd=lab.ROOT, capture_output=True, text=True)
+        typer.echo(f"{'ok   ' if done.returncode == 0 else 'FAIL '} {name}")
+        if done.returncode:
+            failed = True
+            typer.echo(f"{done.stdout}{done.stderr}".strip() + f"\n      To fix it: {way_forward}")
+    if failed:
+        raise typer.Exit(1)
+    typer.echo("Ready for a pull request. Add a screenshot!")
 
 
 @app.command()
@@ -49,6 +103,7 @@ def web(
     screen: Annotated[list[str] | None, typer.Option(help="Default: every screen")] = None,
 ) -> None:
     """Build a theme's WebUI, open its screens, and report everything that is wrong."""
+    lab.need_swarm()
     worn = load(theme)
 
     def check(line: str) -> tuple[str, dict[str, list[str]]]:
@@ -80,6 +135,7 @@ def desktop(
     version: Annotated[list[str] | None, typer.Option(help="Default: every version")] = None,
 ) -> None:
     """Photograph every window of the desktop app in a theme, and report foreign colours."""
+    lab.need_swarm()
     worn = load(theme)
     built = desktop_theme.build(worn, BUILT)
 
@@ -130,6 +186,7 @@ def _report(problems: dict[str, list[str]]) -> None:
 @app.command()
 def gallery(theme: list[str] = typer.Argument(None)) -> None:  # noqa: B008
     """Photograph the main window of every theme, and put them on one sheet."""
+    lab.need_swarm()
     out = SHOTS / "gallery"
     out.mkdir(parents=True, exist_ok=True)
     shots = []
