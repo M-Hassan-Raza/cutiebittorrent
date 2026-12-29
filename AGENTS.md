@@ -24,7 +24,7 @@ Pictures land in `tests/shots/`. Open them and look before you say it is done. `
 - No coloured bars down the side of things, no emojis, no text in the scenes.
 - Draw your own artwork. Inspired by a film or game is fine. Its logos, characters and lettering are not.
 - Credit a borrowed palette in `credit` in `theme.toml`.
-- `!important` only where qBittorrent writes the style into the page itself. Say so in a comment.
+- `!important` only where qBittorrent writes the style into the page itself, or uses it too. Say so in a comment.
 - Do not edit a failing check to make it pass.
 
 ## Things that will surprise you
