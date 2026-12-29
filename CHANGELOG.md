@@ -28,6 +28,7 @@ This project follows [Semantic Versioning](https://semver.org/), and this file f
 - Sunlit Court, inspired by Dune.
 - Tidewater, inspired by Dune.
 - Wasteland, inspired by Mad Max.
+- Folio, inspired by less.
 - The WebUI themes follow your system, or the color scheme you pick in the options.
 - Desktop app support for qBittorrent 4.6 and newer.
 - WebUI support for qBittorrent 5.0, 5.1, 5.2 and 5.3, with every language qBittorrent has.
