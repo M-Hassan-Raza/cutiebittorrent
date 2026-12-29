@@ -1,0 +1,216 @@
+{% set ink = c.base if c == theme.dark else c.text %}
+{# Stacked housing across black water, in the rain. One sign is lit in coral. #}
+{# A tower is a piece cut from one endless wall of flats, each 26 wide and 22 high, starting at
+   `flat` and `floor` so that no two have the same windows lit. Rooms bolted on later stick out. #}
+{% macro tower(x, top, flats, scale, flat, floor) %}
+{% set floors = ((700 - top) / 22 / scale) | round(0, "ceil") | int %}
+{% set left, right, start = flat * 26, (flat + flats) * 26, floor * 22 %}
+<g transform="translate({{ (x - left * scale) | round | int }} {{ (top - start * scale) | round | int }})scale({{ scale }})">
+<use href="#roof" x="{{ left + floor % 3 * 24 }}" y="{{ start }}"/>
+<path fill="url(#wall)" d="M{{ left }} {{ start }}H{{ right }}
+{%- for part in range(floors // 10) %}
+v{{ 44 + (floor + part) % 3 * 22 }}h{{ 7 + flat }}v44H{{ right }}
+{%- endfor %}
+V{{ start + floors * 22 }}H{{ left }}
+{%- for part in range(floors // 10) %}
+v-{{ 66 + (flat + part) % 4 * 22 }}h-{{ 6 + flat }}v-44H{{ left }}
+{%- endfor %}
+z"/>
+{% if c == theme.light and scale == 1 %}
+<path fill="url(#sun)" d="M{{ left }} {{ start }}H{{ right }}V{{ start + floors * 22 }}H{{ left }}Z"/>
+{% endif %}
+</g>
+{% endmacro %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<style>
+@media(max-aspect-ratio:1/1){
+    #cables {display:none}
+    #patrol {transform:translate(701px,128px) scale(.68)}
+    #pier {transform:translate(589px,445px) scale(.51)}
+    #ferry {transform:translate(783px,758px) scale(.78)}
+    #sign, #trail, #bloom {transform:translate(-110px,0)}
+}
+@media(min-aspect-ratio:2/1){
+    #pier {transform:translate(86px,118px) scale(.75)}
+    #patrol {transform:translate(391px,239px) scale(.82)}
+    #ferry {transform:translate(564px,746px) scale(.8)}
+}
+@media(max-aspect-ratio:1/1) and (max-height:700px){
+    #patrol {transform:translate(771px,80px) scale(.7)}
+    #pier {transform:translate(617px,628px) scale(.3)}
+    #ferry {transform:translate(776px,808px) scale(.74)}
+}
+</style>
+<defs>
+{% block lamps %}
+<linearGradient id="search" x2=".3" y2="1">
+ <stop stop-color="{{ c.on_select }}" stop-opacity=".81"/>
+ <stop offset=".26" stop-color="{{ c.accent2 }}" stop-opacity=".32"/>
+ <stop offset=".8" stop-color="{{ c.accent2 }}" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="halo">
+ <stop stop-color="{{ c.on_select }}"/>
+ <stop offset=".15" stop-color="{{ c.accent2 }}" stop-opacity=".65"/>
+ <stop offset="1" stop-color="{{ c.accent2 }}" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="silk" x2=".8" y2=".6">
+ <stop stop-color="{{ c.select }}"/>
+ <stop offset=".5" stop-color="{{ c.error }}"/>
+ <stop offset="1" stop-color="{{ c.accent }}"/>
+</linearGradient>
+<g id="lamp">
+ <ellipse rx="97" ry="90" fill="url(#halo)"/>
+ <path stroke="{{ c.on_select }}" stroke-width="3" d="M-14 0h28"/>
+ <path stroke="{{ c.accent2 }}" d="M-69 0H69"/>
+</g>
+{% endblock %}
+<g id="deck">
+ <path fill="{{ ink }}" d="M0 0h432v-67H0zM27 0v44h21V0M195 0v44h18V0M372 0v44h21V0"/>
+ <path stroke="{{ c.outline }}" opacity=".66" d="M0-66h432M0-23h432M0-8h432"/>
+ <path stroke="{{ c.line }}" stroke-width="32" stroke-dasharray="4 20" d="M0-44h432"/>
+ <path stroke="{{ c.queued }}" stroke-width="11" stroke-dasharray="14 8 10 6 21 74 20 5 8 16" d="M0-43h432"/>
+ <path stroke="{{ c.accent2 }}" stroke-width="4" stroke-dasharray="62 34 24 119" d="M0-25h432"/>
+</g>
+{% block flats %}
+<pattern id="flats" width="52" height="44" patternUnits="userSpaceOnUse">
+<path fill="{{ ink }}" d="M0 0h52v44H0z"/>
+<path fill="{{ c.raised }}" d="M0 0h52v3H0zM0 22h52v3H0zM0 14h24v8H0zM28 37h22v7H28zM41 15h7v5h-7z"/>
+<path fill="none" stroke="{{ c.line }}" d="M25.5 0v44M28 14.5h24M30 15v7M34 15v7M38 15v7M0 36.5h24M3 37v7M8 37v7M13 37v7M18 37v7"/>
+</pattern>
+{% endblock %}
+<pattern id="wall" width="260" height="308" patternUnits="userSpaceOnUse">
+<path fill="url(#flats)" d="M0 0h260v308H0z"/>
+{% for colour, windows in [
+    (c.accent2 if c == theme.dark else c.hover, [(1, 0), (6, 0), (4, 1), (8, 2), (2, 3), (3, 3), (9, 4), (0, 5), (6, 5), (4, 7), (7, 7), (1, 8), (9, 9), (3, 10), (5, 10), (8, 11), (0, 12), (6, 13)]),
+    (c.queued if c == theme.dark else c.select, [(3, 0), (9, 1), (0, 2), (6, 2), (5, 4), (7, 4), (2, 5), (8, 6), (1, 6), (5, 8), (0, 9), (7, 9), (2, 11), (4, 12), (9, 12), (3, 13)]),
+] %}
+<path stroke="{{ colour | mix(ink, 0.2) }}" stroke-width="8" d="{% for flat, floor in windows %}M{{ flat * 26 + 5 }} {{ floor * 22 + 10 }}h{{ 8 + (flat + floor) % 3 * 4 }}{% endfor %}"/>
+{% endfor %}
+</pattern>
+<path id="roof" fill="{{ ink }}" d="M4 0v-10h22v10zM36 0v-7h-2v-13h16v13h-2v7h-2v-7h-8v7zM12-10v-34h1v34zM6-36h13v1H6zM8-30h9v1H8z"/>
+{% block weather %}
+<linearGradient id="sky" x2="0" y2="1">
+<stop stop-color="{{ ink }}"/>
+<stop offset=".8" stop-color="{{ c.select }}"/>
+</linearGradient>
+<linearGradient id="mist" x2="0" y2="1">
+<stop stop-color="{{ c.select }}" stop-opacity=".2"/>
+<stop offset="1" stop-color="{{ c.accent2 | mix(c.select, 0.55) }}" stop-opacity=".8"/>
+</linearGradient>
+<linearGradient id="deep" x2="0" y2="1">
+<stop stop-color="{{ ink }}" stop-opacity=".2"/>
+<stop offset="1" stop-color="{{ ink }}" stop-opacity=".9"/>
+</linearGradient>
+<radialGradient id="amber">
+<stop stop-color="{{ c.queued }}" stop-opacity=".85"/>
+<stop offset="1" stop-color="{{ c.warning }}" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="glow">
+<stop stop-color="{{ c.accent }}" stop-opacity=".6"/>
+<stop offset=".35" stop-color="{{ c.accent }}" stop-opacity=".18"/>
+<stop offset="1" stop-color="{{ c.accent }}" stop-opacity="0"/>
+</radialGradient>
+<pattern id="rain" width="130" height="210" patternUnits="userSpaceOnUse" patternTransform="rotate(9)">
+<path stroke="{{ c.on_select }}" d="M12 10v46M41 120v60M66 32v34M88 150v44M109 70v58" opacity=".13"/>
+</pattern>
+{% endblock %}
+</defs>
+{# Three rows of towers, with mist before each. #}
+<g id="city">
+<path fill="url(#sky)" d="M0 0h1600v700H0z"/>
+{% for row, scale, mist in [
+    ([(470, 210, 9, 0, 3), (580, 120, 6, 2, 8), (650, 200, 10, 5, 1), (765, 70, 5, 3, 11), (822, 160, 9, 1, 6), (930, 100, 6, 4, 2), (1000, 190, 9, 0, 9)], 0.45, 1),
+    ([(480, 320, 6, 1, 4), (584, 240, 4, 4, 10), (655, 370, 7, 2, 0), (775, 280, 5, 0, 7), (858, 350, 6, 5, 12), (950, 200, 5, 3, 5), (1035, 330, 5, 1, 9)], 0.7, 0.6),
+    ([(-20, 60, 7, 2, 1), (300, 100, 5, 0, 6), (150, 220, 6, 3, 10), (408, 290, 4, 1, 13), (1190, 40, 5, 4, 3), (1470, 90, 5, 0, 8), (1318, 200, 6, 2, 5), (1080, 240, 5, 5, 11)], 1, 0.16),
+] %}
+{% for x, top, flats, flat, floor in row %}
+{{ tower(x, top, flats, scale, flat, floor) }}
+{% endfor %}
+<path fill="url(#mist)" d="M0 0h1600v700H0z" opacity="{{ mist }}"/>
+{% endfor %}
+<use href="#deck" y="655"/><use href="#deck" x="1150" y="661"/>
+<path d="M0 533h175v14h199v-13h38v25h86M1600 520h-342v42h-188" fill="none" stroke="{{ ink }}" stroke-width="11"/>
+{% block harbor %}
+<use href="#lamp" x="1300" y="637"/><use href="#lamp" x="320" y="630"/>
+<ellipse cx="800" cy="675" rx="740" ry="109" opacity=".53" fill="url(#halo)"/>
+<circle id="bloom" cx="1052" cy="370" r="300" fill="url(#glow)"/>
+{% endblock %}
+<path fill="{{ ink }}" d="M0 684h1600v16H0z"/>
+</g>
+<path fill="none" stroke="{{ ink }}" stroke-width="2" d="M430 130Q800 230 1190 80M430 140Q800 280 1190 100M430 150Q790 210 1190 130M162 100Q220 190 300 130M1320 90Q1400 190 1470 130"/>
+{# Signs: boards of plain shapes, dim but for one. #}
+<g fill="{{ ink }}" stroke-width="3">
+{% for x, y, colour in [(512, 330, c.accent2), (276, 270, c.queued), (1308, 250, c.accent2), (1458, 330, c.queued)] %}
+<path stroke="{{ colour | mix(ink, 0.45) }}" d="M{{ x }} {{ y }}h22v104h-22zm6 12h10m-10 8h10m-5 14a5 5 0 1 0 .1 0m-5 24h10m-10 8h10m-10 8h10"/>
+{% endfor %}
+</g>
+<g id="sign" fill="{{ ink if c == theme.dark else c.raised }}" stroke-width="3">
+<path stroke="{{ c.outline }}" d="M1050 251h61m-61 238h61m-69-241v249m20-249v249"/>
+<path stroke="{{ c.accent }}" d="M1030 260h44v220h-44z"/>
+<path fill="none" stroke="{{ c.accent }}" stroke-width="4" d="M1052 276a13 13 0 1 0 .1 0m-2 13h4M1040 330l24-12M1040 342l24-12M1040 354l24-12M1040 374q6-9 12 0t12 0M1040 386q6-9 12 0t12 0M1040 416a12 12 0 0 1 24 0zM1052 430v34M1042 438v18M1062 438v18"/>
+</g>
+{# The far bank upside down, pressed flat as water seen from low down shows it, then broken by waves. #}
+<path fill="{{ ink }}" d="M0 700h1600v200H0z"/>
+<use href="#city" transform="matrix(1 0 0 -.4 0 980)" opacity=".8"/>
+<g fill="none" stroke="{{ ink }}" stroke-linecap="round">
+{% for y, width, dash in [(704, 2, "60 9 130 20"), (712, 3, "90 26 40 14"), (722, 3, "30 40 120 18"), (733, 4, "150 34 60 50"), (746, 5, "70 60 110 30"), (761, 6, "190 44 80 70"), (778, 7, "60 90 170 40"), (797, 8, "220 80 90 60"), (819, 10, "110 70 260 90"), (844, 12, "300 110 140 80"), (873, 14, "160 90 380 70")] %}
+<path stroke-width="{{ width }}" stroke-dasharray="{{ dash }}" d="M-{{ y % 90 }} {{ y }}H1600"/>
+{% endfor %}
+</g>
+<path fill="url(#deep)" d="M0 700h1600v200H0z"/>
+{% block morning %}
+<g id="trail" stroke="{{ c.accent }}" stroke-linecap="round">
+<path stroke-width="2" d="M1034 708h36M1040 717h22M1030 727h46"/>
+<path stroke-width="3" opacity=".7" d="M1046 738h20M1028 751h38M1036 766h44"/>
+<path stroke-width="4" opacity=".45" d="M1050 782h18M1022 799h42M1040 818h38"/>
+<path stroke-width="5" opacity=".2" d="M1030 840h26M1044 864h30"/>
+</g>
+{# A boat under a rush roof, with a lamp at its stern. #}
+<g id="ferry" transform="translate(560 795)">
+<ellipse cx="90" cy="19" rx="161" ry="11" fill="{{ ink }}"/>
+<ellipse cx="161" cy="-41" rx="54" ry="54" fill="url(#amber)"/>
+<path fill="{{ c.window }}" d="M-34-10Q60 16 186-16L166 12Q70 26-12 12zM26-2Q28-34 76-34T126-4zM160-12v-34h2v34z"/>
+<path fill="none" stroke="{{ c.outline | mix(c.window, 0.5) }}" stroke-width="2" d="M-34-10Q60 16 186-16M40-3Q42-30 76-32M58-2Q60-30 82-33M78-2Q82-30 96-31"/>
+<path fill="{{ c.queued }}" d="M157-46h8v10h-8zM173-12l11-3-13 5-26 4zM84-32q29-1 38 16-13-14-38-16M158 24h6v3h-6zM154 32h12v3h-12zM159 42h7v3h-7z"/>
+</g>
+{# A pilot light on the undercarriage of a twin rotor patrol craft #}
+<g id="patrol" transform="translate(433 180)">
+ <path d="M2 32h24l384 581-272 107z" fill="url(#search)"/>
+ <path d="M3 32l12-2 282 420z" fill="url(#search)"/>
+ <path fill="{{ ink }}" stroke="{{ c.outline }}" d="M-127-18l14-16 24 3 5 19 68 8 17-18h39l21 22 41-8 2-14h27l10 14-13 12-66 7-26 21h-48l-15-15-88-13Z"/>
+ <path fill="{{ c.select }}" d="M6-17h26l18 17H2Z"/>
+ <path stroke="{{ c.on_select }}" stroke-width="3" d="M-133-18h52M98-9h49M-15 8h10M4 8h13"/>
+ <path stroke="{{ c.accent }}" stroke-width="5" d="M-119 1h12M115 4h11"/>
+ <use href="#lamp" x="14" y="32"/>
+ <path d="M-184-39h160M45-27h168M-104-39v9M118-27v9" stroke="{{ c.outline }}" stroke-width="2"/>
+</g>
+{# Near bank, a wet umbrella and the pipes above the canal. #}
+{% endblock %}
+<g id="pier" fill="{{ ink }}">
+ <path d="M-800 694L315 814 1000 1130H-800Z"/>
+ <g id="cables">
+ <path d="M38 788V-198h40V791Z"/>
+ <path fill="none" stroke="{{ ink }}" stroke-width="9" d="M-600 280L0 347Q184 372 318-204M-600 238L0 319Q185 345 280-184M-600 366L0 316Q109 307 232-191M-600 274L0 393Q187 431 336-206" />
+ <path stroke="{{ c.accent2 }}" opacity=".56" stroke-width="2" d="M66 94v211M68 326v97M40 507h36"/>
+ </g>
+ <path fill="none" stroke="{{ ink }}" stroke-width="9" d="M-800 574L324 681v133M114 667v140M-800 648L328 768M332 688l137 113v90M414 759v99"/>
+ <path stroke="{{ c.accent2 }}" opacity=".56" stroke-width="2" d="M-800 568L328 675l145 120M-800 719L280 842l110 56M-800 744L103 858M301 832l60 19"/>
+{% block dock %}
+ <ellipse cx="256" cy="832" rx="155" ry="39" fill="url(#glow)" opacity=".44"/>
+ <ellipse cx="241" cy="815" rx="68" ry="10"/>
+ <path d="M195 812l27 2-39 44-34-2M254 818h34l-22 61-35-13" opacity=".86"/>
+ <path d="M204 806l12-91-30-2 24-119 24-12-7-32 44-8-5 37 22 24 8 114-20 2 1 96 15 8-34-3-12-97-21 90-35-2z"/>
+ <path d="M185 716l16-41 8-76 23-17m36 1 21 16 7 115-14 13m-9-56 3 136" stroke="{{ c.accent2 }}" stroke-width="2" fill="none"/>
+ <path fill="{{ c.window }}" d="M218 592l12-12 26 9 16-6 10 10-18 22h-34l-15 80-23 15 19-106z"/>
+ <path fill="none" stroke="{{ c.outline }}" d="M220 596q15 35 61 1M221 668l-6 26-18 6M251 636l-7 48 26 20m-10-3 6 93M219 789l-2 14-23 6"/>
+ <path d="M239 462l29 200" stroke="{{ c.window }}" stroke-width="6"/>
+ <path fill="url(#silk)" d="M106 572Q138 491 240 472Q345 470 396 530Q365 521 341 544Q312 531 263 557Q228 540 178 568Q143 552 106 572"/>
+ <path stroke="{{ ink }}" opacity=".65" fill="none" d="M178 568Q180 506 240 472Q301 487 341 544M240 472L263 557M106 572L240 472 396 530"/>
+ <path fill="{{ ink }}" opacity=".22" d="M106 572Q138 491 240 472Q195 494 178 568Q143 552 106 572M240 472Q345 470 396 530Q365 521 341 544Z"/>
+ <path d="M240 472Q345 470 396 530M266 556Q310 532 341 544" stroke="{{ c.on_select }}" fill="none" stroke-width="2"/>
+ <path stroke="{{ c.on_select }}" stroke-linecap="round" opacity=".7" d="M238 475l18 57M275 485l12 5M320 504l7 3M340 547v6m1 8v1M262 557v4M392 532v6m0 6v2M176 571v4M279 601l7 8"/>
+ <path stroke="{{ c.accent }}" stroke-width="5" stroke-linecap="round" opacity=".55" d="M214 825h31M274 833h14M199 850h23M266 855h40M174 884h32"/>
+</g>
+<path fill="url(#rain)" d="M0 0h1600v900H0z"/>
+{% endblock %}
+</svg>
