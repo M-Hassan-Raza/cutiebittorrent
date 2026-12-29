@@ -9,7 +9,7 @@ from playwright.sync_api import Browser, Page, Response, sync_playwright
 
 from cutie.sources import QBITTORRENT
 from tests.lab.audit import axe, cut_off, overflowing, sideways, unreadable
-from tests.lab.stray import stray
+from tests.lab.stray import shades, stray
 from tests.lab.webui_screens import DEVICES, SCREENS, open_app
 
 WORKERS = 4  # screens mostly wait for animations, so these share two cores well
@@ -63,6 +63,10 @@ def _open(browser: Browser, target: Walk, device: str) -> Page:
     return browser.new_page(device_scale_factor=2, color_scheme=target.scheme, **DEVICES[device])
 
 
+def _photograph(page: Page, picture: Path) -> None:
+    page.screenshot(path=picture, animations="disabled")  # as they look once they have ended
+
+
 def _listen(page: Page, line: str) -> set[str]:
     """Fills with the scripts and requests that fail from now on."""
     page.set_default_timeout(20_000)
@@ -91,7 +95,7 @@ def _visit(browser: Browser, target: Walk, name: str) -> list[str]:
         open_app(page, target.url)
         screen.show(page)
         picture = target.out / f"{name}.png"
-        page.screenshot(path=picture)
+        _photograph(page, picture)
         problems.update(unreadable(page) + cut_off(page) + stray(picture, target.colours))
         fits = target.line >= screen.fits_since
         if fits and screen.device not in ("tablet", "phone"):  # where every dialog scrolls
@@ -99,7 +103,7 @@ def _visit(browser: Browser, target: Walk, name: str) -> list[str]:
         if screen.device == "phone":
             problems.update(sideways(page))
     except Exception as error:  # one broken screen must not hide the rest
-        page.screenshot(path=target.out / f"{name}.png")
+        _photograph(page, target.out / f"{name}.png")
         problems.add(f"could not open: {str(error).splitlines()[0]}")
     finally:
         page.close()
@@ -114,19 +118,24 @@ def login(target: Walk) -> dict[str, list[str]]:
         for device in DEVICES:
             name = f"login-{device}"
             page = _open(browser, target, device)
+            # The scene blends its colours, so what it looks like on its own is allowed too.
+            scene = target.out / f"{name}-scene.png"
+            page.goto(f"{target.url}/cutie/scene-{target.scheme}.svg")
+            _photograph(page, scene)
+            colours = target.colours | shades(scene)
             found = _listen(page, target.line)
             page.goto(target.url)
             page.wait_for_load_state("networkidle")
             fresh = target.out / f"{name}.png"
-            page.screenshot(path=fresh)
-            found.update(unreadable(page) + stray(fresh, target.colours))
+            _photograph(page, fresh)
+            found.update(unreadable(page) + stray(fresh, colours))
             page.locator("#username").fill("admin")
             page.locator("#password").fill("not the password")
             page.locator("#loginButton").click()
             page.wait_for_function("() => document.getElementById('error_msg').textContent !== ''")
             refused = target.out / f"{name}-refused.png"
-            page.screenshot(path=refused)
-            found.update(unreadable(page) + stray(refused, target.colours))
+            _photograph(page, refused)
+            found.update(unreadable(page) + stray(refused, colours))
             if found:
                 problems[name] = sorted(found)
     return problems
