@@ -1,0 +1,20 @@
+/* The header belongs to the table. Only the column under the pointer gets a fill. */
+QHeaderView, QHeaderView::section {
+    background-color: {{ c.base }};
+}
+
+QHeaderView::section {
+    border-right-color: {{ c.base }};
+}
+
+QHeaderView::section:hover {
+    background-color: {{ c.hover }};
+}
+
+QTabBar::tab:selected, PropertiesWidget > QPushButton:pressed {
+    color: {{ c.accent }};
+}
+
+QGroupBox::title {
+    color: {{ c.muted }};
+}
