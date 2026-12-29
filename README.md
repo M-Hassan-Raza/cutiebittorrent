@@ -26,21 +26,24 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 </tr>
 </table>
 
-### Inspired by Dune
-
-<table>
-<tr>
-<td width="50%" valign="top"><img src="docs/black-sun.webp" alt="Black Sun: login page and main window, light and dark"><br><b>Black Sun</b><br>Carbon, bone and silver. Heavy type and ranks of square lights under an eclipse.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/black-sun-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/black-sun-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/black-sun-webui.zip">WebUI</a></td>
-<td width="50%" valign="top"><img src="docs/deep-desert.webp" alt="Deep Desert: login page and main window, light and dark"><br><b>Deep Desert</b><br>Indigo shadow, cinnamon sand and copper sparks. A tremor beneath the dunes.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/deep-desert-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/deep-desert-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/deep-desert-webui.zip">WebUI</a></td>
-</tr>
-</table>
-
 ### Inspired by Warhammer 40,000
 
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/empyrean.webp" alt="Empyrean: login page and main window, light and dark"><br><b>Empyrean</b><br>A violet squall, a bubble of still water and a ship riding the edge of dawn.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/empyrean-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/empyrean-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/empyrean-webui.zip">WebUI</a></td>
 <td width="50%" valign="top"><img src="docs/litany.webp" alt="Litany: login page and main window, light and dark"><br><b>Litany</b><br>Gold leaf, rubric red and a pair of unruly beasts in the margins.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/litany-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/litany-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/litany-webui.zip">WebUI</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/oathbound.webp" alt="Oathbound: login page and main window, light and dark"><br><b>Oathbound</b><br>Bone linen, worn bronze and a moonlit watch on the cloister wall.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/oathbound-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/oathbound-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/oathbound-webui.zip">WebUI</a></td>
+</tr>
+</table>
+
+### Inspired by Dune
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/black-sun.webp" alt="Black Sun: login page and main window, light and dark"><br><b>Black Sun</b><br>Carbon, bone and silver. Heavy type and ranks of square lights under an eclipse.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/black-sun-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/black-sun-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/black-sun-webui.zip">WebUI</a></td>
+<td width="50%" valign="top"><img src="docs/deep-desert.webp" alt="Deep Desert: login page and main window, light and dark"><br><b>Deep Desert</b><br>Indigo shadow, cinnamon sand and copper sparks. A tremor beneath the dunes.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/deep-desert-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/deep-desert-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/deep-desert-webui.zip">WebUI</a></td>
 </tr>
 </table>
 

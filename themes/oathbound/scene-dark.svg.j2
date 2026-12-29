@@ -1,0 +1,147 @@
+{# The same watchtower at two hours. Local coordinates of the guard start at the peak of his hood. #}
+{% set day = c == theme.light %}
+{% set ink, pine, jade, mist, bone, gold, fire = (c.text, c.on_select, c.accent, c.select, c.raised, c.accent2, c.warning) if day else (c.base, c.raised, c.select, c.accent2, c.text, c.progress, c.warning) %}
+{% set deep = ink | mix(c.on_accent if not day else c.error, 0.12) %}
+{% set fold = bone | mix(pine, 0.53) %}
+{% set wine = c.error | mix(deep, 0.28 if day else 0.63) %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1">
+{% block sky %}
+<stop stop-color="{{ ink }}"/><stop offset=".38" stop-color="{{ jade }}"/><stop offset=".72" stop-color="{{ mist }}"/><stop offset="1" stop-color="{{ pine }}"/>
+{% endblock %}
+</linearGradient>
+<radialGradient id="bloom"><stop stop-color="{{ bone }}"/><stop offset="1" stop-color="{{ mist }}" stop-opacity="0"/></radialGradient>
+<linearGradient id="cloth" x1="0" y1=".8" x2=".9" y2=".1">
+<stop stop-color="{{ pine }}"/><stop offset=".52" stop-color="{{ fold }}"/><stop offset=".85" stop-color="{{ bone }}"/><stop offset="1" stop-color="{{ c.on_select if not day else bone }}"/>
+</linearGradient>
+<linearGradient id="plate" x1=".1" y1=".1" x2=".86" y2=".8">
+<stop stop-color="{{ mist }}"/><stop offset=".16" stop-color="{{ jade }}"/><stop offset=".44" stop-color="{{ pine }}"/><stop offset=".79" stop-color="{{ ink }}"/><stop offset="1" stop-color="{{ jade }}"/>
+</linearGradient>
+<linearGradient id="trim">
+<stop stop-color="{{ gold | mix(ink, 0.56) }}"/><stop offset=".4" stop-color="{{ gold }}"/><stop offset=".55" stop-color="{{ bone }}"/><stop offset=".61" stop-color="{{ gold }}"/><stop offset="1" stop-color="{{ gold | mix(ink, 0.6) }}"/>
+</linearGradient>
+<g id="keep">
+<path d="M-8 420V134L0 94V50L5 18L9 64L21 70L37-48L53 70L64 64L70 10L75 58V92L82 124V420"/>
+<path d="M1 100L37 74L72 100M0 215H73M0 222H73M0 310H73" stroke="{{ mist }}" fill="none" opacity=".44" stroke-width="3"/>
+<path d="M12 200V130L17 119L22 130V200M31 200V119L36 108L41 119V200M50 200V130L55 119L60 130V200M32 283V255L36 242L40 255V283" fill="{{ mist if day else gold }}"/>
+<path d="M-3 420V142L3 125V420M67 420V127L73 141V420" fill="{{ ink }}"/>
+</g>
+<path id="arch" fill-rule="evenodd" d="M0 0H132V298H0ZM10 298V151Q10 99 66 51Q122 99 122 151V298Z"/>
+<g id="cloak">
+<path d="M0 0L-15-9L-30-5Q-12-38-13-71L-20-85L-11-96L-8-113L0-122L8-109L9-95L20-86L13-72L16-19L24-4L9-6Z"/>
+<path d="M-9-100L0-117L8-98L0-103ZM-19-84L-11-93L7-83L16-86L7-50L12-12L-6-19L-22-12Q-4-67-9-78" fill="url(#cloth)"/>
+<path d="M0-77L4-23L-6-28Z" fill="{{ pine }}"/>
+</g>
+{% block lamp %}
+<radialGradient id="heat"><stop stop-color="{{ fire }}" stop-opacity=".8"/><stop offset="1" stop-color="{{ fire }}" stop-opacity="0"/></radialGradient>
+<g id="wick"><path d="M-10 88V1L10-1V88" fill="url(#trim)"/><path d="M-10 2Q-6 38-4 11L2 8L6 24L9 2" fill="{{ bone }}"/>
+<path d="M-24 86H24L12 98H5V112L21 121H-21L-5 112V98H-12Z" fill="url(#trim)"/>
+<ellipse cy="121" rx="56" ry="7" fill="url(#heat)"/><circle r="98" fill="url(#heat)"/><path d="M0-36Q-16-3 0 0Q12-2 0-36" fill="{{ c.on_select }}"/></g>
+{% endblock %}
+</defs>
+<rect width="1600" height="960" fill="url(#sky)"/>
+{% block hour %}
+<circle cx="1120" cy="278" r="370" fill="url(#bloom)" opacity=".5"/>
+<path d="M1199 334A103 103 0 1 1 1086 181A115 115 0 0 0 1199 334" fill="{{ bone }}"/>
+<path d="M678 68h3m70 57h2m118-82h4m126 105h2m304-99h3M650 315h2m218-91h4M221 119h3m54-47h2" stroke="{{ bone }}" stroke-width="3"/>
+{% endblock %}
+<g opacity=".42" fill="{{ jade }}">
+<use href="#keep" transform="translate(756 413) scale(.71)"/><use href="#keep" transform="translate(857 350) scale(.86)"/>
+<path d="M0 585L186 490L404 603L603 468L719 561L921 449L1092 531L1412 355L1600 470V789H0"/>
+</g>
+<g fill="{{ pine }}">
+<path d="M957 715L1040 583V507L1121 461V396L1154 416V359L1200 285L1260 361L1407 212L1600 340V850H957"/>
+<use href="#keep" transform="translate(1044 399) scale(.7)"/>
+<use href="#keep" transform="translate(1140 279) scale(.9)"/>
+<use href="#keep" x="1201" y="174"/>
+<use href="#keep" transform="translate(1281 95) scale(1.36)"/>
+<use href="#keep" x="1371" y="202"/>
+<use href="#keep" transform="translate(1452 297) scale(.8)"/>
+<path d="M1150 533L1141 348L1165 375L1174 359L1181 378L1240 340L1245 303L1268 322L1297 290H1438L1491 429V624"/>
+<g fill="{{ ink }}" stroke="{{ jade }}" stroke-width="6">
+<path d="M1190 528V442Q1190 405 1222 376Q1254 405 1254 442V528M1302 536V410Q1302 364 1346 326Q1390 364 1390 410V536"/>
+</g>
+<path d="M1346 356L1372 410V510H1320V410Z" fill="{{ gold }}" opacity="{{ 0.24 if day else 0.85 }}"/>
+<path d="M1346 380V511M1314 425H1380M1332 402V510M1360 402V510" stroke="{{ ink }}" stroke-width="4"/>
+</g>
+<ellipse cx="1076" cy="593" rx="604" ry="169" fill="url(#bloom)"/>
+<path d="M0 711Q403 567 830 641T1600 549V960H0" fill="{{ jade }}" opacity=".65"/>
+<g transform="translate(400 737) skewY(-11)" fill="{{ pine }}">
+{% for i in range(9) %}<use href="#arch" x="{{ i*132 }}"/>{% endfor %}
+<path d="M0 0H1190M0 25H1190M0 32H1190" stroke="{{ mist }}" stroke-width="4"/>
+</g>
+<g fill="{{ ink }}">
+{% block procession %}
+<use href="#cloak" transform="translate(1060 610) scale(.69)"/>
+<use href="#cloak" transform="translate(1130 596) scale(.59)"/>
+<use href="#cloak" transform="translate(1180 587) scale(.53)"/>
+<use href="#cloak" transform="translate(1210 580) scale(.49)"/>
+{% endblock %}
+<path d="M0 0H450Q123 62 112 341V706L210 745H625L751 821L993 799L1059 774H1311V692H1412V572L1490 541V0H1600V960H0"/>
+<path d="M1500 453Q1452 92 950 0H1500"/>
+</g>
+<path d="M1590 550H1456V471H1550V0M1401 686H1311M1092 784H1406M762 835H1133L1340 960M924 841L872 957" stroke="{{ jade }}" stroke-width="7" fill="none"/>
+<path d="M1414 253L1482 273L1461 559L1443 510L1422 591Z" fill="{{ wine }}"/>
+<path d="M1424 265L1430 535L1446 492L1456 520L1474 276" stroke="{{ gold }}" fill="none"/>
+<path d="M0 959H130V936H900L1005 928H1349V869H1509V740H1600V960H0Z" fill="{{ pine }}"/>
+<path d="M0 934H130M1004 928H1349M1349 869H1509M1509 740H1600" stroke="{{ fold }}" stroke-width="3"/>
+<path d="M0 270Q42 117 241 32M0 337Q57 127 276 31M1057 0Q1412 64 1480 331M1166 0Q1400 58 1496 249M1520 0V549M1540 0V549" stroke="{{ jade }}" fill="none" stroke-width="5"/>
+<path d="M1523 118L1550 159L1542 228L1569 261L1528 223L1540 167Z" fill="{{ ink }}"/>
+{# The cloak blows out over the near parapet. #}
+<g transform="translate(322 146)">
+<path d="M-93 145C-232 172-198 298-351 293L-335 864H96L73 749Q191 798 353 726Q168 622 180 313L102 198Z" fill="{{ wine }}"/>
+<path d="M-83 154C-234 177-215 341-368 300L-362 677Q-241 652-182 498Q-207 720-353 753L-344 848H-73L69 505Q167 784 335 723Q173 643 174 277L69 164" fill="url(#cloth)"/>
+<path d="M-65 175Q-216 198-235 467L-317 607Q-210 538-175 410L-211 607L-134 428L-181 744L-57 437M151 327Q151 663 276 708Q116 638 102 401" fill="{{ pine }}" opacity=".68"/>
+<path d="M-329 646Q-267 641-214 535M-312 653L-278 635M163 571Q222 686 315 719L246 729" fill="none" stroke="{{ gold }}" stroke-width="4"/>
+<path d="M-89 211L96 185L191 262L170 424L104 504L163 780L51 856H-189L-98 520L-164 403Z" fill="url(#plate)" stroke="{{ ink }}" stroke-width="9"/>
+<path d="M-133 319L45 401L167 314L154 382L47 435L-121 380M-110 418L40 470L140 411L123 463L46 501L-107 469" fill="url(#plate)" stroke="url(#trim)" stroke-width="4"/>
+<path d="M-49 501L64 523L128 483L142 744L82 847L-101 821Z" fill="url(#cloth)"/>
+<path d="M50 538L-75 797L33 689L64 808L78 529" fill="{{ fold }}"/>
+<path d="M-99 501L41 535L127 490" stroke="{{ deep }}" stroke-width="28" fill="none"/>
+<path d="M22 511H71V555H22Z" fill="{{ ink }}" stroke="url(#trim)" stroke-width="8"/>
+<path d="M-317 326Q-237 346-173 223Q-205 394-324 427M-325 468L-244 415L-329 531M178 571L237 683L212 669" fill="{{ bone }}" opacity=".39"/>
+<path d="M-320 333Q-241 349-193 257M-317 624Q-290 605-228 538M181 609Q236 706 306 719" stroke="{{ gold }}" stroke-width="3" stroke-dasharray="12 4 2 4" fill="none"/>
+<path d="M-126 805L-40 541L-60 714L-1 583L-38 811M101 545L110 755L91 686" fill="{{ pine }}" opacity=".52"/>
+{# Fluted spaulder, rivets and cuts across the enamel. #}
+<path d="M-24 248Q-186 113-221 349L-207 394L-63 437L-39 415Z" fill="url(#plate)" stroke="url(#trim)" stroke-width="11"/>
+<path d="M-209 337L-76 385L-51 261M-212 364L-67 413L-38 272" fill="none" stroke="url(#trim)" stroke-width="4"/>
+<path d="M-200 356L-71 401" stroke="{{ gold }}" stroke-linecap="round" stroke-width="8" stroke-dasharray="1 30"/>
+<path d="M-173 313L-108 257L-140 288L-118 279L-170 329L-154 306M-195 305L-164 278L-181 297M-118 358L-96 344L-112 358" fill="{{ mist }}"/>
+<path d="M91 204Q210 169 229 335L162 377L135 276" fill="url(#plate)" stroke="url(#trim)" stroke-width="7"/>
+{# Deep cowl over a closed, vented helm. #}
+<path d="M-134 202Q-86 165-82 96L-63 41Q-36 7 13 0L64 18L109 115L90 165L132 211L56 331L-41 267Z" fill="url(#cloth)"/>
+<path d="M-81 164L-66 81L-32 44L-56 110L12 13L-11 68L-42 118L-29 193L-67 166L-50 205L46 272L-105 205" fill="{{ fold }}"/>
+<path d="M-17 130Q-1 70 53 39L100 120L73 209L37 229L-6 189Z" fill="{{ deep }}" stroke="url(#trim)" stroke-width="6"/>
+<path d="M1 134L65 153L91 132L72 188L49 206L14 184Z" fill="url(#plate)" stroke="{{ jade }}" stroke-width="3"/>
+<path d="M9 119L57 135L49 141L21 135M71 135L91 121L83 136L71 141" fill="{{ c.error }}"/>
+<path d="M28 151L35 182M40 155L46 189M52 158L55 190M65 158L62 183" stroke="{{ deep }}" stroke-width="5"/>
+<path d="M-13 92L42 22L65 26L110 114L56 39Z" fill="{{ bone }}"/>
+<path d="M-126 194L-52 210L26 247L104 181L116 223L43 308L-56 263" fill="url(#cloth)"/>
+<path d="M-89 228L44 270L94 221L42 291Z" fill="{{ fold }}"/>
+<path d="M-71 255L-80 378L-46 346L-24 375L-45 254" fill="{{ wine }}"/>
+<circle cx="-55" cy="251" r="31" fill="url(#trim)"/><circle cx="-55" cy="251" r="23" fill="{{ wine }}" stroke="{{ ink }}" stroke-width="4"/>
+<path d="M-55 233L-43 251L-55 269L-67 251Z" fill="url(#trim)"/>
+<path d="M-91 202L36 258L94 208M-23 127Q8 48 53 31L101 112M-201 331L-88 369L-75 287" stroke="{{ gold }}" fill="none" stroke-dasharray="2 4" stroke-width="3"/>
+<path d="M-57 270Q75 399 132 223M-43 263Q83 372 137 218" stroke="url(#trim)" stroke-width="5" stroke-dasharray="7 3" fill="none"/>
+<path d="M-116 192L-78 157L-41 193L-62 184L-48 208M42 304L109 224L83 270L88 274L31 326M-38 45L13 3L-8 27L-3 15" fill="{{ bone }}" opacity=".51"/>
+<path d="M-118 212L-35 242L40 295L24 292L-26 255M-8 110L9 85L-14 131L-10 181L-28 131" fill="{{ pine }}" opacity=".64"/>
+{# Both hands on the pommel, point down. #}
+<path d="M119 539H168V870H119Z" fill="{{ mist }}"/><path d="M143 549H162V869H143Z" fill="{{ fold }}"/>
+<path d="M129 540V388H157V540M24 602L49 545L142 525L238 544L262 594L211 570L145 561L72 573Z" fill="url(#trim)" stroke="{{ deep }}" stroke-width="5"/>
+<path d="M-189 415L-52 450L61 423L110 484L-86 545L-188 501ZM228 349L260 433L188 475L164 405Z" fill="url(#plate)" stroke="url(#trim)" stroke-width="7"/>
+<g fill="url(#plate)" stroke="{{ ink }}" stroke-width="4">
+<path d="M86 445L126 382L200 397L211 449L185 471L158 451L170 429L108 465Z"/>
+<path d="M28 428L85 390L161 418L175 463L151 497L70 493L50 474Z"/>
+<path d="M61 411L82 431L88 491M86 398L108 425L115 495M113 405L134 428L140 495M62 455L169 454M74 477L164 478" fill="none"/>
+</g>
+<path d="M-153 431L-143 487L-81 521M-136 433L-130 481L-74 513M-26 446L-3 507M-12 445L10 502M53 416L83 431L150 440M79 458H164M87 480H157M147 594V768" stroke="{{ mist }}" stroke-width="3" opacity=".6" fill="none"/>
+<path d="M-92 457L-51 464L-90 464L-72 468L-112 462M-167 435L-154 468L-166 452M124 626L135 651L127 623" fill="{{ fold }}"/>
+<path d="M144 515L169 545L144 578L118 545Z" fill="{{ wine }}" stroke="{{ gold }}" stroke-width="5"/>
+</g>
+{% block vigil %}
+{% for x,y in [(44,813),(91,818),(1100,807),(1232,807),(1271,810),(1304,834),(1382,748),(1429,752),(1476,748),(1544,619)] %}
+<use href="#wick" x="{{ x }}" y="{{ y }}"/>
+{% endfor %}
+{% endblock %}
+</svg>

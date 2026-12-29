@@ -1,0 +1,20 @@
+{% set rim = c.icon | mix(c.window, 0.55) %}
+QToolBar {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 {{ c.raised }}, stop: 1 {{ c.window }});
+    border-bottom-color: {{ rim }};
+}
+
+QGroupBox::title:enabled, TransferListFiltersWidget QCheckBox:enabled {
+    color: {{ c.accent }};
+}
+
+QTabBar::tab:top:selected {
+    color: {{ c.accent }};
+    border-color: {{ rim }};
+}
+
+QPushButton {
+    border-top-left-radius: 7px;
+    border-top-right-radius: 7px;
+}
