@@ -70,7 +70,7 @@ class Palette(Strict):
             *((fg, bg, TEXT) for fg in ("text", "muted") for bg in surfaces),
             *((state, bg, TEXT) for state in STATES for bg in ("base", "alt")),
             *((fg, bg, MARK) for fg in (*STATES, "icon", "accent2") for bg in ("select", "hover")),
-            *((fg, bg, MARK) for fg in ("icon", "accent", "accent2") for bg in surfaces),
+            *((fg, bg, MARK) for fg in ("icon", "accent2") for bg in surfaces),
             ("text", "hover", TEXT),
             ("on_select", "select", TEXT),
             ("on_select", "hover", TEXT),
@@ -78,6 +78,8 @@ class Palette(Strict):
             ("on_accent", "accent_hover", TEXT),
             ("on_progress", "progress", TEXT),
             ("progress", "base", MARK),
+            *(("outline", bg, MARK) for bg in ("window", "base", "raised")),
+            *(("accent", bg, TEXT) for bg in ("window", "base", "alt")),  # links
         ]
         return [
             f"{fg} on {bg}: {ratio:.2f} < {minimum}"
