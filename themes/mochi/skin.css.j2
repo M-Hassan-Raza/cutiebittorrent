@@ -2,7 +2,7 @@
 
 :root {
     --radius-control: 13px; /* half a control's height, so buttons and fields end in half circles */
-    --shadow: color-mix(in srgb, var(--accent) 14%, transparent);
+    --shadow: {{ c.accent | alpha(0.14) }};
 }
 
 textarea {
