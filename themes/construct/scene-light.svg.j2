@@ -1,0 +1,117 @@
+{# A room still being loaded. The line is connected, but someone else has the chair. #}
+{% from "themes/construct/telephone.svg.j2" import phone with context %}
+{% set ink = c.text %}
+{% set wine = c.error | mix(ink, 0.56) %}
+{% set hide = c.error | mix(ink, 0.2) %}
+{% set glint = c.error | mix(c.raised, 0.48) %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<style>
+@media(min-aspect-ratio:2/1){
+ #chair {transform:translate(346px,703px) scale(.89)}
+ #call {transform:translate(1212px,703px) scale(.91)}
+}
+@media(max-aspect-ratio:1/1){
+ #chair {transform:translate(699px,848px) scale(.41)}
+ #call {transform:translate(902px,850px) scale(.42)}
+ #frame {transform:translate(200px,-20px) scale(.75)}
+}
+@media(max-aspect-ratio:1/1) and (max-height:700px){
+ #chair {transform:translate(697px,880px) scale(.3)}
+ #call {transform:translate(894px,882px) scale(.31)}
+}
+</style>
+<defs>
+ <radialGradient id="room" cy=".57" r=".71">
+  <stop offset=".38" stop-color="{{ c.raised }}"/>
+  <stop offset=".74" stop-color="{{ c.window }}"/>
+  <stop offset="1" stop-color="{{ c.line }}"/>
+ </radialGradient>
+ <linearGradient id="floor" x2="0" y2="1">
+  <stop stop-color="{{ c.raised }}" stop-opacity="0"/><stop offset=".44" stop-color="{{ c.window }}"/><stop offset="1" stop-color="{{ c.line }}"/>
+ </linearGradient>
+ <linearGradient id="bakelite" x2=".16" y2="1">
+  <stop stop-color="{{ c.muted }}"/><stop offset=".06" stop-color="{{ c.outline }}"/>
+  <stop offset=".16" stop-color="{{ c.icon }}"/><stop offset=".48" stop-color="{{ ink }}"/>
+ </linearGradient>
+ {{ phone(ink, c.base, c.outline, c.base) }}
+ <radialGradient id="dent" r=".57">
+  <stop stop-color="{{ ink }}"/><stop offset=".12" stop-color="{{ wine }}"/>
+  <stop offset=".65" stop-color="{{ hide }}"/><stop offset="1" stop-color="{{ c.error }}"/>
+ </radialGradient>
+ <pattern id="tuft" width="68" height="58" patternUnits="userSpaceOnUse">
+  <path fill="{{ c.error }}" d="M0 0h68v58H0Z"/>
+  <g id="stud"><circle r="28" fill="url(#dent)"/><circle r="5" fill="{{ wine }}" stroke="{{ hide }}"/>
+   <path stroke="{{ glint }}" d="M-3-3h5"/></g>
+  <use href="#stud" x="68"/><use href="#stud" y="58"/><use href="#stud" x="68" y="58"/>
+  <use href="#stud" x="34" y="29"/>
+  <path fill="none" stroke="{{ wine }}" opacity=".58" d="M0 0l34 29L68 0M0 58l34-29 34 29"/>
+ </pattern>
+ <linearGradient id="leather" x2=".04" y2="1">
+  <stop stop-color="{{ c.error }}"/><stop offset=".13" stop-color="{{ glint }}"/>
+  <stop offset=".24" stop-color="{{ c.error }}"/><stop offset=".68" stop-color="{{ hide }}"/>
+  <stop offset="1" stop-color="{{ wine }}"/>
+ </linearGradient>
+ <radialGradient id="arm" cx=".38" cy=".19" r=".84">
+  <stop stop-color="{{ c.error }}"/><stop offset=".6" stop-color="{{ hide }}"/><stop offset="1" stop-color="{{ wine }}"/>
+ </radialGradient>
+ <radialGradient id="shade">
+  <stop stop-color="{{ ink }}" stop-opacity=".54"/><stop offset="1" stop-color="{{ ink }}" stop-opacity="0"/>
+ </radialGradient>
+ <g id="roll">
+  <path fill="url(#leather)" stroke="{{ wine }}" d="M-128-194Q-217-240-227-150L-206-67Q-184-42-118-84Z"/>
+  <path fill="url(#arm)" stroke="{{ wine }}" stroke-width="3" d="M-201-134a45 45 0 1 1 72 0l9 90q-47 12-86 0Z"/>
+  <path stroke="{{ glint }}" fill="none" stroke-dasharray="2 7" stroke-width="3" d="M-194-54l6-83a36 36 0 1 1 48 0l7 83"/>
+ </g>
+ <g id="column" stroke="{{ c.accent }}" fill="none">
+  <path d="M1 0h12v15H1zM0 29l7-7 7 7M1 43v-8h12v8M2 56h10M7 52v9M2 69h10v6H7v6M0 96l7-8 7 8M0 105h14v12H8M0 125l7 9 7-9M7 125v15M0 150h12v10M2 166v14h10v-14M2 191h12M2 197h12M0 225l14-14m-12 0 12 14"/>
+  <path stroke-width="2" d="M1 241h12v14H1zM4 245h6"/>
+ </g>
+ <pattern id="rain" width="151" height="373" patternUnits="userSpaceOnUse">
+  <use href="#column" y="50"/><use href="#column" transform="translate(37 145)scale(.62)"/>
+  <use href="#column" transform="translate(85 6)scale(.85)"/>
+  <use href="#column" transform="translate(130 278)scale(.36)"/>
+ </pattern>
+</defs>
+<path fill="url(#room)" d="M0 0h1600v900H0z"/>
+<path fill="url(#rain)" opacity=".18" d="M0 0h1600v475H0z"/>
+<g id="frame">
+ {% for size in [1.55,1.25,1,0.81,0.68] %}
+ <g transform="translate(800 472)scale({{ size }})" stroke="{{ c.line }}">
+  <path d="M-252 202V-384H252V202l-25-20v-540h-454v540Z" fill="{{ c.raised }}"/>
+  <path d="M-227 182l26-25V-313L-227-358ZM227 182l-26-25V-313L227-358Z" fill="{{ c.line }}"/>
+  <path d="M-227-358l26 45H201l26-45Z" fill="{{ c.window }}"/>
+  <path d="M-183-331h366" stroke="{{ c.raised }}" stroke-width="9"/>
+ </g>
+ {% endfor %}
+ <path fill="{{ c.accent }}" d="M630 209h340v4H630z"/>
+</g>
+<path fill="url(#floor)" d="M0 481H1600V900H0Z"/>
+<path stroke="{{ c.outline }}" opacity=".2" d="M0 686H1600M0 772H1600M0 877H1600M278 633L-120 900M584 594L337 900M800 622V900M1016 594L1263 900M1322 633L1720 900"/>
+<g id="chair" transform="translate(325 771)">
+ <ellipse cx="-171" rx="39" ry="6" fill="url(#shade)"/><ellipse cx="170" rx="39" ry="6" fill="url(#shade)"/>
+ <ellipse cx="51" rx="325" ry="44" fill="url(#shade)"/>
+ <path fill="{{ ink }}" d="M-190-63h38l-8 64h-24ZM150-63h38l-7 64h-25Z"/>
+ <path fill="url(#arm)" stroke="{{ wine }}" stroke-width="4" d="M-183-40V-207Q-227-331-160-370Q-90-412 0-407T165-376Q216-345 178-213V-40Z"/>
+ <path fill="url(#tuft)" stroke="{{ wine }}" stroke-width="8" d="M-114-127l-34-194Q-153-384-3-378T144-326L118-128Z"/>
+ <path fill="none" stroke="{{ glint }}" stroke-width="3" d="M-199-301Q-202-407 0-399Q93-398 160-368M-143-334Q-145-382 0-374"/>
+ <path d="M-167-48v-70l28-39h278l29 39v70Z" fill="{{ wine }}"/>
+ <rect x="-153" y="-147" width="306" height="79" rx="24" fill="url(#leather)" stroke="{{ wine }}" stroke-width="4"/>
+ <path d="M-127-114H127M-127-58H127" stroke="{{ glint }}" opacity=".6"/>
+ <use href="#roll"/><use href="#roll" transform="scale(-1 1)"/>
+ <ellipse rx="112" ry="13" cy="-126" fill="url(#shade)"/>
+ <path fill="{{ ink }}" d="M-85-132q-23-32 24-59 50-29 92 14l4-39 19 22 20 1 18-17-3 35q6 48-40 46Z"/>
+ <path fill="none" stroke="{{ ink }}" stroke-width="14" stroke-linecap="round" d="M-63-158q-49 23 4 33t64 44"/>
+ <path stroke="{{ c.faint }}" stroke-width="2" fill="none" d="M42-168q5 6 11 0m13 0q6 6 11 0M35-161l-24-5m23 9-22 3M-83-174q37-46 94-9"/>
+</g>
+<g id="call" transform="translate(1265 752)">
+ <ellipse cx="62" rx="239" ry="37" fill="url(#shade)"/>
+ <path d="M-140-183H140L108-8H-108Z" fill="{{ c.outline }}"/>
+ <path d="M-100-181H118L91-12H-79Z" fill="{{ c.window }}"/>
+ <path fill="{{ c.base }}" stroke="{{ c.faint }}" d="M-166-185l25-25h282l25 25v16h-332Z"/>
+ <path d="M-166-185h332" stroke="{{ c.line }}" stroke-width="3"/>
+ <ellipse cy="-192" rx="154" ry="15" fill="url(#shade)"/>
+ <use href="#phone" y="-194"/>
+ <g stroke="{{ ink }}" stroke-width="11"><path id="wire" fill="none" d="M122-332C247-326 120-36 221-7S396 28 246 54-63 51-71 185"/></g>
+ <use href="#wire" stroke="{{ c.outline }}" stroke-width="8" stroke-dasharray="2 4"/>
+</g>
+</svg>
