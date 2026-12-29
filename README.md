@@ -52,6 +52,7 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/spice.webp" alt="Spice: login page and main window, light and dark"><br><b>Spice</b><br>The cobalt crossing, from sunlit dunes to the fires of a night camp.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/spice-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/spice-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/spice-webui.zip">WebUI</a></td>
+<td width="50%" valign="top"><img src="docs/sunlit-court.webp" alt="Sunlit Court: login page and main window, light and dark"><br><b>Sunlit Court</b><br>Ivory, beaten gold and malachite in a palace of pools and vaulted galleries.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/sunlit-court-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/sunlit-court-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/sunlit-court-webui.zip">WebUI</a></td>
 </tr>
 </table>
 

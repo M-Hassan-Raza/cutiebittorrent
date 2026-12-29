@@ -1,0 +1,25 @@
+/* Pale stone panels and a narrow metal fillet. */
+QToolBar, QStatusBar {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 {{ c.raised }}, stop: 1 {{ c.window }});
+    border-bottom-color: {{ c.accent2 | mix(c.window, 0.56) }};
+}
+
+QGroupBox {
+    border-color: {{ c.accent2 | mix(c.window, 0.65) }};
+    background-color: transparent;
+}
+
+QGroupBox::title:enabled, TransferListFiltersWidget QCheckBox:enabled {
+    color: {{ c.accent }};
+}
+
+QHeaderView::section {
+    color: {{ c.text }};
+}
+
+QTabBar::tab:selected:enabled, PropertiesWidget > QPushButton:pressed:enabled {
+    border-color: {{ c.accent2 }};
+    color: {{ c.accent }};
+    background-color: {{ c.base }};
+}
