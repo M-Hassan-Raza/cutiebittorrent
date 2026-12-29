@@ -14,7 +14,7 @@ AXE = ("4.14.1", "e6b0ce02b84d892e2e33e403485e7f3d6c29e2be6df65daf44d89ba5641397
 
 
 @cache
-def _script() -> str:
+def axe() -> str:
     version, sha256 = AXE
     url = f"https://registry.npmjs.org/axe-core/-/axe-core-{version}.tgz"
     return (unpack(url, sha256, f"axe-core-{version}") / "axe.min.js").read_text(encoding="utf-8")
@@ -25,7 +25,7 @@ def unreadable(page: Page) -> list[str]:
     found = []
     for frame in _frames(page):
         if not frame.evaluate("() => typeof axe !== 'undefined'"):
-            frame.evaluate(_script())
+            frame.evaluate(axe())
         result = frame.evaluate(
             "() => axe.run(document, {runOnly: ['color-contrast'], iframes: false})"
         )
