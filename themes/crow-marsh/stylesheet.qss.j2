@@ -1,0 +1,39 @@
+/* Crow Marsh: bars stand in still water with their reflection below, and mist lies low. */
+
+{% macro mirrored(colour) %}
+qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, stop: 0 {{ colour }}, stop: 0.72 {{ colour }},
+        stop: 0.721 {{ c.base }}, stop: 0.8 {{ c.base }},
+        stop: 0.801 {{ colour | mix(c.base, 0.58) }}, stop: 1 {{ colour | mix(c.base, 0.58) }})
+{%- endmacro %}
+QProgressBar::chunk:enabled {
+    background-color: {{ mirrored(c.progress) }};
+}
+
+{% macro mist(top, low) %}
+qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, stop: 0 {{ top }}, stop: 0.35 {{ top }}, stop: 1 {{ low }})
+{%- endmacro %}
+QHeaderView::section {
+    background-color: {{ mist(c.window, c.raised) }};
+}
+
+QHeaderView::section:hover {
+    background-color: {{ c.hover }};
+}
+
+QGroupBox {
+    background-color: {{ mist(c.window | mix(c.raised, 0.4), c.raised) }};
+}
+
+QGroupBox QGroupBox {
+    background-color: transparent;
+}
+
+/* The lantern burns brightest in the middle. */
+QTabBar::tab:selected, PropertiesWidget > QPushButton:pressed {
+    border-bottom-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
+        stop: 0 {{ c.accent | mix(c.window, 0.75) }}, stop: 0.3 {{ c.accent }}, stop: 0.7 {{ c.accent }}, stop: 1 {{ c.accent | mix(c.window, 0.75) }});
+}
+
+QTabBar::tab:right:selected {
+    border-color: transparent;
+}
