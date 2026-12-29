@@ -1,0 +1,59 @@
+{# The lift. By midmorning the maw is gone, leaving a collapsed spiral in the sand. #}
+{% from "themes/" ~ theme.slug ~ "/scene-dark.svg.j2" import pass with context %}
+{% set ink,red,sand,fire = c.text,c.accent,c.accent | mix(c.hover,0.52),c.on_accent %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+  <linearGradient id="sunrise" x2=".2" y2="1">
+    <stop stop-color="{{ c.stalled }}"/><stop offset=".38" stop-color="{{ sand }}"/><stop offset=".59" stop-color="{{ c.hover }}"/>
+  </linearGradient>
+  <linearGradient id="canopy" x2=".7" y2="1">
+    <stop stop-color="{{ fire }}"/><stop offset=".27" stop-color="{{ c.hover }}"/><stop offset=".65" stop-color="{{ c.accent | mix(c.hover,0.35) }}"/><stop offset="1" stop-color="{{ red }}"/>
+  </linearGradient>
+  <g id="lift">
+    <path fill="url(#canopy)" d="M-145-147a145 145 0 0 1 290 0Q146-72 21 0H-21Q-138-70-145-147Z"/>
+    <path fill="{{ red }}" d="M-14-288Q-141-178-9-3L-21 0Q-193-181-14-288M24-288Q101-235 63-109Q97-213 64-277Q103-264 121-210Q150-105 16-6L9-6Q110-164 24-288"/>
+    <path fill="none" stroke="{{ ink }}" stroke-width="2" d="M-145-147Q-63-105 145-147L35 22H-32L-145-147ZM-77-129l60 151M90-134L19 22M-4-122V22"/>
+    <path fill="none" stroke="{{ red }}" stroke-width="2" d="M-104-130Q-133-231-30-280M-22-126Q-38-234-10-288M33-127Q54-233 11-288M125-141Q148-216 86-261"/>
+    <path fill="{{ ink }}" d="M-24-9h53L17 24H-9ZM-44 16h85v12h-85Z"/>
+    <path fill="{{ fire }}" d="M-114-201q22-58 80-70-48 24-80 70Z"/>
+  </g>
+</defs>
+<path fill="url(#sunrise)" d="M0 0h1600v900H0Z"/>
+<path fill="{{ c.hover }}" opacity=".56" d="M0 65l345 70-100-7 258 45-29 5 433 48-502-26 51-4-289-11L0 158ZM1600 206l-318 20-442 94 282-37-81 32 559-68Z"/>
+<circle cx="448" cy="306" r="163" fill="{{ fire }}"/>
+{{ pass(ink,red,sand,fire) }}
+<ellipse cx="412" cy="318" rx="381" ry="280" fill="url(#dust)" opacity=".62"/>
+<path fill="url(#canopy)" d="M0 549Q360 650 647 574Q1102 458 1600 567V900H0Z"/>
+<path fill="{{ red }}" d="M0 700Q182 655 591 590Q266 675 338 725L0 805Z"/>
+<g transform="translate(1227 680) rotate(-6) scale(1 .34)">
+  <circle r="413" fill="url(#canopy)"/>
+  <ellipse rx="402" ry="398" fill="none" stroke="{{ fire }}" stroke-width="5"/>
+  <ellipse rx="427" ry="422" fill="none" stroke="{{ red }}" stroke-width="2" stroke-dasharray="78 18 70 45"/>
+  <path fill="{{ red }}" d="M-413 0Q-389-473 98-401Q391-331 396-55Q311-319 92-291Q-240-250-166 74T214 231Q163 393-119 394Q-410 281-413 0Z"/>
+  <path fill="url(#rust)" d="M-288 0C-334-341 229-387 264-86C183-171 46-149 3-111Q-75-46 35 46Q134 125 246 57Q174 296-87 219Q-263 151-288 0Z"/>
+  <path fill="url(#grain)" d="M-405-80Q-326-460 138-376Q-122-422-192-183L-137 347Q-346 302-405-80Z"/>
+  <g fill="none" stroke="{{ fire }}">
+    <ellipse rx="394" ry="371" stroke-dasharray="270 150 25 35 167 35"/>
+    <ellipse rx="322" ry="291" stroke-width="4" stroke-dasharray="57 341 12 14 111 56"/>
+    <ellipse rx="185" ry="177" stroke-width="3" stroke-dasharray="291 230"/>
+  </g>
+</g>
+<path fill="{{ ink }}" opacity=".52" d="M1230 734l221-16 82 16-217 16Z"/>
+<use href="#lift" transform="translate(1078 356) scale(.3)"/>
+<use href="#lift" transform="translate(1503 410) scale(.49)"/>
+<g transform="translate(1264 367) rotate(-5)">
+  <use href="#lift"/>
+  <path fill="none" stroke="{{ ink }}" stroke-width="2" d="M-39 23l-40 153L-21 26M25 28l58 156L40 24"/>
+  <use href="#crawler" transform="translate(0 230) scale(1.39)"/>
+</g>
+<path fill="url(#canopy)" d="M0 570Q399 597 713 777Q979 915 1600 755V900H0Z"/>
+<path fill="{{ ink }}" d="M0 570Q322 592 510 681Q361 646 274 686Q219 709 294 900H0Z"/>
+<path fill="{{ sand }}" d="M0 570Q292 602 375 645L224 643Q83 647 59 900H0Z"/>
+<path fill="{{ red }}" d="M1600 755Q1373 801 1163 819Q1391 815 1513 900H1600Z"/>
+<path fill="url(#grain)" d="M0 570Q322 592 510 681L460 717 391 900H0Z" opacity=".42"/>
+<g fill="none" stroke="{{ red }}">
+  <path stroke-width="8" stroke-dasharray="3 6" d="M392 651Q718 796 471 910M416 651Q780 796 523 910"/>
+  <path stroke-width="2" d="M390 647Q707 787 460 910M418 649Q792 799 535 910"/>
+</g>
+<use href="#crawler" transform="translate(378 644) rotate(9) scale(.59)"/>
+</svg>
