@@ -73,6 +73,9 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 <td width="50%" valign="top"><img src="docs/grove.webp" alt="Grove: login page and main window, light and dark"><br><b>Grove</b><br>Soft sage, warm porcelain and a little sun-baked clay.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/grove-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/grove-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/grove-webui.zip">WebUI</a></td>
 <td width="50%" valign="top"><img src="docs/iris.webp" alt="Iris: login page and main window, light and dark"><br><b>Iris</b><br>A sliver of violet on pearl by day and true black after dark.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/iris-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/iris-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/iris-webui.zip">WebUI</a></td>
 </tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/relay.webp" alt="Relay: login page and main window, light and dark"><br><b>Relay</b><br>Quiet greys and a single stroke of cobalt for the work in progress.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/relay-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/relay-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/relay-webui.zip">WebUI</a></td>
+</tr>
 </table>
 
 ### One of a kind
