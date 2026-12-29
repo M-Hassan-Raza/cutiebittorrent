@@ -65,6 +65,7 @@ Pull requests run it on every WebUI version, and draw the desktop app's dialogs 
 | `upstream no longer contains` | qBittorrent changed its WebUI. Look the text up in their new version and update `cutie/patches.py`. |
 | The WebUI looks half old, half new | Your browser kept old files. Reload without the cache (Shift+reload). |
 | The desktop app ignores a change | qBittorrent reads themes when it starts. Restart it. |
+| `libEGL.so.1: cannot open shared object file` | Your Linux lacks a library Qt needs: `sudo apt install libegl1`. |
 | Containers hang around after a crash | `uv run python -m tests.lab down` |
 
 ## Releasing
@@ -72,4 +73,4 @@ Pull requests run it on every WebUI version, and draw the desktop app's dialogs 
 1. Move the notes under `Unreleased` in `CHANGELOG.md` to a new version heading, and merge that.
 2. Tag it: `git tag v1.2.0 && git push origin v1.2.0`.
 
-The release builds itself, with the changelog's notes. New themes are a minor version, fixes are a patch.
+The release runs every check, then builds itself: a file for the desktop app and a zip for the WebUI per theme, one zip with everything, checksums, and the changelog's notes. `uv run cutie notes 1.2.0` shows those before you tag. New themes are a minor version, fixes are a patch.
