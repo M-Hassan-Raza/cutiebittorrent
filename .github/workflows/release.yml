@@ -2,13 +2,17 @@ name: Release
 
 on:
   push:
-    tags: ["v*"]
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  package:
+    needs: checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -17,7 +21,6 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync --locked
       - run: uv run cutie build
-      - run: uv run pytest
       - run: uv run cutie package
       - name: Take the notes for this version from the changelog
         run: |
@@ -26,10 +29,31 @@ jobs:
             index($0, "## [") == 1 { inside = index($0, heading) == 1; next }
             /^\[[^]]+\]: / { inside = 0 }
             inside
-          ' CHANGELOG.md > notes.md
-          grep -q '[^[:space:]]' notes.md || { echo "CHANGELOG.md has no notes for $version"; exit 1; }
-      - run: sha256sum *.qbtheme *-webui.zip > SHA256SUMS
+          ' CHANGELOG.md > dist/notes.md
+          grep -q '[^[:space:]]' dist/notes.md || { echo "CHANGELOG.md has no notes for $version"; exit 1; }
+      - run: sha256sum -- *.qbtheme *-webui.zip > SHA256SUMS
         working-directory: dist
-      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md dist/*.qbtheme dist/*-webui.zip dist/SHA256SUMS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: |
+            dist/*.qbtheme
+            dist/*-webui.zip
+            dist/SHA256SUMS
+            dist/notes.md
+          if-no-files-found: error
+
+  # The only job that may write, and it runs nothing from the repository.
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md ./*.qbtheme ./*-webui.zip SHA256SUMS
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
