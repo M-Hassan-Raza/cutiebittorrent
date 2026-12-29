@@ -1,0 +1,141 @@
+/* Storm Front: at night lightning wherever you are looking, and the morning after, still water in the same places. */
+
+{% macro picture(width, height, extra="") %}
+{% set drawing %}
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {{ width }} {{ height }}' {{ extra }} style='color-scheme:light dark'>{{ caller() }}</svg>
+{% endset %}
+url("data:image/svg+xml,{{ drawing | trim | urlencode }}")
+{%- endmacro %}
+:root {
+    --shadow: {{ c.text | alpha(0.22) }};
+    --dust: {% call picture(160, 160, "width='160' height='160'") %}
+<path stroke='{{ c.text }}' stroke-opacity='.1' d='M59 78h1M66 11h1M20 12h1M118 71h1M132 136h1M120 88h1M37 50h1M17 105h1M51 113h1M70 47h1M92 111h1M150 82h1M142 50h1M82 25h1M15 58h1M71 149h1M31 84h1M45 74h1M117 6h1M10 91h1M83 4h1M82 73h1M82 39h1M105 153h1M158 49h1M113 74h1M34 64h1M97 142h1M146 2h1M93 11h1M116 43h1M24 121h1M53 29h1M15 15h1M14 43h1M152 38h1M139 125h1M149 63h1M31 135h1M74 104h1M51 61h1M125 19h1M56 97h1M109 55h1M127 48h1M8 9h1M62 134h1M106 66h1M13 76h1M144 29h1M145 103h1M10 146h1M99 23h1M120 80h1M107 115h1M86 90h1M11 128h1M42 108h1M103 99h1M54 40h1M3 156h1M65 19h1'/>
+<path stroke='{{ c.base }}' stroke-opacity='.7' d='M22 30l5 1M88 58l7 1M134 92l4 1M48 142l6 1M104 128l4 1M70 86l5 1M146 14l5 1M8 68l4 1'/>
+{% endcall %};
+    --bolt: {% call picture(600, 8, "preserveAspectRatio='none'") %}
+<g fill='none' stroke='{{ c.outline | mix(c.window, 0.45) }}' vector-effect='non-scaling-stroke'><path d='M0 1.500H600' stroke='{{ c.raised }}' stroke-width='2'/><path d='M30 4h190M262 4h96M384 4h170' stroke-width='1'/><path d='M96 6.500h84M300 6.500h130M470 6.500h40' stroke-width='.8'/></g>
+{% endcall %};
+    --spark: {% call picture(100, 8, "preserveAspectRatio='none'") %}
+<path d='M0 3H100' stroke='{{ c.accent }}' stroke-width='1.6' vector-effect='non-scaling-stroke'/>
+<path d='M14 5.4h52M72 5.4h14M34 7.4h30' stroke='{{ c.accent | mix(c.window, 0.45) }}' stroke-width='1' vector-effect='non-scaling-stroke'/>
+{% endcall %};
+}
+
+{# The login page has no class for the mode, so it asks the system. #}
+{% macro storm() %}
+--bolt: {% call picture(600, 8, "preserveAspectRatio='none'") %}
+<path d='M0 4l14-1 9 4 30-2 14-4 9 0 30 5 22-5 14 5 38-3 22-1 9 1 14-2 22 2 14-1 22 1 22-2 38 2 30 3 14-4 14 3 22-4 38 2 9 0 38 4 22-1 14-1 30 1 22-1 4-1' fill='none' stroke='{{ c.accent }}' stroke-width='1.4' vector-effect='non-scaling-stroke'/>
+{% endcall %};
+--spark: {% call picture(100, 8, "preserveAspectRatio='none'") %}
+<path d='M0 5l13-2 6 3 17-4 7 4 19-3 9 3 15-4 14 2M43 6l9 1 6-1' fill='none' stroke='{{ c.accent }}' stroke-width='1.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/>
+{% endcall %};
+{% endmacro %}
+:root.dark {
+    --shadow: {{ c.base | alpha(0.7) }};
+    {{ storm() }}
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:has(#loginform) {
+        --shadow: {{ c.base | alpha(0.7) }};
+        {{ storm() }}
+    }
+}
+
+/* Dust settles on frames and empty space. Never under a list or a form. */
+#desktopHeader,
+.mochaTitlebar,
+.panel-header,
+#desktopFooterWrapper,
+.dynamicTableFixedHeaderDiv table,
+body:has(#loginform) #main {
+    background-image: var(--dust);
+}
+
+#desktopNavbar,
+#mochaToolbar {
+    background-color: transparent;
+}
+
+/* The front stands at the foot of the sidebar at night. By day it has left a lake there. */
+#Filters_pad {
+    background-image: {% call picture(240, 130, "width='240' height='130'") %}
+<path fill='{{ c.window | mix(c.outline, 0.16) }}' d='M0 92V80Q18 70 40 76T84 82 124 72 168 80 206 74 240 80V92Z'/>
+<path fill='{{ c.window | mix(c.select, 0.5) }}' d='M0 92H240V130H0Z'/>
+<path fill='{{ c.window | mix(c.select, 0.5) | mix(c.outline, 0.16) }}' d='M0 92V101Q18 108 40 104T84 99 124 107 168 101 206 105 240 101V92Z'/>
+<g id='m' fill='{{ c.outline | mix(c.window, 0.4) }}'><path d='M175 93L176 50H177L178 93ZM191.200 92L191.800 64H192.400L193 92ZM203.500 92L203.900 73H204.300L204.700 92Z'/><path d='M176 50L175.500 29H177L177.500 50ZM176 51L158 62 157 61 175 49ZM177 49L195 61 194 62 176 51ZM192 64L203 54 203.600 54.800 192.500 65ZM191.500 65L178 61 178.200 60 192 63.500ZM192 64L195 78 194 78 191.300 65ZM204 73L205.600 63.500 206.300 63.600 204.500 73.500ZM204 74L195.500 78 195.200 77.300 203.800 72.800ZM204 73L212 79 211.500 79.700 203.600 74Z'/></g>
+<use href='#m' transform='matrix(1 0 0 -.8 0 166)' opacity='.3'/>
+<path stroke='{{ c.raised }}' stroke-width='1.2' d='M0 92.500H240'/><path stroke='{{ c.raised }}' stroke-opacity='.8' d='M9 100h53M124 100h35M222 100h16M29 107h14M88 107h31M137 107h30M197 107h25M1 114h36M146 114h36M28 121h39M102 121h25M169 121h35M229 121h9M26 127h10M73 127h11M105 127h18M159 127h14M210 127h17'/>
+{% endcall %};
+    background-position: left bottom;
+    background-repeat: repeat-x;
+    height: auto;
+    min-height: 100%;
+}
+
+/* Keeps the picture below the last filter, never behind it. */
+#Filters_pad::after {
+    content: "";
+    display: block;
+    height: 130px;
+}
+
+:root.dark #Filters_pad {
+    background-image: {% call picture(240, 130, "width='240' height='130'") %}
+<path fill='{{ c.window | mix(c.raised, 0.45) }}' d='M0 54A17 17 0 0 1 28 60A25 25 0 0 1 69 46A22 22 0 0 1 105 50A24 24 0 0 1 144 58A17 17 0 0 1 172 40A26 26 0 0 1 208 50A18 18 0 0 1 240 54V130H0Z'/>
+<path fill='{{ c.window | mix(c.raised, 0.8) }}' d='M0 84A21 21 0 0 1 35 88A12 12 0 0 1 56 74A20 20 0 0 1 89 84A19 19 0 0 1 120 77A18 18 0 0 1 149 82A18 18 0 0 1 179 74A16 16 0 0 1 206 80A19 19 0 0 1 240 84V130H0Z'/>
+<path fill='{{ c.raised | mix(c.select, 0.25) }}' d='M0 108A10 10 0 0 1 16 107A11 11 0 0 1 35 107A13 13 0 0 1 56 101A8 8 0 0 1 70 110A10 10 0 0 1 88 103A16 16 0 0 1 114 105A14 14 0 0 1 138 105A13 13 0 0 1 159 101A13 13 0 0 1 181 110A12 12 0 0 1 201 107A13 13 0 0 1 222 102A11 11 0 0 1 240 108V130H0Z'/>
+{% endcall %};
+}
+
+/* Lightning marks the open tab, and runs along whatever opens over the page. */
+.tab-menu li.selected a {
+    background: var(--spark) center bottom / 100% 7px no-repeat;
+    border-bottom-color: transparent;
+}
+
+.mochaTitlebar,
+body:has(#loginform) #main {
+    background-image: var(--bolt), var(--dust);
+    background-position:
+        center bottom,
+        left top;
+    background-repeat: no-repeat, repeat;
+    background-size:
+        100% 6px,
+        auto;
+}
+
+body:has(#loginform) #main {
+    background-position:
+        center top,
+        left top;
+}
+
+.mochaContentBorder {
+    border-top-color: transparent;
+}
+
+/* What is chosen trails off, as dust does behind something fast. */
+ul.filterList li.selectedFilter > :is(a, span.link),
+ul.filterList li.selectedFilter > :is(a, span.link):hover {
+    background: linear-gradient(90deg, var(--select) 30%, {{ c.select | mix(c.window, 0.75) }});
+}
+
+.dynamicTable th {
+    background-image: linear-gradient({{ c.raised | alpha(0.702) }}, transparent);
+}
+
+fieldset,
+fieldset.settings {
+    border-top-color: {{ c.outline | mix(c.window, 0.45) }};
+}
+
+/* Bars take on charge as they fill. Rows in any other state set a flat colour of their own in --bar. */
+{{ ".progressbar_wrapper" if line in ("5.0", "5.1") else "progress-bar" }} {
+    --bar-fill: var(--bar, linear-gradient(90deg, var(--accent2), var(--progress) 55%, {{ c.accent_hover | mix(c.on_select, 0.4) }}));
+}
+
+#main #loginButton {
+    box-shadow: 0 0 20px {{ c.accent | alpha(0.251) }};
+}

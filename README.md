@@ -39,6 +39,7 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/high-chrome.webp" alt="High Chrome: login page and main window, light and dark"><br><b>High Chrome</b><br>Black grease and chrome with an oil-slick shine: bone dust by day, headlamps and a campfire by night.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/high-chrome-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/high-chrome-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/high-chrome-webui.zip">WebUI</a></td>
+<td width="50%" valign="top"><img src="docs/storm-front.webp" alt="Storm Front: login page and main window, light and dark"><br><b>Storm Front</b><br>A wall of dust with lightning inside it, and the rose-washed morning after.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/storm-front-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/storm-front-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/storm-front-webui.zip">WebUI</a></td>
 </tr>
 </table>
 
