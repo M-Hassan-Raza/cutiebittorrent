@@ -12,7 +12,7 @@ from tests.lab.audit import cut_off, overflowing, sideways, unreadable
 from tests.lab.stray import stray
 from tests.lab.webui_screens import DEVICES, SCREENS, open_app
 
-WORKERS = 2
+WORKERS = 4  # screens mostly wait for animations, so these share two cores well
 TIME_LIMIT = 480  # seconds, for a whole walk
 # Requests and scripts that are meant to fail, or fail in stock qBittorrent too, and in which lines.
 REFUSED = (

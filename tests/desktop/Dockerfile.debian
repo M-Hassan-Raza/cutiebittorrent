@@ -1,5 +1,6 @@
 # The newest qBittorrent, which reaches Debian unstable first.
-FROM debian:sid
+ARG RELEASE
+FROM debian:${RELEASE}
 RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends \
     qbittorrent qt6-base-dev qt6-svg-plugins g++ pkg-config xvfb xauth fonts-inter fonts-dejavu-core \
  && rm -rf /var/lib/apt/lists/*
