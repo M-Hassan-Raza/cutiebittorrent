@@ -42,6 +42,7 @@ def files(theme: Theme) -> dict[str, str]:
 
 
 def build(theme: Theme, out: Path) -> Path:
+    out.mkdir(parents=True, exist_ok=True)
     target = out / f"{theme.slug}.qbtheme"
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)

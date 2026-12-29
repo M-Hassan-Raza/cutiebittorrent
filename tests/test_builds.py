@@ -14,7 +14,7 @@ from cutie.theme import load, slugs
 
 @pytest.mark.parametrize("slug", slugs())
 def test_desktop_theme_loads_in_qt_and_brings_every_picture_it_uses(slug: str, tmp_path: Path):
-    bundle = desktop.build(load(slug), tmp_path)
+    bundle = desktop.build(load(slug), tmp_path / "not-there-yet")
     root = f"/{slug}"
     assert QResource.registerResource(str(bundle), root)
     try:
