@@ -1,0 +1,47 @@
+/* A thin spectral edge along the horizon. */
+{% set violet = c.accent | mix(c.window, 0.32) %}
+#mochaToolbar, .mochaTitlebar {
+    background-image: linear-gradient(100deg, {{ violet }}, var(--accent2), var(--accent)),
+        linear-gradient(105deg, {{ c.accent | mix(c.window, 0.91) }}, var(--window) 52%, {{ c.accent2 | mix(c.window, 0.94) }});
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-size: 100% 1px, 100% 100%;
+}
+
+.filterTitle, fieldset legend {
+    color: var(--accent);
+}
+
+ul.filterList :is(a, span.link),
+#main :is(#username, #password, #loginButton) {
+    border-radius: 999px;
+}
+
+body:has(#loginform) #main {
+    border-radius: 38px;
+    border-color: transparent;
+    background: linear-gradient(var(--window), var(--window)) padding-box,
+        linear-gradient(135deg, var(--accent2), var(--window) 42%, var(--accent)) border-box;
+    box-shadow: 0 22px 72px var(--shadow), 0 0 40px {{ c.accent | alpha(0.16) }};
+}
+
+#main #loginButton {
+    background-image: linear-gradient(115deg, var(--accent), {{ c.accent | mix(c.accent2, 0.53) }});
+}
+
+#main #loginButton:is(:hover, :active) {
+    background-image: none;
+}
+
+@media (orientation: portrait) {
+    body:has(#loginform) {
+        background-position: 86% center;
+        justify-content: end;
+    }
+}
+
+@media (min-aspect-ratio: 2/1) {
+    body:has(#loginform) {
+        background-position: center 39%;
+    }
+}
