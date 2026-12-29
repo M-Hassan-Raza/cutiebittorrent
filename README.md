@@ -1,8 +1,12 @@
+<img src="docs/logo.svg" width="140" alt="">
+
 # cutiebittorrent
 
 **Your torrents deserve a little outfit.** Cute themes for [qBittorrent](https://www.qbittorrent.org/), for both the desktop app and the WebUI.
 
 qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was inevitable.
+
+![The mascot in ten outfits, one for each theme](docs/outfits.svg)
 
 ## Themes
 
