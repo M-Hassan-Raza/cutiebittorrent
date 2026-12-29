@@ -112,8 +112,8 @@ def web(
     def check(line: str) -> tuple[str, dict[str, list[str]]]:
         built = webui.build(worn, line, BUILT / "webui" / theme / line)
         out = SHOTS / "web" / theme / line
-        painted = [p for p in built.rglob("cutie/*") if p.suffix in (".css", ".svg")]
-        chosen = colours_of(worn, "".join(p.read_text(encoding="utf-8") for p in painted))
+        drawings = [p.read_text(encoding="utf-8") for p in built.glob("public/cutie/*.svg")]
+        chosen = colours_of(worn, "".join([webui.stylesheet(worn, line), *drawings]))
         with lab.web_client(line, built) as url:
             target = Walk(url, line, out, OPPOSITE[worn.mode], chosen)
             problems = walk(target, screen or ())

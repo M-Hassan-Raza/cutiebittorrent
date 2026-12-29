@@ -4,7 +4,7 @@ from coloraide import Color
 from jinja2 import FileSystemLoader, StrictUndefined
 from jinja2.sandbox import SandboxedEnvironment
 
-from cutie.theme import ROOT, Theme
+from cutie.theme import ROOT, STATES, Theme
 
 
 def mix(colour: str, other: str, share: float) -> str:
@@ -20,6 +20,7 @@ _env = SandboxedEnvironment(
     lstrip_blocks=True,
 )
 _env.filters["mix"] = mix
+_env.globals["STATES"] = STATES
 
 
 def render_with_signature(template: str, theme: Theme, **extra: object) -> str:

@@ -80,10 +80,12 @@ div:has(> #fileselect) {
 #btn-group-tagsSelect button {
     background-color: var(--raised);
 }
+{% if line == "5.0" %}
 
 #operation_btns {
     background: transparent !important; /* the page sets it inline */
 }
+{% endif %}
 {% if line in ("5.0", "5.1") %}
 
 /* Speed limit slider, which became a native one in 5.2 */
