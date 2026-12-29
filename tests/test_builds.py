@@ -10,7 +10,7 @@ from PySide6.QtWidgets import QApplication, QWidget
 
 from cutie import desktop, patches, webui
 from cutie.patches import SKIN
-from cutie.sources import QBITTORRENT, qbittorrent
+from cutie.sources import LATEST, QBITTORRENT, qbittorrent
 from cutie.theme import load, slugs
 
 
@@ -73,7 +73,7 @@ def test_browsers_cannot_show_the_icons_of_the_previous_theme(tmp_path: Path):
     icon = re.compile(r"images/slow_off\.svg[^\"]*")
     addresses = {
         icon.search(
-            (webui.build(t, "5.3", tmp_path / "webui") / "private/index.html").read_text("utf-8")
+            (webui.build(t, LATEST, tmp_path / "webui") / "private/index.html").read_text("utf-8")
         )[0]
         for t in (mochi, other)
     }
@@ -81,10 +81,10 @@ def test_browsers_cannot_show_the_icons_of_the_previous_theme(tmp_path: Path):
 
 
 def test_webui_build_stops_when_upstream_moved_something_a_theme_relies_on(tmp_path: Path):
-    built = webui.build(load("mochi"), "5.3", tmp_path / "webui")
+    built = webui.build(load("mochi"), LATEST, tmp_path / "webui")
     # Already themed, so the colours it looks for are gone, as after an upstream change.
     with pytest.raises(RuntimeError, match="upstream no longer contains"):
-        patches.colour_scripts(load("mochi"), "5.3", built / "private")
+        patches.colour_scripts(load("mochi"), LATEST, built / "private")
 
 
 def _read(resource: str) -> str:
