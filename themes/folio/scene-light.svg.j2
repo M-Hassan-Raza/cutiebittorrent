@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <linearGradient id="leaf" x1="0" y1="0" x2=".8" y2="1">
+    <stop stop-color="{{ c.base }}"/>
+    <stop offset="1" stop-color="{{ c.window }}"/>
+  </linearGradient>
+  <linearGradient id="turn" x2=".25" y2=".65">
+    <stop stop-color="{{ c.raised }}"/>
+    <stop offset="1" stop-color="{{ c.line }}"/>
+  </linearGradient>
+  <path fill="{{ c.select }}" d="M0 0h1440v900H0z"/>
+  <path fill="url(#leaf)" d="M0 0h1440v430L970 900H0z"/>
+  <path fill="{{ c.window | mix(c.outline, 0.15) }}" d="M970 900l-37-507 507 37z"/>
+  <path fill="url(#turn)" d="M970 900V430h470z"/>
+</svg>

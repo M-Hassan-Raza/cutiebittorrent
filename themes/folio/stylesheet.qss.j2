@@ -1,0 +1,20 @@
+/* A rule above each section, as on a printed page. */
+QGroupBox {
+    background-color: transparent;
+    border-color: transparent;
+    border-top-color: {{ c.line }};
+    border-radius: 0;
+}
+
+QGroupBox::title, TransferListFiltersWidget QCheckBox {
+    color: {{ c.accent }};
+}
+
+QHeaderView::section {
+    border-right-color: transparent;
+    border-bottom-color: {{ c.outline }};
+}
+
+QProgressBar, QProgressBar::chunk {
+    border-radius: 0;
+}
