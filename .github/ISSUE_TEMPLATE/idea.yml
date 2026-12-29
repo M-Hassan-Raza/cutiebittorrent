@@ -1,0 +1,11 @@
+name: Theme idea
+description: A look you wish your torrents had.
+labels: [theme idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: The mood, the colours, a link to something that has it.
+    validations:
+      required: true

@@ -1,0 +1,74 @@
+/* Tables */
+
+.dynamicTable th {
+    border-right: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    padding: 5px 6px;
+    text-align: left;
+}
+
+.dynamicTable th:is(:hover, .sorted) {
+    color: var(--text);
+}
+
+.dynamicTableFixedHeaderDiv table {
+    background-color: var(--window);
+}
+
+{% if line in ("5.2", "5.3") %}
+/* Scripts lay rows out at a fixed height, 22px in the transfer list and 26px elsewhere, so the
+   padding has to fit inside that. */
+.dynamicTable td,
+:root.compact .dynamicTable td {
+    padding: 3px 6px;
+}
+
+#transferList .dynamicTable td {
+    padding: 1px 6px;
+}
+{% else %}
+.dynamicTable td,
+#transferList .dynamicTable td {
+    padding: 5px 6px;
+}
+{% endif %}
+
+{% if line == "5.0" %}
+.dynamicTable tbody tr:is(:nth-child(even), .alt) {
+    background-color: var(--alt);
+}
+{% else %}
+.altRowColors tbody tr:nth-child(odd of :not(.invisible)) {
+    background-color: var(--alt);
+}
+{% endif %}
+
+.dynamicTableDiv table.dynamicTable tbody tr:hover {
+    background-color: var(--hover);
+}
+
+.dynamicTableDiv table.dynamicTable tbody tr.selected,
+#torrentFilesTableDiv table.dynamicTable tbody tr.selected:hover {
+    background-color: var(--select);
+    color: var(--on-select);
+}
+
+{% if line == "5.0" %}
+#transferList td:has(> .stateIcon) {
+    padding-inline: 3px;
+    text-overflow: clip;
+}
+{% else %}
+#transferList .stateIcon,
+#torrentCreatorContentView .stateIcon {
+    background-size: 15px;
+    padding-left: 22px;
+}
+{% endif %}
+
+/* Columns that hold a control are only just wide enough for it, so the cell gives up its padding. */
+.dynamicTable td:has(> :is(input[type="checkbox"], select)) {
+    padding-inline: 2px;
+    text-overflow: clip;
+}

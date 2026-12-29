@@ -1,0 +1,40 @@
+/* Scroll bars */
+
+QScrollBar {
+    background-color: transparent;
+    border: none;
+}
+
+QScrollBar:vertical {
+    width: 12px;
+}
+
+QScrollBar:horizontal {
+    height: 12px;
+}
+
+{% set thumb = c.outline | mix(c.window, 0.35) %}
+QScrollBar::handle {
+    background-color: {{ thumb }};
+    border-radius: {{ [look.radius, 3] | min }}px;
+    margin: 3px;
+}
+
+QScrollBar::handle:vertical {
+    min-height: 32px;
+}
+
+QScrollBar::handle:horizontal {
+    min-width: 32px;
+}
+
+QScrollBar::handle:hover, QScrollBar::handle:pressed {
+    background-color: {{ c.accent }};
+}
+
+QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page {
+    background: none;
+    border: none;
+    width: 0;
+    height: 0;
+}

@@ -1,0 +1,37 @@
+/* Progress bars. qBittorrent draws the list's bars through a hidden QProgressBar, so these rules
+   style those too. Qt has one text colour for the filled and the empty part, and no colour reads
+   well on both, so the number sits beside the bar. */
+
+QProgressBar {
+    background-color: {{ c.line }};
+    color: {{ c.text }};
+    border: none;
+    border-radius: {{ [look.radius, 4] | min }}px;
+    margin: 0 3.4em 0 0;
+    text-align: right;
+}
+
+/* This one never shows a number. */
+QProgressBar#progMetaLoading {
+    margin: 0;
+}
+
+QProgressBar::chunk {
+{% if look.progress == "segmented" %}
+    background-color: {{ c.progress }};
+    margin-right: 1px;
+    width: 5px;
+{% elif look.progress == "striped" %}
+    background-color: qlineargradient(spread: repeat, x1: 0, y1: 0, x2: 0.12, y2: 0.2,
+        stop: 0 {{ c.progress }}, stop: 0.5 {{ c.progress }},
+        stop: 0.501 {{ c.progress | mix(c.base, 0.28) }}, stop: 1 {{ c.progress | mix(c.base, 0.28) }});
+    border-radius: {{ [look.radius, 4] | min }}px;
+{% else %}
+    background-color: {{ c.progress }};
+    border-radius: {{ [look.radius, 4] | min }}px;
+{% endif %}
+}
+
+QProgressBar::chunk:disabled {
+    background-color: {{ c.stopped }};
+}

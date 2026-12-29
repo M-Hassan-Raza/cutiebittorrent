@@ -1,0 +1,69 @@
+/* Menu bar and drop-down menus */
+
+#desktopNavbar {
+    background-color: var(--window);
+    padding: 3px 6px 0;
+}
+
+#desktopNavbar > ul > li > a {
+    border-radius: var(--radius-small);
+    padding: 4px 10px;
+}
+
+#desktopNavbar li ul,
+.contextMenu,
+.contextMenu li ul,
+.vsb-menu {
+    background-color: var(--raised);
+    border: 1px solid {{ c.outline | mix(c.raised, 0.45) }};
+    border-radius: {{ [look.radius, 10] | min }}px;
+    box-shadow: 0 8px 24px var(--shadow);
+    padding: 5px;
+}
+
+#desktopNavbar li ul li a,
+#desktopNavbar li ul li div.anchor,
+.contextMenu li a {
+    border-radius: var(--radius-small);
+    color: var(--text);
+}
+
+.contextMenu li a {
+    padding: 5px 24px 5px 8px;
+}
+
+#desktopNavbar ul li a:hover,
+#desktopNavbar li ul li a:hover,
+#desktopNavbar li ul li div.anchor:hover,
+.contextMenu li a:hover,
+.vsb-menu li:hover {
+    background-color: var(--select);
+    color: var(--on-select);
+}
+
+#desktopNavbar > ul > li > a:hover {
+    background-color: var(--hover);
+}
+
+li.divider,
+.contextMenu .separator {
+    border-top: 1px solid var(--line);
+    margin-top: 4px;
+    padding-top: 4px;
+}
+
+.contextMenu .separatorBottom {
+    border-bottom: 1px solid var(--line);
+}
+
+.contextMenu li a.disabled:hover {
+    background-color: transparent;
+}
+
+.contextMenu li input[type="checkbox"] {
+    width: 15px;
+}
+
+#contextCategoryList img.highlightedCategoryIcon {
+    background-color: var(--select);
+}
