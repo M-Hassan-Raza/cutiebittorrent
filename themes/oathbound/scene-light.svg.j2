@@ -1,0 +1,26 @@
+{% extends "themes/oathbound/scene-dark.svg.j2" %}
+{% block sky %}
+<stop stop-color="{{ c.outline }}"/><stop offset=".48" stop-color="{{ c.select }}"/><stop offset=".71" stop-color="{{ c.raised }}"/><stop offset="1" stop-color="{{ c.icon }}"/>
+{% endblock %}
+{% block lamp %}
+<path id="bird" d="M-32-13Q-6-12 0 1Q9-11 25-7Q8-3 0 8Q-12-4-32-13" fill="{{ ink }}"/>
+{% endblock %}
+{% block hour %}
+<circle cx="543" cy="185" r="604" fill="url(#bloom)"/><circle cx="543" cy="185" r="86" fill="{{ bone }}"/>
+<path d="M250 156Q554 176 864 126L437 188L561 175L365 213M0 223L684 211L384 249H0" fill="{{ bone }}" opacity=".6"/>
+<use href="#bird" x="888" y="124"/><use href="#bird" x="939" y="191"/><use href="#bird" transform="translate(1024 156) scale(.65)"/>
+{% endblock %}
+{% block procession %}
+<use href="#cloak" transform="translate(968 629) scale(.83)"/><use href="#cloak" transform="translate(916 640) scale(.85)"/>
+<path d="M978 624L972 562L984 433" stroke="{{ ink }}" stroke-width="5"/>
+<path d="M984 446Q919 484 842 424L875 463L842 470Q907 510 980 503" fill="{{ wine }}"/>
+{% endblock %}
+{% block vigil %}
+<linearGradient id="sunbeam" x2="0" y2=".63">
+<stop stop-color="{{ bone }}" stop-opacity=".26"/><stop offset="1" stop-color="{{ bone }}" stop-opacity="0"/>
+</linearGradient>
+<path d="M499 0L817 960H1242L572 0M664 0L1376 960L1509 960L702 0" fill="url(#sunbeam)"/>
+<g fill="{{ ink }}"><use href="#cloak" transform="translate(1167 594) scale(.63)"/><use href="#cloak" transform="translate(1218 580) scale(.54)"/></g>
+<path d="M1178 585V446" stroke="{{ ink }}" stroke-width="4"/><path d="M1176 451Q1125 475 1072 444L1099 480L1082 488Q1132 502 1176 486" fill="{{ wine }}"/>
+<use href="#bird" x="1370" y="661"/><use href="#bird" x="1434" y="626"/>
+{% endblock %}
