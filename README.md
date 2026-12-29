@@ -8,35 +8,87 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 
 ![The mascot in ten outfits, one for each theme](docs/outfits.svg)
 
+**[Download every theme](https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/cutiebittorrent-all-themes.zip)** · [Pick one](#themes) · [How to install it](#install)
+
 ## Themes
 
-The first batch is in the works. Each theme will be listed here with screenshots and a download.
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/mochi.webp" alt="Mochi in the qBittorrent WebUI"><br><b>Mochi</b><br>Warm cream, strawberry and matcha, with every corner rounded off.<br><b>Download:</b> <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi.qbtheme">Desktop app</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-webui.zip">WebUI</a></td>
+<td width="50%" valign="top"><img src="docs/mochi-login.webp" alt="Mochi's login page, with three smiling mochi on green hills"><br>And this is what it does to your login page.</td>
+</tr>
+</table>
+
+Nine more are getting dressed. Older versions are on the [releases page](https://github.com/M-Hassan-Raza/cutiebittorrent/releases).
 
 ## Install
 
+No coding, about two minutes. First, how do you open qBittorrent?
+
+- **Like any other program**, from the Start menu, the Dock or your desktop: follow [Desktop app](#desktop-app).
+- **In a web browser**, often because it runs on a server or NAS: follow [WebUI](#webui).
+
 ### Desktop app
 
-1. Download the theme's `.qbtheme` file and keep it somewhere permanent.
-2. In qBittorrent, open **Preferences > Behavior** and find **Interface**.
-3. Tick **Use custom UI Theme** and pick the file.
-4. Apply, then restart qBittorrent.
+Works with qBittorrent 4.6 and newer, on Windows, macOS and Linux.
+
+1. Under the theme you like, click **Desktop app**. You get one small file, such as `mochi.qbtheme`. Move it somewhere it can stay, like your Documents folder. You don't need to open it.
+2. In qBittorrent, click **Tools**, then **Preferences**. On a Mac, click **qBittorrent**, then **Preferences** or **Settings**.
+3. Now follow the numbers:
+
+   ![qBittorrent's Preferences window with four spots marked](docs/install-desktop.webp)
+
+   1. Click **Behavior**.
+   2. Set **Color scheme** to **Light** for Mochi. No such setting? Skip this one.
+   3. Tick **Use custom UI Theme**.
+   4. Click the folder button and choose the file you downloaded.
+
+4. Click **OK**. Then quit qBittorrent with **File > Exit** (on a Mac, **qBittorrent > Quit**) and open it again. Closing the window is not enough, because qBittorrent often keeps running in the background.
+
+That's it. To go back to the normal look, untick **Use custom UI Theme** and restart.
 
 ### WebUI
 
-1. Download and unzip the theme's WebUI folder on the machine running qBittorrent.
-2. Open **Preferences > WebUI** and tick **Use alternative WebUI**.
-3. Set **Files location** to the unzipped folder, the one with `public` and `private` inside.
-4. Save and refresh the page.
+Works with qBittorrent 5.0, 5.1, 5.2 and 5.3.
 
-Running Docker? Use the path as the container sees it.
+1. Check your version: in the WebUI, click **Help**, then **About**. You only need the first two numbers, so 5.3.2 counts as **5.3**.
+2. Under the theme you like, click **WebUI** to get a zip, such as `mochi-webui.zip`. Unzip it on the computer that runs qBittorrent. Inside is a folder for each version. Yours is the one with your number.
+3. In the WebUI, click **Tools**, then **Options**, and follow the numbers:
 
-WebUI won't load? Stop qBittorrent, set `WebUI\AlternativeUIEnabled=false` in its config file and start it again. That brings back the default look.
+   ![The WebUI's Options window with three spots marked](docs/install-webui.webp)
+
+   1. Click **WebUI**.
+   2. Scroll down and tick **Use alternative WebUI**.
+   3. Type where your version's folder is. A few examples:
+
+      | qBittorrent runs on | It looks like |
+      | --- | --- |
+      | Windows | `C:/Users/you/Documents/mochi-webui/5.3` |
+      | Mac | `/Users/you/Documents/mochi-webui/5.3` |
+      | Linux | `/home/you/mochi-webui/5.3` |
+      | Docker | `/config/mochi/5.3`, if you put the unzipped folder in the one you share as `/config` and call it `mochi` |
+
+4. Scroll to the bottom and click **Save**. Restart qBittorrent, then reload the page with **Ctrl+Shift+R** (**Cmd+Shift+R** on a Mac).
+
+When you update qBittorrent from, say, 5.2 to 5.3, change the number at the end of that folder too.
+
+### Not working?
+
+| What you see | What to do |
+| --- | --- |
+| Nothing changed | Quit qBittorrent completely and open it again. For the WebUI, also press Ctrl+Shift+R. |
+| Some parts are dark and others light | Set **Color scheme** to match the theme, as in step 3. |
+| The icons look like the old ones | Untick **Use icons from system theme**, right below the theme file. |
+| Buttons in the WebUI do nothing | The folder is for another version. Check **Help > About** and pick the matching number. |
+| The WebUI won't open at all | Stop qBittorrent, set `WebUI\AlternativeUIEnabled=false` in its config file and start it again. That brings back the normal look. |
+
+Still stuck? [Open an issue](https://github.com/M-Hassan-Raza/cutiebittorrent/issues/new/choose) with a screenshot. No question is too basic.
 
 ## Contributing
 
 Slopfork it, remix it, make it pinker. It's MIT, so go wild.
 
-PRs are open too, including the vibe-coded ones. A few house rules:
+PRs are open too, including the vibe-coded ones. One command shows you a theme live and another checks your work: see [CONTRIBUTING.md](CONTRIBUTING.md). A few house rules:
 
 - **Add a screenshot.** It's the first thing people look at.
 - **Actually run it first.** If the text is invisible, that's not minimalism.
@@ -51,6 +103,6 @@ The qBittorrent team (love them) keeps shipping updates, and sometimes a new ver
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The WebUI downloads also contain qBittorrent's own WebUI, which is GPL. Icons are [Phosphor](https://phosphoricons.com/). Every download has the full notices inside.
 
 Unofficial themes for qBittorrent. Not affiliated with or endorsed by the qBittorrent project.
