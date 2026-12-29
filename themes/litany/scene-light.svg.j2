@@ -1,0 +1,132 @@
+{# The scribe's bestiary. Day is reflected light on parchment, night is a painted black folio. #}
+{% set day = c == theme.light %}
+{% set paper, ink, edge, leaf, glint, red, blue = (c.base, c.text, c.accent2, c.outline | mix(c.select, 0.47), c.raised, c.accent, c.completed) if day else (c.base, c.text, c.outline, c.warning, c.on_select, c.accent | mix(c.on_accent, 0.48), c.completed | mix(c.base, 0.5)) %}
+{% set black = ink if day else paper %}
+{% set wax = red | mix(black, 0.44) %}
+{% set ivory = c.base if day else c.text %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="page" r=".69">
+{% block page %}
+<stop stop-color="{{ glint }}"/><stop offset=".61" stop-color="{{ paper }}"/><stop offset=".9" stop-color="{{ c.window }}"/><stop offset="1" stop-color="{{ c.line }}"/>
+{% endblock %}
+</radialGradient>
+<linearGradient id="gold" x2=".8" y2=".6">
+<stop stop-color="{{ edge }}"/><stop offset=".25" stop-color="{{ leaf }}"/><stop offset=".38" stop-color="{{ ivory }}"/><stop offset=".48" stop-color="{{ leaf }}"/><stop offset=".76" stop-color="{{ edge }}"/><stop offset=".91" stop-color="{{ leaf }}"/><stop offset="1" stop-color="{{ glint }}"/>
+</linearGradient>
+<linearGradient id="wax" x2=".25" y2="1">
+<stop stop-color="{{ c.error }}"/><stop offset=".36" stop-color="{{ red }}"/><stop offset=".9" stop-color="{{ wax }}"/><stop offset="1" stop-color="{{ red }}"/>
+</linearGradient>
+<pattern id="grain" width="107" height="89" patternUnits="userSpaceOnUse" stroke="{{ edge }}">
+<path d="M6 8l21 2m35 21l29-3M14 69l8-1m1-18l6 2m11 4l27 1m28 22h8M92 4l-5 2M26 86l52-1M8 34h10"/>
+<path d="M15 21h2m12 44h1m11 3h3m30-50h1m3 46h2m-27-22h2m29-8h3" stroke-width="2"/>
+</pattern>
+<g id="rose" stroke="{{ black }}" stroke-width="2">
+<path d="M0-29C16-49 31-36 26-19C53-16 48 9 31 10C41 32 15 44 0 27C-20 45-40 28-29 9C-52 6-48-19-26-19C-30-37-13-46 0-29Z" fill="{{ red }}"/>
+<path d="M0-29V1M26-19L-29 9M31 10L-26-19M0 27V1" stroke="{{ leaf }}" fill="none"/>
+<circle r="19" fill="url(#gold)"/><circle r="11" fill="{{ blue }}"/><circle r="5" fill="{{ ivory }}"/>
+</g>
+<g id="sprig" stroke="{{ ink }}" stroke-width="2">
+<path d="M0 0Q39-5 30-34Q53-26 62-40L53-15Q79-19 84-33Q79 8 42 7Q51 22 70 22Q34 45 0 0" fill="{{ blue }}"/>
+<path d="M0 0Q51 12 83-31M38 1L56-31M19 3L56 25" fill="none" stroke="{{ ivory }}"/>
+</g>
+<pattern id="vine" width="224" height="84" patternUnits="userSpaceOnUse">
+<path d="M0 43Q49-27 112 43T224 43M75 17Q31-5 21 38T70 58Q90 28 51 26M136 63C191 98 220 18 175 17Q136 16 149 49" stroke="{{ edge }}" fill="none" stroke-width="3"/>
+<use href="#sprig" transform="translate(96 44) rotate(144) scale(.52)"/>
+<use href="#sprig" transform="translate(131 41) rotate(-36) scale(.5)"/>
+<use href="#rose" transform="translate(113 41) scale(.61)"/>
+<path d="M12 22L23 42L12 62L1 42ZM51 14L62 27L51 39L40 27ZM168 34L181 49L168 64L155 49Z" fill="url(#gold)"/>
+</pattern>
+<g id="corner">
+<path d="M-51-51H51V51H-51Z" fill="url(#gold)" stroke="{{ ink }}" stroke-width="3"/>
+<path d="M0-64L64 0L0 64L-64 0Z" fill="{{ blue }}" stroke="{{ leaf }}" stroke-width="5"/>
+<use href="#rose"/>
+</g>
+<path id="star" d="M0-28Q3-2 18 0Q2 2 0 28Q-3 2-18 0Q-3-2 0-28" fill="url(#gold)" stroke="{{ edge }}"/>
+<pattern id="scales" width="30" height="24" patternUnits="userSpaceOnUse">
+<rect width="30" height="24" fill="{{ blue }}"/>
+<path d="M-15 0Q0 26 15 0Q30 26 45 0M0 12Q15 38 30 12" fill="none" stroke="{{ leaf }}" stroke-width="1.6"/>
+</pattern>
+</defs>
+<rect width="1600" height="960" fill="url(#page)"/>
+<rect width="1600" height="960" fill="url(#grain)" opacity=".12"/>
+<g fill="none">
+<rect x="38" y="38" width="1524" height="884" stroke="{{ red }}" stroke-width="10"/>
+<rect x="48" y="48" width="1504" height="864" stroke="{{ ink }}" stroke-width="2"/>
+<rect x="133" y="133" width="1334" height="694" stroke="url(#gold)" stroke-width="10"/>
+<rect x="144" y="144" width="1312" height="672" stroke="{{ red }}" stroke-width="2"/>
+</g>
+<g fill="url(#vine)">
+<rect width="1470" height="84" transform="translate(66 47)"/>
+<rect width="1470" height="84" transform="translate(1534 913) rotate(180)"/>
+<rect width="784" height="84" transform="translate(130 88) rotate(90)"/>
+<rect width="784" height="84" transform="translate(1470 872) rotate(-90)"/>
+</g>
+<use href="#corner" x="88" y="88"/><use href="#corner" x="1512" y="88"/>
+<use href="#corner" x="88" y="872"/><use href="#corner" x="1512" y="872"/>
+<g fill="none" stroke="{{ edge }}">
+<path d="M800 0V960" stroke-width="49" opacity=".04"/><path d="M800 0V960" stroke-width="7" opacity=".17"/>
+<path d="M168 180H1434M168 783H1434" stroke-dasharray="3 9" stroke-width="4"/>
+<path d="M562 766C655 690 621 883 492 791S355 779 323 770Q206 813 176 674M1370 191Q1437 213 1417 278T1347 252" stroke-width="4"/>
+</g>
+<use href="#sprig" transform="translate(353 767) rotate(175)"/>
+<use href="#rose" x="327" y="769"/>
+<use href="#star" x="207" y="246"/><use href="#star" x="538" y="411"/>
+<use href="#star" x="510" y="685"/><use href="#star" x="1114" y="260"/>
+<use href="#star" x="1396" y="600"/><use href="#star" x="986" y="737"/>
+{# A gilded roundel and a long, knotted wyvern. #}
+<g stroke="{{ ink }}" stroke-width="4" stroke-linejoin="round">
+<circle cx="353" cy="466" r="193" fill="url(#gold)"/>
+<circle cx="353" cy="466" r="182" fill="none" stroke-dasharray="2 6" stroke-width="9"/>
+<circle cx="353" cy="466" r="169" fill="{{ paper }}" stroke="{{ red }}" stroke-width="6"/>
+<path d="M279 554C219 641 382 680 437 622C535 519 435 470 396 511C348 560 428 609 447 554C455 623 324 595 378 502C418 432 572 479 505 630C450 760 181 689 200 550Z" fill="url(#scales)"/>
+<path d="M223 579C132 484 172 352 213 290L226 345Q261 277 280 265L279 316L344 245L318 354L364 376L344 514Z" fill="{{ red }}"/>
+<path d="M252 516Q178 405 214 318L221 419L268 317L245 430L315 312L273 476" fill="url(#gold)" stroke-width="2"/>
+<path d="M204 553Q188 410 339 416L319 373L368 383L348 338L388 345L369 306L412 314L419 288C584 458 288 429 337 573Q266 639 204 553Z" fill="url(#scales)"/>
+<path d="M266 584C239 414 471 485 441 335C528 473 302 449 337 573Q305 612 266 584Z" fill="url(#gold)"/>
+<path d="M267 564L332 557M269 541L331 536M279 512L342 516M300 489L354 498M333 471L371 488M370 452L399 471M406 434L426 457" fill="none" stroke-width="2"/>
+<path d="M228 543Q166 586 219 629L177 663L225 653L218 668L260 645L245 603L275 562M309 552L336 582L351 625L325 619L339 634L299 622L284 566" fill="{{ blue }}"/>
+<path d="M189 655L219 633L218 646M227 660L240 635L243 649M304 611L328 625L313 609M326 601L348 619L338 603" fill="{{ leaf }}" stroke-width="2"/>
+<path d="M205 585L225 575L245 581M203 594L222 585L243 591M300 587L323 581M303 598L329 592M212 343Q163 452 203 493M209 383Q192 437 209 455" fill="none" stroke="{{ leaf }}" stroke-width="2"/>
+<path d="M382 295Q341 288 319 216L399 261L372 188L431 264" fill="url(#gold)"/>
+<path d="M364 321Q365 236 447 259L479 290L531 281L543 313L512 338L437 331L499 366L479 382L414 354L381 369L396 336Z" fill="{{ red }}"/>
+<path d="M369 309L381 278L415 266L389 286L421 273L407 287L381 316M474 309L498 304L487 312L525 314L499 323L458 318" fill="{{ leaf }}" stroke="none"/>
+<path d="M354 259L373 247M363 268L381 255M397 242L408 232M400 250L411 242M378 323L402 342M386 321L411 339" fill="none" stroke-width="2"/>
+<path d="M433 333L465 361L471 340L490 353L501 335M506 294L526 300L516 308M402 310L427 291L466 303L438 320Z" fill="{{ ivory }}" stroke="{{ black }}"/>
+{% block eye %}
+<circle cx="438" cy="304" r="9" fill="{{ black }}"/>
+<path d="M495 346Q569 375 589 322L605 335L578 344" fill="none" stroke="{{ red }}"/>
+{% endblock %}
+</g>
+{# A hand-poured seal hangs from both tails of a silk bookmark. #}
+<g transform="translate(1254 370) rotate(12)">
+<path d="M-70-420H48L55 245L9 201L-41 270L-50 145L-98 235Z" fill="{{ wax }}" stroke="{{ black }}" stroke-width="4"/>
+<path d="M-57-420V126L-79 193L-37 122L-29 228L8 181L41 209V-420" stroke="url(#gold)" fill="none" stroke-width="5"/>
+<path d="M0-146Q62-164 91-120C153-96 133-45 157-10Q164 43 132 68Q114 133 57 137Q17 175-49 145Q-103 152-114 98Q-176 45-149-15Q-166-65-108-104Q-88-158 0-146Z" fill="url(#wax)" stroke="{{ wax }}" stroke-width="9"/>
+<circle r="121" fill="{{ wax }}" stroke="{{ red }}" stroke-width="12"/>
+<circle r="109" stroke="{{ leaf }}" stroke-dasharray="3 9" stroke-width="7" fill="none"/>
+<circle r="96" stroke="{{ red }}" stroke-width="6" fill="none"/>
+<circle r="87" fill="url(#wax)" stroke="{{ wax }}" stroke-width="8"/>
+<path d="M-124-36Q-103-105-36-121M-81 102Q-14 144 54 113M87-68Q65-94 40-97" stroke="{{ ivory }}" stroke-width="4" opacity=".44" fill="none"/>
+<use href="#rose" transform="scale(1.94)"/>
+<path d="M-26-65Q-41-71-49-49M-64-26Q-87-19-77-1M7-59Q28-82 40-61M-18 55Q-30 70-47 58" fill="none" stroke="{{ ivory }}" stroke-width="3" opacity=".6"/>
+<path d="M-115-85Q-14-186 100-98M-132 22Q-129 55-105 82" fill="none" stroke="{{ ivory }}" stroke-width="5" opacity=".45"/>
+</g>
+{% block margin %}
+{# A snail with a quill twice its size. #}
+<g stroke="{{ ink }}" stroke-width="4" stroke-linejoin="round">
+<g transform="translate(-55 12) rotate(-5 1220 716)">
+<path d="M1089 743L1178 729Q1288 739 1325 681Q1356 634 1373 666L1365 692L1343 695Q1330 759 1270 765L1105 759Z" fill="url(#gold)"/>
+<path d="M1339 669L1320 626M1361 660L1377 619" fill="none"/>
+<circle cx="1319" cy="623" r="7" fill="{{ ink }}"/><circle cx="1379" cy="615" r="7" fill="{{ ink }}"/>
+<path d="M1166 731C1088 649 1206 580 1264 646C1322 714 1215 777 1176 707C1146 655 1229 631 1240 679C1247 720 1186 711 1205 680" fill="{{ blue }}" stroke="{{ edge }}" stroke-width="8"/>
+<path d="M1178 734A59 59 0 1 1 1260 725" stroke-dasharray="2 7" stroke="{{ ivory }}" fill="none"/>
+<path d="M1347 678Q1355 690 1365 677" fill="none"/>
+</g>
+<path d="M1338 742Q1375 549 1556 488L1487 590L1449 601L1471 612L1420 668L1397 661L1399 685Z" fill="{{ red }}"/>
+<path d="M1310 801Q1388 656 1536 509M1373 712L1417 656M1415 643L1428 574M1439 614L1491 569" stroke="url(#gold)" stroke-width="6" fill="none"/>
+<path d="M1362 688L1371 718M1373 666L1383 696M1409 610L1401 666M1444 596L1442 567M1461 582L1464 553M1371 711L1407 693M1419 652L1450 637M1469 587L1494 573" stroke="{{ leaf }}" stroke-width="2"/>
+<path d="M1230 799Q1265 774 1272 798Q1294 766 1310 801" stroke-width="2" fill="none"/>
+</g>
+{% endblock %}
+</svg>
