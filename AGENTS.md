@@ -17,6 +17,7 @@ Pictures land in `tests/shots/`. Open them and look before you say it is done. `
 
 - A new theme changes only `themes/<slug>/`. If something shared is wrong, fix it in `base/` for every theme, not with an exception in yours.
 - One theme per pull request.
+- Every theme has a light and a dark side, each designed by itself: own palette, own scene, own light. Never an inversion.
 - Every colour is a palette colour (`{{ c.accent }}`) or a mix of two (`{{ c.accent | mix(c.window, 0.7) }}`).
 - If the build says a pair of colours is unreadable, change the colours. Never the limit.
 - Never change the size of rows, controls or dialogs. qBittorrent sizes its dialogs to fit 26px controls and 18px lines exactly.
@@ -32,4 +33,5 @@ Pictures land in `tests/shots/`. Open them and look before you say it is done. `
 - Qt squares any corner rounder than half the control's height.
 - Qt falls back to the system's colours in windows without focus. Set the colour in the stylesheet as well as in `cutie/desktop.py`.
 - The WebUI differs between release lines. Templates get `line`, from "5.0" to "5.3".
-- Pictures are taken with the system in the opposite mode of the theme, on purpose. A foreign colour in the report is a spot your theme missed.
+- In the WebUI, `c.accent` is a `light-dark()` pair that the browser picks from. It works wherever CSS takes a colour, but you cannot glue digits to it: use `color-mix(in srgb, var(--accent) 14%, transparent)`. In `stylesheet.qss.j2` and the scenes it is one plain colour.
+- Desktop pictures are taken with the system in the opposite mode of the theme, on purpose. A foreign colour in the report is a spot your theme missed.

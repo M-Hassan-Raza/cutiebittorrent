@@ -9,7 +9,7 @@ from xml.sax.saxutils import escape
 
 from cutie import controls, icons, notices
 from cutie.render import render_with_signature
-from cutie.theme import Theme
+from cutie.theme import Mode, Palette, Theme
 
 # qBittorrent's transfer list states, grouped by the palette colour that shows them.
 # "Paused*" are the 4.6 names for what 5.0 renamed "Stopped*".
@@ -30,23 +30,25 @@ STATE_IDS = {
 }
 
 
-def files(theme: Theme) -> dict[str, str]:
+def files(theme: Theme, mode: Mode) -> dict[str, str]:
     """The unpacked theme, by path. qBittorrent can also load this folder through config.json."""
+    c = theme.palette(mode)
     return {
-        "stylesheet.qss": render_with_signature("base/desktop/stylesheet.qss.j2", theme),
-        "config.json": json.dumps({"colors": _colours(theme)}, indent=2),
+        "stylesheet.qss": render_with_signature("base/desktop/stylesheet.qss.j2", theme, c),
+        "config.json": json.dumps({"colors": _colours(c)}, indent=2),
         "LICENSES.txt": notices.text(theme),
-        **{f"icons/{name}.svg": svg for name, svg in icons.render(theme).items()},
-        **{f"controls/{name}.svg": svg for name, svg in controls.render(theme).items()},
+        **{f"icons/{name}.svg": svg for name, svg in icons.render(theme, c).items()},
+        **{f"controls/{name}.svg": svg for name, svg in controls.render(theme, c).items()},
     }
 
 
-def build(theme: Theme, out: Path) -> Path:
+def build(theme: Theme, mode: Mode, out: Path) -> Path:
+    """One bundle per mode: a Qt stylesheet has no way to hold the colours of both."""
     out.mkdir(parents=True, exist_ok=True)
-    target = out / f"{theme.slug}.qbtheme"
+    target = out / f"{theme.slug}-{mode}.qbtheme"
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        contents = files(theme)
+        contents = files(theme, mode)
         for name, text in contents.items():
             path = root / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -67,8 +69,7 @@ def build(theme: Theme, out: Path) -> Path:
     return target
 
 
-def _colours(theme: Theme) -> dict[str, str]:
-    c = theme.palette
+def _colours(c: Palette) -> dict[str, str]:
     disabled = ("WindowText", "Text", "ToolTipText", "BrightText", "HighlightedText", "ButtonText")
     return {
         "Palette.Window": c.window,

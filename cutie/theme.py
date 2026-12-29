@@ -24,6 +24,9 @@ STATES = (
     "warning",
 )
 
+Mode = Literal["light", "dark"]
+MODES: tuple[Mode, ...] = ("light", "dark")
+
 # WCAG AA: 4.5 for text, 3.0 for controls and other meaningful non-text marks.
 TEXT, MARK = 4.5, 3.0
 
@@ -112,17 +115,25 @@ class Theme(Strict):
     inspired_by: str
     summary: str
     credit: str | None = None
-    mode: Literal["dark", "light"]
     look: Look
-    palette: Palette
+    light: Palette
+    dark: Palette
     font: Font
     heading_font: Font | None = None
 
     @model_validator(mode="after")
     def readable(self) -> Self:
-        if failures := self.palette.contrast_failures():
+        failures = [
+            f"{mode}: {failure}"
+            for mode in MODES
+            for failure in self.palette(mode).contrast_failures()
+        ]
+        if failures:
             raise ValueError("unreadable colours: " + "; ".join(failures))
         return self
+
+    def palette(self, mode: Mode) -> Palette:
+        return self.light if mode == "light" else self.dark
 
     @property
     def fonts(self) -> list[Font]:

@@ -18,7 +18,7 @@ uv run python -m tests.lab check my-theme   # everything a pull request has to p
 
 `check` runs the same checks as the pull request, and says what to do about anything that fails.
 
-For the desktop app, run `uv run cutie build my-theme` and pick `dist/my-theme.qbtheme` in qBittorrent.
+For the desktop app, run `uv run cutie build my-theme` and pick `dist/my-theme-light.qbtheme` or `dist/my-theme-dark.qbtheme` in qBittorrent.
 
 ## Let your robot do it
 
@@ -34,12 +34,14 @@ A theme is a folder in `themes/`:
 
 | File | What it holds |
 | --- | --- |
-| `theme.toml` | Colours, fonts, corner size, icon weight, and the shape of tabs and progress bars |
+| `theme.toml` | Light colours, dark colours, fonts, corner size, icon weight, and the shape of tabs and progress bars |
 | `skin.css.j2` | What only this theme does in the WebUI |
 | `stylesheet.qss.j2` | What only this theme does in the desktop app |
-| `scene.svg.j2` | The picture behind the WebUI's login page |
+| `scene-light.svg.j2`, `scene-dark.svg.j2` | The picture behind the WebUI's login page |
 
 Everything else is shared and lives in `base/`, so a fix there fixes every theme. If your theme needs a rule that any theme could need, it belongs in `base/`.
+
+Every theme comes in light and dark. Think of them as the same place at another hour, not as a colour flip: Mochi's hill has a sun in the morning, and a moon and a lantern at night. The WebUI holds both and follows the visitor. The desktop app gets a file for each, because a Qt stylesheet has room for one set of colours.
 
 Colours come only from the palette, or from mixing two of them with the `mix` filter. The build stops if text would be too hard to read, and tells you which two colours to change.
 
@@ -49,7 +51,7 @@ The WebUI is qBittorrent's own, one copy per release line, with the theme added 
 
 ## The checks
 
-The lab opens the real qBittorrent, walks through its screens and saves pictures to `tests/shots/`. It points out unreadable text, controls that are cut off, and any area in a colour your theme never chose. It sets the system to the opposite of your theme (dark for a light theme), because that is where a missed spot turns into a flashbang.
+The lab opens the real qBittorrent, walks through its screens and saves pictures to `tests/shots/`. It points out unreadable text, controls that are cut off, and any area in a colour your theme never chose. It does all of that in light and in dark. For the desktop app it sets the system to the opposite of your theme, because that is where a missed spot turns into a flashbang.
 
 Pull requests run it on every WebUI version, and draw the desktop app's dialogs on Windows and macOS. The pictures stay on the pull request's checks page for a week.
 

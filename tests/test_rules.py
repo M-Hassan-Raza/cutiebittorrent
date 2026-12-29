@@ -7,7 +7,7 @@ import pytest
 from PIL import Image, ImageDraw
 
 from cutie.render import render
-from cutie.theme import ROOT, THEMES, Theme, load, slugs
+from cutie.theme import MODES, ROOT, THEMES, Mode, Theme, load, slugs
 from tests.lab.stray import colours_of, stray
 
 SHEETS = [
@@ -40,10 +40,12 @@ def test_no_coloured_side_bars(sheet: Path):
     assert bars == [], "mark things with a background or a full outline instead"
 
 
+@pytest.mark.parametrize("mode", MODES)
 @pytest.mark.parametrize("slug", slugs())
-def test_login_scene_is_only_a_picture(slug: str):
+def test_login_scene_is_only_a_picture(slug: str, mode: Mode):
     """It is shown before login, so it must not run anything or call anyone."""
-    scene = render(f"themes/{slug}/scene.svg.j2", load(slug))
+    theme = load(slug)
+    scene = render(f"themes/{slug}/scene-{mode}.svg.j2", theme, theme.palette(mode))
     assert len(scene) <= SCENE_LIMIT
     found = re.findall(
         r"<script|<foreignObject|\bon\w+=|javascript:|@import|(?:href|src)=[\"'](?!#)|url\([\"']?(?!#)",
@@ -55,17 +57,17 @@ def test_login_scene_is_only_a_picture(slug: str):
 
 def test_unreadable_palette_is_refused_by_name():
     mochi = load("mochi").model_dump()
-    mochi["palette"]["text"] = mochi["palette"]["window"]
-    with pytest.raises(ValueError, match="text on window"):
+    mochi["dark"]["text"] = mochi["dark"]["window"]
+    with pytest.raises(ValueError, match="dark: text on window"):
         Theme(**mochi)
 
 
 def test_lab_notices_one_text_field_the_theme_missed(tmp_path: Path):
     theme = load("mochi")
     picture = tmp_path / "window.png"
-    image = Image.new("RGB", (2720, 1640), theme.palette.window)
+    image = Image.new("RGB", (2720, 1640), theme.light.window)
     image.save(picture)
-    assert stray(picture, colours_of(theme, "")) == []
+    assert stray(picture, colours_of(theme, "light", "")) == []
     ImageDraw.Draw(image).rectangle((400, 60, 800, 112), fill="#1E1E1E")
     image.save(picture)
-    assert len(stray(picture, colours_of(theme, ""))) == 1
+    assert len(stray(picture, colours_of(theme, "light", ""))) == 1

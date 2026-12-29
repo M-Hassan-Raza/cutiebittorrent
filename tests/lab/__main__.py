@@ -19,7 +19,7 @@ from playwright.sync_api import sync_playwright
 from cutie import desktop as desktop_theme
 from cutie import webui
 from cutie.sources import LATEST, QBITTORRENT
-from cutie.theme import Theme, load, slugs
+from cutie.theme import MODES, Mode, Theme, load, slugs
 from tests.lab import desktop as desktop_app
 from tests.lab import lab
 from tests.lab.sheet import contact_sheet
@@ -30,8 +30,9 @@ from tests.lab.webui_screens import SCREENS, open_app
 app = typer.Typer(no_args_is_help=True, add_completion=False, pretty_exceptions_enable=False)
 BUILT = lab.ROOT / "dist"
 SHOTS = lab.ROOT / "tests" / "shots"
-# Themes are tested on a system set to the other mode, where anything they miss stands out.
+# Desktop themes are tested on a system in the other mode, where anything they miss stands out.
 OPPOSITE = {"dark": "light", "light": "dark"}
+type Run = tuple[str, list[Path]]  # a version, and its pictures
 AT_ONCE = 2  # clients running side by side; more only makes each of them slower
 
 
@@ -102,6 +103,7 @@ def web(
     theme: str,
     line: Annotated[list[str] | None, typer.Option(help="Default: every line")] = None,
     screen: Annotated[list[str] | None, typer.Option(help="Default: every screen")] = None,
+    mode: Annotated[list[Mode] | None, typer.Option(help="Default: both")] = None,
 ) -> None:
     """Build a theme's WebUI, open its screens, and report everything that is wrong."""
     if unknown := set(screen or ()) - SCREENS.keys():
@@ -111,15 +113,15 @@ def web(
 
     def check(line: str) -> tuple[str, dict[str, list[str]]]:
         built = webui.build(worn, line, BUILT / "webui" / theme / line)
-        out = SHOTS / "web" / theme / line
-        drawings = [p.read_text(encoding="utf-8") for p in built.glob("public/cutie/*.svg")]
-        chosen = colours_of(worn, "".join([webui.stylesheet(worn, line), *drawings]))
+        targets = [_target(worn, each, line, built) for each in mode or MODES]
+        problems = {}
         with lab.web_client(line, built) as url:
-            target = Walk(url, line, out, OPPOSITE[worn.mode], chosen)
-            problems = walk(target, screen or ())
+            for target in targets:
+                problems |= _named(target, walk(replace(target, url=url), screen or ()))
         if not screen:
             with lab.web_client(line, built, login=True) as url:
-                problems |= login(replace(target, url=url))
+                for target in targets:
+                    problems |= _named(target, login(replace(target, url=url)))
         return line, problems
 
     failed = False
@@ -132,53 +134,78 @@ def web(
         raise typer.Exit(1)
 
 
+def _target(theme: Theme, mode: Mode, line: str, built: Path) -> Walk:
+    other = f"scene-{'dark' if mode == 'light' else 'light'}.svg"
+    drawings = [p for p in built.glob("public/cutie/*.svg") if p.name != other]
+    painted = "".join(p.read_text(encoding="utf-8") for p in drawings)
+    chosen = colours_of(theme, mode, webui.stylesheet(theme, line) + painted)
+    return Walk("", line, SHOTS / "web" / theme.slug / line / mode, mode, chosen)
+
+
+def _named(target: Walk, problems: dict[str, list[str]]) -> dict[str, list[str]]:
+    return {f"{target.scheme} {name}": found for name, found in problems.items()}
+
+
 @app.command()
 def desktop(
     theme: str,
     version: Annotated[list[str] | None, typer.Option(help="Default: every version")] = None,
+    mode: Annotated[list[Mode] | None, typer.Option(help="Default: both")] = None,
 ) -> None:
     """Photograph every window of the desktop app in a theme, and report foreign colours."""
     lab.need_swarm()
     worn = load(theme)
-    built = desktop_theme.build(worn, BUILT)
+    failed = False
+    for each in mode or MODES:
+        built = desktop_theme.build(worn, each, BUILT)
 
-    def photograph(version: str) -> tuple[str, list[Path]]:
-        out = SHOTS / "desktop" / theme / version
-        return version, desktop_app.photograph(version, out, built, scheme=OPPOSITE[worn.mode])
+        def photograph(version: str, built: Path = built, each: Mode = each) -> Run:
+            out = SHOTS / "desktop" / theme / version / each
+            return version, desktop_app.photograph(version, out, built, scheme=OPPOSITE[each])
 
-    with ThreadPoolExecutor(AT_ONCE) as pool:
-        _judge(worn, pool.map(photograph, version or desktop_app.VERSIONS))
+        with ThreadPoolExecutor(AT_ONCE) as pool:
+            failed |= _judge(worn, each, pool.map(photograph, version or desktop_app.VERSIONS))
+    if failed:
+        raise typer.Exit(1)
 
 
 @app.command()
 def native(
     theme: str,
     line: Annotated[list[str] | None, typer.Option(help="Default: the newest line")] = None,
+    mode: Annotated[list[Mode] | None, typer.Option(help="Default: both")] = None,
 ) -> None:
     """Draw qBittorrent's dialogs in this system's own style, and report foreign colours."""
     from tests.lab import native as native_style  # Qt, which only this command needs
 
     worn = load(theme)
-    bundle = desktop_theme.build(worn, BUILT)
+    failed = False
+    for each in mode or MODES:
+        bundle = desktop_theme.build(worn, each, BUILT)
+        runs = [
+            (
+                name,
+                native_style.photograph(
+                    bundle, name, SHOTS / "native" / theme / name / each, OPPOSITE[each]
+                ),
+            )
+            for name in line or [LATEST]
+        ]
+        failed |= _judge(worn, each, runs)
+    if failed:
+        raise typer.Exit(1)
 
-    def photograph(line: str) -> tuple[str, list[Path]]:
-        out = SHOTS / "native" / theme / line
-        return line, native_style.photograph(bundle, line, out, OPPOSITE[worn.mode])
 
-    _judge(worn, map(photograph, line or [LATEST]))
-
-
-def _judge(theme: Theme, runs: Iterable[tuple[str, list[Path]]]) -> None:
-    """Report the pictures of the desktop app that show a colour the theme never chose."""
-    chosen = colours_of(theme, desktop_theme.files(theme)["stylesheet.qss"])
+def _judge(theme: Theme, mode: Mode, runs: Iterable[Run]) -> bool:
+    """Whether a picture of the desktop app shows a colour the theme never chose. Says which."""
+    chosen = colours_of(theme, mode, desktop_theme.files(theme, mode)["stylesheet.qss"])
     failed = False
     for name, pictures in runs:
         problems = {p.stem: found for p in pictures if (found := stray(p, chosen))}
-        typer.echo(f"{theme.slug} on {name}: {len(pictures)} pictures")
+        typer.echo(f"{theme.slug} {mode} on {name}: {len(pictures)} pictures")
         _report(problems)
         failed |= bool(problems)
-    if failed:
-        raise typer.Exit(1)
+    return failed
 
 
 def _report(problems: dict[str, list[str]]) -> None:
@@ -188,7 +215,7 @@ def _report(problems: dict[str, list[str]]) -> None:
 
 @app.command()
 def gallery(theme: list[str] = typer.Argument(None)) -> None:  # noqa: B008
-    """Photograph the main window of every theme, and put them on one sheet."""
+    """Photograph the main window of every theme in both modes, and put them on one sheet."""
     lab.need_swarm()
     out = SHOTS / "gallery"
     out.mkdir(parents=True, exist_ok=True)
@@ -198,13 +225,16 @@ def gallery(theme: list[str] = typer.Argument(None)) -> None:  # noqa: B008
         for slug in theme or slugs():
             built = webui.build(load(slug), LATEST, BUILT / "webui" / slug / LATEST)
             with lab.web_client(LATEST, built) as url:
-                page = browser.new_page(
-                    viewport={"width": 1360, "height": 820}, device_scale_factor=2
-                )
-                open_app(page, url)
-                shots.append(Path(out / f"{slug}.png"))
-                page.screenshot(path=shots[-1])
-                page.close()
+                for mode in MODES:
+                    page = browser.new_page(
+                        viewport={"width": 1360, "height": 820},
+                        device_scale_factor=2,
+                        color_scheme=mode,
+                    )
+                    open_app(page, url)
+                    shots.append(out / f"{slug}-{mode}.png")
+                    page.screenshot(path=shots[-1])
+                    page.close()
     typer.echo(contact_sheet(shots, out / "all.png", columns=2, width=1200))
 
 
