@@ -1,0 +1,41 @@
+/* The black canvas continues through the inspector. */
+fieldset, fieldset.settings {
+    background-color: transparent;
+    border-color: transparent;
+    border-top-color: var(--line);
+    border-radius: 0;
+}
+
+fieldset legend, fieldset.settings legend, .generalLabel {
+    color: var(--muted);
+}
+
+.dynamicTable th {
+    border-right-color: transparent;
+}
+
+.dynamicTable th:hover {
+    background-color: var(--hover);
+}
+
+.tab-menu li.selected a {
+    background-color: var(--select);
+    border-color: var(--select);
+    color: var(--on-select);
+}
+
+.progressbar_wrapper, progress-bar {
+    border-radius: 2px;
+}
+
+body:has(#loginform) #main {
+    background-color: var(--base);
+    border-color: {{ c.line | mix(c.outline, 0.25) }};
+    box-shadow: 0 12px 48px {{ c.base.dark | alpha(0.10) }};
+}
+
+/* Give floating dialogs a surface of their own over the black table. */
+.mocha {
+    --window: var(--soft);
+    border-color: var(--outline);
+}
