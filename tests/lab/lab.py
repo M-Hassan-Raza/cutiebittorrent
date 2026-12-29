@@ -17,8 +17,8 @@ from tests.lab import fixtures
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "tests" / "shots" / "fixtures"
-NETWORK = "cutie-lab"
 PREFIX = "cutie-lab-"  # on every container, so the lab never touches anyone else's
+NETWORK = f"{PREFIX}network"
 NOX = "qbittorrentofficial/qbittorrent-nox"
 NOX_VERSIONS = {"5.0": "5.0.5-1", "5.1": "5.1.4-2", "5.2": "5.2.4-1", "5.3": "5.3.2-1"}
 
@@ -69,7 +69,8 @@ def until(ready: Callable[[], object], what: str, seconds: float = 60) -> None:
 
 def start(name: str, *args: str) -> None:
     """Run a container of the lab. Its name marks it as ours, for when `down` removes it."""
-    docker("run", "-d", "--name", f"{PREFIX}{name}", "--network", NETWORK, *args)
+    network = ("--network", NETWORK, "--network-alias", name)
+    docker("run", "-d", "--name", f"{PREFIX}{name}", *network, *args)
 
 
 def remove(name: str) -> None:
@@ -146,8 +147,6 @@ def start_swarm() -> None:
     for name in ("feeds", "seeder"):
         remove(name)
     start(
-        "feeds",
-        "--network-alias",
         "feeds",
         "-v",
         f"{FIXTURES}:/www:ro",
