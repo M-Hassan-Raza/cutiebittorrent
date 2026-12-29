@@ -1,0 +1,172 @@
+/* Reliquary: iron plates, double rules of brass, and headings cut in small capitals. */
+
+{% set brass = c.outline | mix(c.accent, 0.35) %}
+:root {
+    --shine: var(--on-select);
+    --shade: var(--base);
+    --weave:
+        repeating-linear-gradient(45deg, {{ c.accent | alpha(0.027) }} 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(-45deg, {{ c.base | alpha(0.141) }} 0 1px, transparent 1px 4px);
+    --vellum: repeating-linear-gradient(93deg, transparent 0 5px, {{ c.outline | alpha(0.055) }} 5px 6px);
+    --brass: {{ brass | mix(c.window, 0.35) }};
+    --double-rule:
+        inset 0 -1px 0 var(--brass),
+        inset 0 -3px 0 var(--window),
+        inset 0 -4px 0 {{ brass | mix(c.window, 0.65) }};
+}
+
+/* The heading face draws its small letters as capitals, so they must stay small letters. */
+.filterTitle,
+.tab-menu,
+.dynamicTable th,
+fieldset legend {
+    letter-spacing: 0.06em;
+    text-transform: none;
+}
+
+.filterTitle,
+.dynamicTable th {
+    font-size: 13px;
+    line-height: 17px;
+}
+
+/* The settings have eight tabs in a row, with no room for wide ones. */
+.tab-menu {
+    letter-spacing: 0.03em;
+}
+
+.dynamicTable th,
+.mochaTitlebar {
+    box-shadow: var(--double-rule);
+}
+
+/* Daylight on vellum. The header rules and castings keep their brass edges. */
+:root:not(.dark):not(:has(#loginform)) {
+    --brass: {{ c.outline | mix(c.window, 0.22) }};
+    --weave: var(--vellum);
+    --shine: var(--base);
+    --shade: var(--accent-hover);
+}
+
+:root:not(.dark) .tab-menu li.selected a {
+    background: linear-gradient({{ c.select | mix(c.base, 0.56) }}, var(--select));
+    box-shadow: inset 0 -2px var(--accent);
+}
+
+/* Plates with worked corners. Browsers that cannot cut them keep the small round ones. */
+@supports (corner-shape: bevel) {
+    :is(fieldset, fieldset.settings):not(fieldset *),
+    body:has(#loginform) #main {
+        border-radius: 9px;
+        corner-shape: scoop;
+    }
+
+    :is(input[type="button"], input[type="submit"], button:not(.categoryToggle)),
+    ul.filterList :is(a, span.link) {
+        border-radius: 5px;
+        corner-shape: bevel;
+    }
+}
+
+:is(fieldset, fieldset.settings):not(fieldset *) {
+    border-color: {{ brass | mix(c.window, 0.6) }};
+}
+
+/* Bars are cast: a lit upper edge and a shaded lower one. */
+{{ ".progressbar_wrapper" if line in ("5.0", "5.1") else "progress-bar" }} {
+    --bar-fill: linear-gradient(
+        color-mix(in srgb, var(--bar, var(--progress)), var(--shine) 26%) 0 1px,
+        var(--bar, var(--progress)) 1px calc(100% - 2px),
+        color-mix(in srgb, var(--bar, var(--progress)), var(--shade) 32%) calc(100% - 2px)
+    );
+}
+
+/* Gild the fixed surfaces only. The table can repaint a row in a single colour. */
+.filterTitle,
+:is(fieldset, fieldset.settings) legend {
+    color: var(--accent);
+}
+
+.tab-menu li.selected a {
+    background: linear-gradient(var(--select), {{ c.select | mix(c.window, 0.4) }});
+    color: var(--on-select);
+}
+
+.mochaTitlebar,
+#mochaToolbar,
+#desktopFooterWrapper {
+    background-image: var(--weave), linear-gradient(var(--raised), var(--window));
+}
+
+#mochaToolbar,
+#desktopFooterWrapper {
+    box-shadow: inset 0 1px var(--brass);
+}
+
+ul.filterList li.selectedFilter > :is(a, span.link) {
+    background-image: linear-gradient(110deg, transparent 42%, {{ c.select | mix(c.base, 0.36) }});
+    box-shadow: inset 0 0 0 1px var(--brass);
+}
+
+body:has(#loginform) #main {
+    background-color: {{ c.window | alpha(0.969) }};
+    background-image: var(--weave), radial-gradient(ellipse at top, {{ c.select | alpha(0.502) }}, transparent 62%);
+    outline: 1px solid var(--brass);
+    outline-offset: -6px;
+    border-color: var(--accent);
+}
+
+#main #loginButton:not(:disabled, :active) {
+    background-image: linear-gradient({{ c.accent_hover | alpha(0.678) }}, transparent 58%, {{ c.on_accent | alpha(0.141) }});
+    border-top-color: var(--on-select);
+    border-bottom-color: var(--outline);
+}
+
+#main #logo img {
+    filter: grayscale(1) sepia(1);
+}
+
+#main h1 {
+    color: var(--on-select);
+    letter-spacing: 0.05em;
+}
+
+#main #loginButton {
+    font-family: var(--font-heading);
+    letter-spacing: 0.06em;
+}
+
+@media (prefers-color-scheme: light) {
+    body:has(#loginform) #main {
+        background-image: var(--vellum), linear-gradient(var(--base), transparent);
+        outline-color: {{ c.outline | mix(c.window, 0.42) }};
+    }
+
+    #main #loginButton:not(:disabled, :active) {
+        background-image: linear-gradient(transparent, {{ c.accent_hover | alpha(0.57) }});
+        border-top-color: {{ c.accent | mix(c.base, 0.4) }};
+        border-bottom-color: var(--accent-hover);
+    }
+}
+
+/* Put one whole window over the form on a tall screen. */
+@media (max-aspect-ratio: 1) {
+    body:has(#loginform) {
+        background-position: min(0px, 50vw - 36dvh) bottom;
+        box-sizing: border-box;
+        padding-block-start: clamp(0px, 100dvh - 440px, 47dvh);
+    }
+}
+
+@media (min-aspect-ratio: 5/3) {
+    body:has(#loginform) {
+        background-position: center 81%;
+    }
+}
+
+/* Alegreya has a low x-height. Keep the same 18px line in the transfer table. */
+:root:not(.compact) #transferList .dynamicTable td,
+ul.filterList :is(a, span.link) {
+    font-size: 14px;
+    line-height: 18px;
+}

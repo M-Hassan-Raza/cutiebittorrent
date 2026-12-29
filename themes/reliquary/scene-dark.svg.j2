@@ -1,0 +1,201 @@
+{# The vigil. Two furnaces behind stained glass. A bay is drawn with its rose at
+   the origin. The paving, reflected light and the approaching procession are separate. #}
+{% set iron = c.base %}
+{% set red = c.select %}
+{% set brass = c.outline %}
+{% set gilt = c.accent %}
+{% set light = c.on_select %}
+{% set fire = c.warning %}
+{% set copper = red | mix(fire, 0.53) %}
+{% set blue = c.seeding | mix(iron, 0.56) %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMax slice">
+<defs>
+  <radialGradient id="bloom">
+    <stop stop-color="{{ light }}" stop-opacity=".9"/>
+    <stop offset=".2" stop-color="{{ fire }}" stop-opacity=".68"/>
+    <stop offset=".54" stop-color="{{ fire }}" stop-opacity=".27"/>
+    <stop offset="1" stop-color="{{ c.error }}" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glass">
+    <stop stop-color="{{ light }}"/><stop offset=".32" stop-color="{{ gilt }}"/>
+    <stop offset=".7" stop-color="{{ fire }}"/><stop offset="1" stop-color="{{ red }}"/>
+  </radialGradient>
+  <linearGradient id="vault" x2="0" y2="1">
+    <stop stop-color="{{ iron }}"/><stop offset=".74" stop-color="{{ blue }}"/><stop offset="1" stop-color="{{ copper }}"/>
+  </linearGradient>
+  <linearGradient id="strip" x2="0" y2="1">
+    <stop stop-color="{{ red }}"/><stop offset=".34" stop-color="{{ c.error }}"/>
+    <stop offset=".68" stop-color="{{ gilt }}"/><stop offset="1" stop-color="{{ light }}"/>
+  </linearGradient>
+  <linearGradient id="silk">
+    <stop stop-color="{{ iron }}"/><stop offset=".32" stop-color="{{ red }}"/>
+    <stop offset=".74" stop-color="{{ red | mix(iron, 0.52) }}"/><stop offset="1" stop-color="{{ red }}"/>
+  </linearGradient>
+  <linearGradient id="shaft" x2="0" y2="1">
+    <stop stop-color="{{ light }}" stop-opacity=".36"/><stop offset="1" stop-color="{{ fire }}" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="marble" x2="0" y2="1">
+    <stop stop-color="{{ copper }}"/><stop offset=".28" stop-color="{{ c.line }}"/><stop offset="1" stop-color="{{ iron }}"/>
+  </linearGradient>
+{% include "themes/reliquary/glass.svg.j2" %}
+  <g id="pillar">
+    <path fill="{{ iron }}" d="M-40-640H40V0H-40Z"/>
+    <path d="M-29-640V0M29-640V0M-15-620V0M15-620V0" stroke="{{ c.line }}" stroke-width="8"/>
+    <path d="M-5-660V0M25-620V0" stroke="{{ brass }}" stroke-width="1.5"/>
+    <path d="M-47-536H47L29-502H-29ZM-47-12L-27-92H27L47-12ZM-51-14H51V4H-51Z" fill="{{ c.line }}" stroke="{{ brass }}" stroke-width="2"/>
+    <path fill="{{ iron }}" d="M-15-81H15L23-16H-23ZM-32-529H32L25-515H-25Z"/>
+    <path stroke="{{ gilt }}" stroke-dasharray="2 5" stroke-width="5" d="M-44-7H44M-30-509H30"/>
+  </g>
+  <g id="crown" stroke="{{ brass }}" fill="{{ iron }}">
+    <path d="M-126-148Q-98-212 0-273Q98-212 126-148L66-184 0-250-66-184Z"/>
+    <path d="M-104-174L-62-209-58-178ZM104-174L62-209 58-178Z" fill="{{ red }}"/>
+    <circle cy="-213" r="28" stroke-width="7" stroke-dasharray="3 3"/>
+    <circle cy="-213" r="21" stroke-width="3"/>
+    <path d="M0-240L7-220 20-213 7-207 0-187-7-207-20-213-7-220Z" fill="{{ fire }}"/>
+  </g>
+  <g id="bay">
+    <path d="M-236 419V-92Q-220-245 0-347Q220-245 236-92V419Z" fill="{{ c.window }}" stroke="{{ iron }}" stroke-width="33"/>
+    <path d="M-211 420V-63Q-194-242 0-311Q194-242 211-63V420Z" fill="url(#vault)" stroke="{{ brass }}" stroke-width="3"/>
+    <path d="M-192 407V-55Q-182-202 0-293Q182-202 192-55V407Z" fill="{{ iron }}" stroke="{{ c.line }}" stroke-width="12"/>
+    <use href="#lance" transform="translate(-149 392)scale(1 1.38)"/>
+    <use href="#lance" transform="translate(149 392)scale(1 1.38)"/>
+    <use href="#lance" transform="translate(-88 392)scale(1 1.12)"/>
+    <use href="#lance" transform="translate(88 392)scale(1 1.12)"/>
+    <use href="#lance" x="-29" y="392"/>
+    <use href="#lance" x="29" y="392"/>
+    <use href="#crown"/>
+    <path stroke="{{ brass }}" stroke-width="3" d="M-208 395H208M-222 407H222M-192 415H192"/>
+    <use href="#pillar" x="-226" y="418"/>
+    <use href="#pillar" transform="translate(226 418)scale(-1 1)"/>
+    <ellipse cy="353" rx="344" ry="196" fill="url(#bloom)" opacity=".6"/>
+  </g>
+  <g id="standard">
+    <path d="M-60-405H60V82L47 60 34 99 30 80 0 147-40 72-47 121-50 61-60 75Z" fill="url(#silk)"/>
+    <path d="M-49-400V31L0 120 49 31V-400M-43-371V25L0 101 43 25V-371" fill="none" stroke="{{ brass }}" stroke-width="2"/>
+    <circle cy="-85" r="34" fill="none" stroke="{{ gilt }}" stroke-width="4" stroke-dasharray="2 4"/>
+    <path fill="{{ gilt }}" d="M0-181L8-94 32-85 7-76 0 65-7-76-32-85-8-94ZM-32-62L-15-47-9 0-20-36ZM32-62L15-47 9 0 20-36Z"/>
+  </g>
+  <g id="lantern">
+    <path fill="none" stroke="{{ iron }}" stroke-width="6" d="M0-680V-122L-32 0M0-122L32 0"/>
+    <path stroke="{{ brass }}" stroke-dasharray="3 6" stroke-width="4" d="M0-680V-122"/>
+    <circle cy="-32" r="131" fill="url(#bloom)"/>
+    <path d="M0-98L11-54 26-38V0H-26V-38L-11-54Z" fill="url(#strip)"/>
+    <path d="M-40 0H40L32 13 8 23 0 59-8 23-32 13ZM-16 0V-36L0-70 16-36V0H9V-29L0-45-9-29V0Z" stroke="{{ brass }}" stroke-width="2" fill="{{ iron }}"/>
+  </g>
+  <g id="wax">
+    <path d="M0 1v-6" stroke="{{ iron }}" stroke-width="1.5"/>
+    <circle cy="-12" r="49" fill="url(#bloom)" opacity=".83"/>
+    <path fill="{{ light }}" d="M0-26Q10-5 0-2Q-10-3 0-26Z"/>
+    <path fill="url(#marble)" d="M-6 0H6V100H-6Z"/>
+    <path fill="{{ gilt }}" d="M-6 0H6V6L4 29 2 6-1 12-3 4-6 8Z"/>
+  </g>
+  <g id="votives">
+    <use href="#wax" x="-56" y="-64"/><use href="#wax" x="-40" y="-85"/>
+    <use href="#wax" x="-18" y="-51"/><use href="#wax" y="-95"/>
+    <use href="#wax" x="20" y="-69"/><use href="#wax" x="36" y="-51"/><use href="#wax" x="56" y="-76"/>
+    <path d="M-78 0H78L62 27H-62Z" fill="{{ iron }}" stroke="{{ brass }}" stroke-width="2"/>
+    <path d="M-64 13H64" stroke="{{ gilt }}" stroke-width="6" stroke-dasharray="3 8"/>
+    <path d="M-63 26H63V101H-63Z" fill="{{ iron }}"/>
+  </g>
+  <linearGradient id="edge" x2="0" y2="1">
+    <stop stop-color="{{ gilt }}"/><stop offset=".39" stop-color="{{ copper }}"/>
+    <stop offset=".76" stop-color="{{ light }}"/><stop offset="1" stop-color="{{ fire }}"/>
+  </linearGradient>
+  <linearGradient id="shade" x2="0" y2="1">
+    <stop stop-color="{{ iron }}"/><stop offset="1" stop-color="{{ iron }}" stop-opacity="0"/>
+  </linearGradient>
+  {# One edge faces the votives. Mirror across the aisle, including the cast shadow. #}
+  <g id="pilgrim">
+    <path d="M-37-2L99 185H185L33-4Z" fill="url(#shade)" opacity=".74"/>
+    <path d="M-39 0L-25-35-23-75-32-82-24-118-12-125Q-17-143 0-160Q17-142 12-125L27-116 32-80 22-75 31-20 42 0 18-4 8 1-6-2-12-7-21-1Z" fill="{{ iron }}"/>
+    <path fill="{{ copper }}" d="M-39 0L-25-35-23-75-32-82-24-118-12-125Q-17-143 0-160L7-151 0-155Q-15-137-9-123L-20-115-27-82-18-74-21-34-29-11-18-16Z"/>
+    <path d="M-37-3L-24-36-23-74-32-82-24-117-12-125Q-15-142 0-159" fill="none" stroke="url(#edge)" stroke-width="2"/>
+    <path d="M-10-129Q-12-141 0-155L-3-135 10-120-16-97ZM-22-106L0-88 23-106 7-69 17-4 0-29-20-3-8-68Z" fill="url(#silk)"/>
+    <path d="M-26-114L0-92 27-114M0-91V-14M-20-68L-25-17M-15-40L-19-20" stroke="{{ brass }}" stroke-width="2" fill="none"/>
+  </g>
+  <radialGradient id="falloff" r=".69">
+    <stop offset=".28" stop-color="{{ iron }}" stop-opacity="0"/>
+    <stop offset="1" stop-color="{{ iron }}" stop-opacity=".81"/>
+  </radialGradient>
+  <g id="chain" fill="none">
+    <path d="M-92-40Q-8 148 274-18" stroke="{{ iron }}" stroke-width="10"/>
+
+    <path d="M-92-40Q-8 148 274-18" stroke="{{ brass }}" stroke-dasharray="4 6" stroke-width="5"/>
+  </g>
+  <g id="shrine" fill="{{ iron }}" stroke="{{ brass }}" stroke-width="2">
+    <path d="M-127 0L-111-21H-86V-61H-93V-76H93V-61H86V-21H111L127 0Z"/>
+    <path d="M-84-77L-59-108H59L84-77ZM-124-8H124M-109-19H109M-90-66H90"/>
+    <path d="M-76-56H76V-29H-76Z" stroke-width="4" stroke-dasharray="2 5"/>
+    <path d="M-71-42H71" stroke="{{ gilt }}" stroke-width="9" stroke-dasharray="2 10"/>
+    <path d="M-53-85L-42-101H42L53-85Z" fill="{{ red }}"/>
+    <circle cy="-69" r="29" stroke-width="6" stroke-dasharray="4 3"/>
+    <circle cy="-69" r="21" stroke="{{ gilt }}"/>
+    <path d="M0-95L6-76 18-69 6-62 0-35-6-62-18-69-6-76Z" fill="{{ light }}"/>
+    <path d="M-102-96V-51H-85M102-96V-51H85M-86-102V-61M86-102V-61" stroke-width="6"/>
+    <path d="M-104-96L-101-111-99-96M100-96L101-111 105-96M-89-103L-86-120-83-103M83-103L85-120 89-103" fill="{{ light }}"/>
+    <ellipse cy="-88" rx="193" ry="99" fill="url(#bloom)" opacity=".44" stroke="none"/>
+  </g>
+  <path id="ash" d="M4 14h3m25 23h2m52 101h4m30-111h3m63 44h3m-99 35h2m-50 44h2m151-29h3M8 95h4m146 77h1M132 88h2m-61-33h1" stroke="{{ light }}" stroke-linecap="round" stroke-width="2"/>
+</defs>
+<path d="M0 0H1600V760H0Z" fill="url(#vault)"/>
+<path d="M500 457V-100H1100V457M608 445V330Q623 185 800 56Q977 185 992 330V445" fill="{{ iron }}" stroke="{{ c.line }}" stroke-width="12"/>
+<use href="#rose" transform="translate(800 249)scale(.72)"/>
+<circle cx="800" cy="249" r="224" fill="url(#bloom)" opacity=".56"/>
+<path fill="url(#marble)" d="M0 661H1600V960H0Z"/>
+<g stroke="{{ iron }}" opacity=".8" stroke-width="3">
+  <path d="M800 600L-630 960M800 600L-60 960M800 600L260 960M800 600L531 960M800 600L1069 960M800 600L1340 960M800 600L1660 960M800 600L2230 960M0 678H1600M0 709H1600M0 756H1600M0 831H1600M0 947H1600"/>
+</g>
+{% for t in ["", "translate(1600)scale(-1 1)"] %}
+<g{% if t %} transform="{{ t }}"{% endif %}>
+  <g transform="translate(700 492)scale(.403)">
+    <use href="#bay"/>
+    <use href="#{{ 'wheel' if loop.first else 'rose' }}"/>
+  </g>
+  <path fill="{{ iron }}" opacity=".45" d="M600 0H800V660H600Z"/>
+  <g transform="translate(346 302)">
+    <use href="#bay"/>
+    <use href="#{{ 'rose' if loop.first else 'wheel' }}"/>
+  </g>
+  <use href="#standard" transform="translate(111 314)"/>
+  <use href="#standard" transform="translate(578 237)scale(.71)"/>
+  <ellipse cx="346" cy="753" rx="272" ry="58" fill="url(#bloom)" opacity=".56"/>
+  <path stroke="{{ brass }}" opacity=".39" stroke-dasharray="12 2 3 4 7" d="M181 746H515M103 785H467M256 821H443M157 871H390M106 884H368"/>
+  <path d="M174 721h46l-9 239h-49ZM235 721h44v201h-52ZM294 721h46v239h-50ZM353 721h46l5 228h-51ZM412 721h46l9 199h-49ZM472 721h45l13 239h-48Z" fill="url(#shaft)"/>
+  <use href="#chain" transform="translate(89 -12)rotate(-15)"/>
+  <use href="#chain" transform="translate(520 39)rotate(-4)"/>
+  <use href="#lantern" transform="translate(554 {{ 475 if loop.first else 401 }})scale(.76)"/>
+  <use href="#lantern" transform="translate(68 {{ 552 if loop.first else 514 }})scale(1.27)"/>
+
+</g>
+{% endfor %}
+<path d="M627 678H973L1270 960H330Z" fill="url(#silk)" opacity=".72"/>
+<path d="M649 678L404 960M657 678L433 960M943 678L1167 960M951 678L1196 960" stroke="{{ brass }}" stroke-width="3" fill="none"/>
+<path d="M738 745H862L931 960H669Z" fill="url(#shaft)" opacity=".38"/>
+<path d="M465 892H1135M500 851H1100M517 830H1083M563 772H1037M581 748H1019" stroke="{{ red }}" stroke-width="4" opacity=".7"/>
+<use href="#shrine" transform="translate(800 829)scale(.96)"/>
+<path d="M672 831H928L1018 960H581Z" fill="{{ iron }}" opacity=".47"/>
+<path d="M0 0H1600V960H0Z" fill="url(#falloff)"/>
+<circle cx="346" cy="302" r="245" fill="url(#bloom)" opacity=".65"/>
+<circle cx="1254" cy="302" r="191" fill="url(#bloom)" opacity=".39"/>
+{% for x,y,size in [(612,759,0.46),(991,753,0.48),(514,799,0.68),(1098,819,0.8),(395,869,1.19),(1244,895,1.35)] %}
+<use href="#pilgrim" transform="translate({{ x }} {{ y }})scale({{ -size if x > 800 else size }} {{ size }})"/>
+{% endfor %}
+<path d="M1217 752L1186 778H1162V794L1198 802 1230 782Z" fill="{{ iron }}" stroke="{{ brass }}" stroke-width="2"/>
+<path d="M1163 895L1111 960H1123L1173 895Z" fill="url(#shade)"/>
+<path d="M1168 897V561" stroke="{{ iron }}" stroke-width="10"/>
+<path d="M1155 881H1181M1157 863H1179M1160 773H1176M1150 621H1186M1156 631H1180" stroke="{{ brass }}" stroke-width="5"/>
+<g transform="translate(1168 566)">
+  <circle r="40" stroke="{{ iron }}" stroke-width="11" stroke-dasharray="6 4" fill="{{ iron }}"/>
+  <circle r="34" stroke="{{ gilt }}" stroke-width="2" fill="url(#glass)"/>
+  <path d="M0-81L8-11 48 0 8 11 0 84-8 11-48 0-8-11Z" fill="{{ iron }}" stroke="{{ brass }}" stroke-width="2"/>
+  <circle r="4" fill="{{ light }}"/>
+</g>
+<use href="#votives" transform="translate(224 829)scale(.86)"/>
+<use href="#votives" transform="translate(100 902)scale(1.6)"/>
+<use href="#votives" transform="translate(271 936)scale(1.15)"/>
+<use href="#votives" transform="translate(1491 928)scale(1.85)"/>
+<use href="#votives" transform="translate(1353 951)scale(.83)"/>
+<use href="#ash" transform="translate(55 105)scale(.8)" opacity=".28"/>
+<use href="#ash" transform="translate(348 359)scale(1.8 .88)" opacity=".41"/>
+<use href="#ash" transform="translate(1067 134)scale(1.2)" opacity=".44"/>
+</svg>

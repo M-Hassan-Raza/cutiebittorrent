@@ -1,0 +1,49 @@
+  {# Leadwork in the shape of an escapement, and a halo of pierced brass. #}
+  <g id="petal" stroke-width="3">
+    <path fill="{{ red }}" d="M-10-42Q-44-113 0-145Q44-113 10-42L0-33Z"/>
+    <path fill="{{ fire }}" d="M0-137Q-28-105 0-73Q28-105 0-137"/>
+    <path fill="{{ light }}" d="M0-129L9-107 0-84-9-107ZM0-78L9-59 0-41-9-59Z"/>
+    <path fill="none" d="M-9-111H9M0-135V-84M-38-144L-11-43M-26-99L-9-77M27-99L9-77"/>
+    <circle cx="-32" cy="-119" r="8" fill="{{ c.accent2 }}"/>
+    <path fill="{{ gilt }}" d="M-5-155V-172L0-181 5-172V-155Z"/>
+  </g>
+  <g id="rim">
+    <circle r="175" stroke="{{ brass }}" stroke-width="2" fill="{{ iron }}"/>
+    <circle r="165" stroke="{{ brass }}" stroke-dasharray="2 7" stroke-width="8"/>
+    <circle r="151" fill="url(#glass)" stroke="{{ gilt }}" stroke-width="3"/>
+  </g>
+  <g id="hub">
+    <circle r="41" fill="{{ red }}" stroke-width="6"/>
+    <circle r="32" fill="{{ iron }}" stroke="{{ gilt }}" stroke-dasharray="2 3" stroke-width="5"/>
+    <path d="M0-31L8-8 23 0 8 8 0 31-8 8-23 0-8-8Z" fill="{{ light }}"/>
+  </g>
+  <g id="rose" stroke="{{ iron }}">
+    <use href="#rim"/>
+{% for angle in range(0,360,30) %}
+    <use href="#petal" transform="rotate({{ angle }})"/>
+{% endfor %}
+    <use href="#hub"/>
+  </g>
+  {# Eight spears of pale glass in blue enamel. The opposite window has twelve petals. #}
+  <g id="spear" stroke-width="4">
+    <path fill="{{ blue }}" d="M0-167L34-81 0-20-34-81Z"/>
+    <path fill="{{ c.accent2 }}" d="M0-146L17-86 0-47-17-86Z"/>
+    <path fill="{{ light }}" d="M0-121L9-86 0-64-9-86Z"/>
+    <path d="M0-146V-30M-57-139L-21-51"/>
+    <circle cx="-47" cy="-113" r="15" fill="{{ red }}"/>
+    <circle cx="-47" cy="-113" r="7" fill="{{ gilt }}"/>
+  </g>
+  <g id="wheel" stroke="{{ iron }}">
+    <use href="#rim"/>
+{% for angle in range(0,360,45) %}
+    <use href="#spear" transform="rotate({{ angle }})"/>
+{% endfor %}
+    <use href="#hub"/>
+  </g>
+  <g id="lance" stroke="{{ iron }}">
+    <path fill="url(#strip)" d="M-22 0V-147Q-22-178 0-197Q22-178 22-147V0Z"/>
+    <path fill="{{ red }}" stroke-width="3" d="M0-187L11-150 0-125-11-150ZM0-94L17-57 0-13-17-57Z"/>
+    <path stroke-width="4" fill="none" d="M0-193V0M-24-118H24M-24-101H24M-24-56H24M-24-12H24"/>
+    <circle cy="-110" r="6" fill="{{ light }}"/>
+    <path stroke="{{ brass }}" stroke-width="2" d="M-26 0V-149Q-26-180 0-204Q26-180 26-149V0" fill="none"/>
+  </g>
