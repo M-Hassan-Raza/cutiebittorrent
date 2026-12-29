@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from playwright.sync_api import Locator, Page, expect
+from playwright.sync_api import Locator, Page, Route, expect
 
 from tests.lab import fixtures
 
@@ -69,14 +69,16 @@ def _dialog(selector: str, settle: int = SETTLE) -> Callable[[Page], None]:
     """What a menu entry or button opens."""
 
     def show(page: Page) -> None:
+        already = page.locator(".mocha:visible").count()
         _click(selector, settle)(page)
-        _wait_for_dialog(page)
+        _wait_for_dialog(page, already)
 
     return show
 
 
-def _wait_for_dialog(page: Page) -> None:
-    page.locator(".mocha:visible").first.wait_for()
+def _wait_for_dialog(page: Page, already: int = 0) -> None:
+    """Wait for one more window than there were."""
+    page.locator(".mocha:visible").nth(already).wait_for()
     page.wait_for_timeout(SETTLE)
 
 
@@ -215,6 +217,22 @@ def _install_plugin(page: Page) -> None:
     page.wait_for_timeout(700)
 
 
+def _api_key(page: Page) -> None:
+    _settings("WebUI")(page)
+    _dialog("#webUIAPIKeyRotateButton", 700)(page)
+
+
+def _compact(page: Page) -> None:
+    """As stored on the server, but only for this page: every other screen shares the client."""
+
+    def stored(route: Route) -> None:
+        response = route.fetch()
+        route.fulfill(response=response, json=response.json() | {"qbt_display_density": "compact"})
+
+    page.route("**/api/v2/clientdata/load", stored)
+    open_app(page, page.url)
+
+
 def _blocked_ips(page: Page) -> None:
     _log(page)
     _click("#logPeerLink")(page)
@@ -285,6 +303,7 @@ SCREENS: dict[str, Screen] = {
     "menu-file": Screen(_menu("#torrentFilesTableDiv tr", before=_files_of_folder)),
     "sidebar-end": Screen(_filters),
     "details-content-folders": Screen(_files_of_folder),
+    "list-compact": Screen(_compact, since="5.2"),
     "list-empty": Screen(_no_matches),
     "list-offline": Screen(_offline),
     "dialog-add-tracker": Screen(
@@ -303,8 +322,25 @@ SCREENS: dict[str, Screen] = {
     "dialog-global-limits": Screen(_dialog("#DlInfos", 900)),
     "dialog-upload": Screen(_dialog("#uploadLink", 900), until="5.1", fits_since="5.2"),
     "dialog-add-file": Screen(_add_file, since="5.2", fits_since="5.4"),
-    "dialog-about-license": Screen(_about("License")),
-    "dialog-about-software": Screen(_about("SoftwareUsed")),
+    "dialog-auto-management": Screen(_torrent_action("autoTorrentManagement"), since="5.1"),
+    **{
+        f"dialog-about-{tab.lower()}": Screen(_about(tab))
+        for tab in ("Author", "SpecialThanks", "Translators", "License", "SoftwareUsed")
+    },
+    "menu-source": Screen(
+        _menu("#torrentWebseedsTableDiv tr", before=_details("WebSeeds")), since="5.1"
+    ),
+    "dialog-add-source": Screen(
+        _menu("#torrentWebseedsTableDiv tr", "AddWebSeeds", before=_details("WebSeeds")),
+        since="5.1",
+    ),
+    "dialog-edit-source": Screen(
+        _menu("#torrentWebseedsTableDiv tr", "EditWebSeed", before=_details("WebSeeds")),
+        since="5.1",
+    ),
+    "dialog-delete-tracker": Screen(
+        _menu("#trackerFilterList li", "deleteTracker", before=_filters), since="5.1"
+    ),
     "dialog-add-link": Screen(_dialog("#downloadLink", 900), fits_since="5.2"),
     "dialog-statistics": Screen(_dialog("#StatisticsLink", 700)),
     "dialog-about": Screen(_dialog("#aboutLink", 700)),
@@ -318,6 +354,7 @@ SCREENS: dict[str, Screen] = {
     "dialog-rename-files": Screen(_torrent_action("renameFiles")),
     "dialog-category": Screen(_menu("#categoryFilterList li:nth-child(3)", "editCategory")),
     "dialog-tag": Screen(_menu("#tagFilterList li:nth-child(3)", "createTag")),
+    "settings-api-key": Screen(_api_key, since="5.2"),
     **{f"settings-{tab.lower()}": Screen(_settings(tab)) for tab in SETTINGS},
     **{
         f"settings-{tab.lower()}-end": Screen(_scrolled_settings(tab))
@@ -328,9 +365,31 @@ SCREENS: dict[str, Screen] = {
     "rss-feed-menu": Screen(_menu("#rssFeedTableDiv tr", before=_rss)),
     "rss-article-menu": Screen(_menu("#rssArticleTableDiv tr", before=_rss)),
     "rss-new-feed": Screen(_menu("#rssFeedTableDiv tr", "newSubscription", before=_rss)),
+    "rss-new-folder": Screen(
+        _menu("#rssFeedTableDiv", "newFolder", before=_click("#rssTabLink", 900))
+    ),
+    **{
+        f"rss-{name}": Screen(_menu("#rssFeedTableDiv tr", action, before=_rss), since=since)
+        for name, action, since in (
+            ("rename-feed", "rename", "5.0"),
+            ("edit-feed", "edit", "5.1"),
+            ("delete-feed", "delete", "5.0"),
+        )
+    },
     "rss-rule-menu": Screen(_menu("#rulesTable tbody tr", before=_rss_rules)),
+    **{
+        f"rss-{name}": Screen(_menu("#rulesTable tbody tr", action, before=_rss_rules), since=since)
+        for name, action, since in (
+            ("new-rule", "addRule", "5.0"),
+            ("rename-rule", "renameRule", "5.0"),
+            ("clone-rule", "cloneRule", "5.3"),
+            ("delete-rule", "deleteRule", "5.0"),
+            ("clear-rule", "clearDownloadedEpisodes", "5.0"),
+        )
+    },
     "search": Screen(_search),
     "search-menu": Screen(_menu("#searchResultsTableDiv tbody tr", before=_search)),
+    "search-tab-menu": Screen(_menu("#searchTabs li", before=_search), since="5.1"),
     "search-plugins": Screen(_search_plugins),
     "search-plugin-menu": Screen(_menu("#searchPluginsTableDiv tbody tr", before=_search_plugins)),
     "search-plugin-install": Screen(_install_plugin),
