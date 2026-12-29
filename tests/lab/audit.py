@@ -59,15 +59,22 @@ def cut_off(page: Page) -> list[str]:
     return [f"cut off: {name}" for frame in _frames(page) for name in frame.evaluate(_CUT_OFF)]
 
 
-_OVERFLOWING = """() => [...document.querySelectorAll(".mocha iframe")]
-    .filter((frame) => frame.checkVisibility())
-    .map((frame) => [frame.title || frame.id, frame.contentDocument.scrollingElement])
-    .filter(([, form]) => form.scrollHeight > form.clientHeight)
-    .map(([name, form]) => `${name} by ${form.scrollHeight - form.clientHeight}px`)"""
+_OVERFLOWING = """() => {
+    const forms = [...document.querySelectorAll(".mocha iframe")]
+        .filter((frame) => frame.checkVisibility())
+        .map((frame) => [frame.title || frame.id, frame.contentDocument.scrollingElement])
+        .map(([name, form]) => [name, form.scrollHeight - form.clientHeight]);
+    const tabs = [...document.querySelectorAll(".mocha .tab-menu")]
+        .filter((menu) => menu.checkVisibility())
+        .map((menu) => ["the row of tabs", menu.scrollWidth - menu.clientWidth]);
+    return [...forms, ...tabs]
+        .filter(([, excess]) => excess > 0)
+        .map(([name, excess]) => `${name} by ${excess}px`);
+}"""
 
 
 def overflowing(page: Page) -> list[str]:
-    """One line per dialog too small for its form, so its last buttons are out of sight."""
+    """One line per dialog too small for its form or its tabs, so the last ones are out of sight."""
     return [f"does not fit: {dialog}" for dialog in page.evaluate(_OVERFLOWING)]
 
 
