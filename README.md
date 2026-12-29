@@ -55,6 +55,9 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 <td width="50%" valign="top"><img src="docs/gridline.webp" alt="Gridline: login page and main window, light and dark"><br><b>Gridline</b><br>The ice-blue circuit under a white sky or in OLED black.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/gridline-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/gridline-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/gridline-webui.zip">WebUI</a></td>
 <td width="50%" valign="top"><img src="docs/mochi.webp" alt="Mochi: login page and main window, light and dark"><br><b>Mochi</b><br>Warm cream, strawberry and matcha, with every corner rounded off.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/mochi-webui.zip">WebUI</a></td>
 </tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/night-shift.webp" alt="Night Shift: login page and main window, light and dark"><br><b>Night Shift</b><br>Peach sunrise and periwinkle shadows, deep navy and teal after dark.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/night-shift-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/night-shift-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/night-shift-webui.zip">WebUI</a></td>
+</tr>
 </table>
 
 <!-- /themes -->
