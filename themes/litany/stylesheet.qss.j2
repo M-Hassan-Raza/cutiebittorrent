@@ -1,0 +1,20 @@
+{% set leaf = c.outline | mix(c.accent2, 0.3) %}
+QToolBar {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
+        stop: 0 {{ c.window }}, stop: 0.5 {{ c.raised }}, stop: 1 {{ c.window }});
+    border-bottom-color: {{ leaf }};
+}
+
+QGroupBox::title:enabled, TransferListFiltersWidget QCheckBox:enabled {
+    color: {{ c.accent }};
+}
+
+QTabBar::tab:top:selected, PropertiesWidget > QPushButton:pressed {
+    border-bottom-color: {{ leaf }};
+    color: {{ c.accent }};
+}
+
+QPushButton {
+    border-top-right-radius: 9px;
+    border-bottom-left-radius: 9px;
+}
