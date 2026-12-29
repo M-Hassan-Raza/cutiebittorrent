@@ -1,0 +1,52 @@
+/* Section 9: a targeting display. Groups and active tabs are held at their corners. */
+
+{% macro held(mark, side, arm) %}
+qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0, stop: 0 {{ mark }}, stop: {{ arm }} {{ mark }},
+        stop: {{ arm + 0.001 }} {{ side }}, stop: {{ 0.999 - arm }} {{ side }}, stop: {{ 1 - arm }} {{ mark }}, stop: 1 {{ mark }})
+{%- endmacro %}
+QGroupBox {
+    background-color: transparent;
+    border-color: {{ held(c.outline, c.line, 0.04) }};
+}
+
+QTabBar::tab:selected, PropertiesWidget > QPushButton:pressed {
+    {% if c == theme.light %}
+    background-color: {{ c.select }};
+    color: {{ c.on_select }};
+    {% endif %}
+    border-color: {{ held(c.accent, c.line, 0.12) }};
+}
+
+QTabBar::tab:right:selected {
+    border-color: transparent;
+}
+
+/* A fine rule along the column headings. */
+QHeaderView::section {
+    border-bottom: 1px dotted {{ c.outline }};
+}
+
+/* Wider cells, further apart. */
+QProgressBar::chunk {
+    margin-right: 2px;
+    width: 8px;
+}
+
+QGroupBox::title:enabled, TransferListFiltersWidget QCheckBox:enabled {
+    color: {{ c.accent2 }};
+}
+
+QHeaderView::section:hover {
+    color: {{ c.accent }};
+}
+
+{% for selector, surface in [("QToolBar", c.window), ("QMenu, QDialog QPushButton:enabled:!default:!hover:!focus:!pressed:!checked", c.raised)] %}
+{{ selector }} {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        {% if c == theme.light %}
+        stop: 0 {{ c.base }}, stop: 1 {{ surface }});
+        {% else %}
+        stop: 0 {{ surface | mix(c.accent2, 0.07) }}, stop: 0.65 {{ surface }});
+        {% endif %}
+}
+{% endfor %}
