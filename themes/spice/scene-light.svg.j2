@@ -1,0 +1,177 @@
+{# A crossing at the hour of the second moon. A narrow strip of sunlit sand
+   between two shadow faces holds the caravan. The ridge is also the phone crop. #}
+{% set deep = c.on_select %}
+{% set lapis = c.accent | mix(deep, 0.35) %}
+{% set dusk = lapis | mix(c.line, 0.47) %}
+{% set sand = c.window | mix(c.warning, 0.21) %}
+{% set amber = c.line | mix(c.warning, 0.6) %}
+{% set peach = c.raised | mix(amber, 0.45) %}
+{% set sun = c.on_accent %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMax slice">
+<defs>
+  <linearGradient id="air" x2="0" y2="1">
+    <stop stop-color="{{ lapis }}"/><stop offset=".32" stop-color="{{ dusk }}"/>
+    <stop offset=".66" stop-color="{{ peach }}"/><stop offset=".85" stop-color="{{ sun }}"/>
+  </linearGradient>
+  <radialGradient id="halo">
+    <stop stop-color="{{ sun }}"/><stop offset=".46" stop-color="{{ peach }}" stop-opacity=".53"/>
+    <stop offset="1" stop-color="{{ peach }}" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="moon" x1=".86" y1=".9" x2=".2" y2=".12">
+    <stop stop-color="{{ sun }}"/><stop offset=".54" stop-color="{{ peach }}"/>
+    <stop offset="1" stop-color="{{ dusk | mix(peach, 0.52) }}"/>
+  </linearGradient>
+  <linearGradient id="night" x1=".7" y1="1" x2=".25" y2="0">
+    <stop stop-color="{{ c.window }}" stop-opacity=".22"/><stop offset="1" stop-color="{{ lapis }}" stop-opacity=".66"/>
+  </linearGradient>
+  <linearGradient id="gold" x1=".48" y1="0" x2=".56" y2="1">
+    <stop stop-color="{{ sun }}"/><stop offset=".27" stop-color="{{ peach }}"/>
+    <stop offset="1" stop-color="{{ amber }}"/>
+  </linearGradient>
+  <linearGradient id="slope" x1=".86" y1=".15" x2=".12" y2=".89">
+    <stop stop-color="{{ dusk }}"/><stop offset=".44" stop-color="{{ lapis }}"/>
+    <stop offset="1" stop-color="{{ deep }}"/>
+  </linearGradient>
+  <linearGradient id="shadow" x2="0" y2="1">
+    <stop stop-color="{{ lapis }}"/><stop offset=".67" stop-color="{{ dusk }}"/>
+    <stop offset="1" stop-color="{{ sand }}"/>
+  </linearGradient>
+  <linearGradient id="haze" x2="0" y2="1">
+    <stop stop-color="{{ dusk }}"/><stop offset="1" stop-color="{{ peach }}"/>
+  </linearGradient>
+  <linearGradient id="wind">
+    <stop stop-color="{{ sun }}" stop-opacity="0"/><stop offset="1" stop-color="{{ sun }}"/>
+  </linearGradient>
+  <linearGradient id="tower" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="132" y2="551">
+    <stop stop-color="{{ deep }}"/><stop offset=".57" stop-color="{{ lapis }}"/><stop offset="1" stop-color="{{ dusk }}"/>
+  </linearGradient>
+  <linearGradient id="ripple">
+    <stop stop-color="{{ peach }}" stop-opacity=".66"/><stop offset=".68" stop-color="{{ dusk }}" stop-opacity=".48"/>
+    <stop offset="1" stop-color="{{ dusk }}" stop-opacity="0"/>
+  </linearGradient>
+  <g id="comb" fill="url(#ripple)">
+    <path d="M0 0Q79 8 264 109Q77 13 0 0M8 10Q88 21 273 120Q81 25 8 10M10 19Q85 28 233 108Q74 30 10 19M26 32Q70 39 129 68Q66 42 26 32M71 55Q151 85 231 126Q107 63 71 55M81 70Q150 95 187 120Q133 89 81 70"/>
+  </g>
+  <path id="crest" d="M279 550C208 669 337 788 603 879"/>
+{% include "themes/spice/particles.svg.j2" %}
+  {# A survey glider, viewed from below with the paired wings at different angles. #}
+  <g id="glider" fill="{{ deep }}">
+    <path d="M-67 5L-85-3-81-5-57 1-19-3-10-8 16-8 34-4 42 2 23 8-8 8-23 4-63 6-78 13-81 12Z"/>
+    <path d="M-13 1Q-48-25-128-47Q-124-51-97-48L-4-6 49-61Q64-69 84-70L11 1Z"/>
+    <path d="M-7-4L-86-75Q-70-73-62-67L3-6Q90-26 139-24L127-18 6 1Z"/>
+    <path fill="none" stroke="{{ dusk }}" stroke-width="1.3" d="M-19-10L-108-46M-5-10L-70-69M15-10L71-66M26-8L121-21M6-9L61-59"/>
+    <path d="M-30-1L-20-12 14-13 26-6 6 3M-30 4L-44-3H-33L-22 4"/>
+    <path d="M-9-10H10L19-5H-9ZM-20-8H-14V-5H-24Z" fill="{{ dusk }}"/>
+    <path stroke="{{ amber }}" stroke-width="1.4" d="M-24 1H13M-52 3H-41"/>
+    <path fill="{{ sand }}" d="M20-4L32-2 36 1H22ZM-1 5H17L3 7Z"/>
+    <path fill="none" stroke="{{ deep }}" stroke-width="2.5" d="M-12 4L-22 13H-4M20 4L28 11H34"/>
+  </g>
+{% include "themes/spice/spire.svg.j2" %}
+  <g id="drift" color="{{ sun }}">
+    <path fill="url(#wind)" d="M-389 24Q-197-28 0 0Q-147-9-229 14L-192 3ZM-180 20Q-119 3-6 2Q-75 9-180 20"/>
+    <use href="#dust" transform="translate(-251 -18)rotate(1)scale(1.34 .82)"/>
+  </g>
+  {# Foot, windward shoulder and trailing cloak all follow the pitch of the dune. #}
+  <g id="walker" fill="{{ deep }}">
+    <path d="M-9-1L-4-3-27 13 10-5 16-4-19 16-60 39-82 43-98 51-85 40-113 49-77 33-52 25Z M18-6L20-5-47 32Z" fill="{{ lapis }}" opacity=".67"/>
+    <path d="M-11-3L-6-25-9-44Q-6-52 0-53Q-4-66 7-67Q16-65 13-54L10-51 14-45 12-30 10-28 9-16 17-4 10-4 2-15-5 0Z"/>
+    <path d="M3-52Q-14-48-25-31L-53-24-31-23-48-13Q-35-20-28-16L-13-22-19-12-3-18 5-43Z"/>
+    <path d="M-18-42Q-31-35-47-37L-38-40-63-39Q-49-46-21-43L2-55-5-45Z"/>
+    <path d="M-17-39Q-7-51 4-48L-4-24-28-21-21-27-37-21Z" fill="{{ lapis }}"/>
+    <path d="M3-66Q15-69 13-56L9-57ZM7-51L12-46 10-34 9-44Z" fill="{{ amber }}"/>
+    <path d="M0-57L9-61 12-56 2-54M3-52L11-53 6-48-17-44Z" fill="{{ dusk }}"/>
+    <path stroke="{{ deep }}" stroke-width="2" d="M10-31L21-37M23-53L18-5"/>
+  </g>
+<g id="phase">
+  <circle r="222" fill="url(#moon)"/>
+  <path d="M-222 0A222 222 0 0 1 125-183C261 5 8 232-187 120A222 222 0 0 1-222 0" fill="url(#night)"/>
+  <g fill="{{ dusk }}" opacity=".2">
+    <path d="M-172-66Q-98-152 0-159Q-40-146-61-123L-42-124Q-126-99-194-37ZM-99 75Q48 48 162-86Q91 52-99 75M-190 60Q-57 15-8-26Q-66 3-82-5L-66-18Z"/>
+    <path d="M-137 114Q-1 95 145-31Q73 62-63 102L-12 97ZM40-129Q7-79-107-35Q-14-59 40-129"/>
+  </g>
+  <circle r="221" fill="none" stroke="{{ sun }}" opacity=".43" stroke-width="2"/>
+  <path fill="{{ sun }}" opacity=".23" d="M-163 131Q28 155 172-80Q76 93-34 114Q40 99 139-15Q64 94-82 130L-30 121Z"/>
+  <path d="M-156 159A222 222 0 0 0 216-47Q235 109 99 189Q-17 262-156 159Z" fill="{{ sun }}"/>
+</g>
+<linearGradient id="veil" x2="0" y2="1">
+  <stop stop-color="{{ peach }}" stop-opacity="0"/>
+  <stop offset="1" stop-color="{{ peach }}" stop-opacity=".79"/>
+</linearGradient>
+</defs>
+<path fill="url(#air)" d="M0 0H1600V690H0Z"/>
+<use href="#stars" x="18" y="12" opacity=".65"/>
+<use href="#stars" transform="translate(1030 216)rotate(178)" opacity=".76"/>
+<use href="#stars" transform="translate(1125 -34)" opacity=".65"/>
+<circle cx="1290" cy="337" r="463" fill="url(#halo)"/>
+<use href="#phase" x="1230" y="284"/>
+<use href="#phase" transform="translate(476 220)scale(.216)"/>
+<path d="M256 422Q734 313 998 346T1600 301M0 346Q322 262 631 315M1212 392Q1464 336 1600 357" stroke="{{ sun }}" opacity=".44" fill="none" stroke-width="2"/>
+<use href="#glider" transform="translate(1226 258)rotate(-13)scale(1.03)"/>
+<use href="#glider" transform="translate(1496 304)rotate(-8)scale(.41)"/>
+<use href="#glider" transform="translate(1100 400)rotate(-20)scale(.26)"/>
+{# Outlying ridges, then the terraces and wind towers of the citadel. #}
+<path fill="url(#haze)" d="M0 362L151 354 224 399 269 463 394 505 451 487 498 428 621 420 654 479 837 531 1023 511 1080 483 1101 451 1156 445 1181 480 1385 494 1483 437 1501 395 1600 390V662H0Z" opacity=".7"/>
+{% include "themes/spice/citadel.svg.j2" %}
+<path fill="url(#wind)" d="M-125 505Q162 483 416 496Q240 493 57 510ZM-43 521L314 512 154 521Z" opacity=".52"/>
+{# Successively steeper slip faces. #}
+<path fill="{{ sand }}" d="M0 511Q70 521 201 514Q428 534 511 524T833 499Q1143 565 1403 470L1600 533V748H0Z"/>
+<path fill="{{ dusk }}" opacity=".45" d="M0 543Q120 545 201 514Q144 537 287 541L0 598M416 588Q750 558 833 499Q778 518 839 550L784 577M937 535Q1176 550 1403 470Q1273 504 1280 544Z"/>
+<path fill="url(#gold)" d="M0 616C264 591 418 533 552 455Q739 601 1036 584Q829 687 0 760Z"/>
+<path fill="url(#shadow)" d="M0 616C264 591 418 533 552 455C404 567 667 615 198 741H0Z"/>
+<use href="#drift" transform="translate(552 455)scale(.86)"/>
+<path fill="url(#gold)" d="M436 694Q910 669 1247 508Q1430 571 1600 566V774H541Z"/>
+<path fill="url(#shadow)" d="M436 694Q910 669 1247 508C1115 543 1229 667 866 744Z"/>
+<path fill="{{ peach }}" d="M0 654Q180 648 427 591Q762 649 985 618C867 679 814 709 0 795Z"/>
+<path fill="url(#slope)" d="M0 654Q180 648 427 591C302 625 441 709 0 817Z"/>
+<path fill="url(#gold)" d="M0 776C428 755 608 724 881 668Q1219 743 1600 605V960H0Z"/>
+<path fill="url(#shadow)" d="M0 776C428 755 608 724 881 668C726 710 833 796 176 922H0Z"/>
+<use href="#drift" transform="translate(881 668)scale(.9)"/>
+{# The tall eastern slip face, in the last light from the right. #}
+<path fill="url(#gold)" d="M224 960C838 798 1176 769 1356 612Q1462 510 1565 491L1600 494V960Z"/>
+<path fill="url(#slope)" d="M224 960C838 798 1176 769 1356 612Q1462 510 1565 491C1393 548 1491 696 913 837Q528 875 224 960Z"/>
+<use href="#drift" transform="translate(1565 491)rotate(-10)"/>
+<path fill="none" stroke="{{ peach }}" stroke-width="2" opacity=".28" d="M1521 507C1428 556 1478 627 1250 712M1488 531Q1430 627 1340 657"/>
+<path fill="url(#gold)" d="M720 946C998 787 1245 729 1413 649Q1528 594 1600 590V719Q1233 735 978 867Z"/>
+<path fill="url(#haze)" d="M1600 590Q1534 597 1493 657T1366 756H1600Z"/>
+<use href="#drift" transform="translate(1600 594)rotate(-9)scale(.74)"/>
+<path fill="{{ sun }}" d="M0 960V703Q155 582 277 548C412 710 660 756 845 822Q1113 919 1320 960Z"/>
+<path fill="url(#gold)" d="M0 960V703Q155 582 277 548C410 720 682 788 845 839Q1113 929 1315 960Z"/>
+<path fill="url(#slope)" d="M0 703Q155 582 277 548C177 681 356 839 727 960H0Z"/>
+<use href="#drift" transform="translate(277 548)rotate(-16)"/>
+<g fill="none" stroke="{{ peach }}" stroke-width="1.4">
+{% for dx,dy,a in [(-25,11,0.42),(-33,16,0.22),(-53,26,0.36),(-93,48,0.27),(-145,83,0.19),(-192,126,0.12)] %}
+  <use href="#crest" transform="translate({{ dx }} {{ dy }})" opacity="{{ a }}"/>
+{% endfor %}
+</g>
+<g fill="none" stroke="{{ amber }}" opacity=".55">
+  <path d="M293 580Q287 727 692 871M302 586Q329 750 825 895M325 612C390 757 672 799 887 883M343 625C437 757 665 790 950 892"/>
+</g>
+<use href="#comb" transform="translate(16 748)rotate(9)"/>
+<use href="#comb" transform="translate(-33 804)rotate(4)" opacity=".45"/>
+
+<path d="M0 871Q133 882 338 960H0Z" fill="{{ deep }}" opacity=".65"/>
+<path fill="url(#wind)" d="M126 389Q352 323 552 374L734 360Q562 413 126 389" opacity=".38"/>
+<path fill="url(#wind)" d="M911 551Q1199 432 1484 464Q1197 463 911 551" opacity=".55"/>
+{# Ridge carrying the caravan. #}
+<g transform="translate(0 23)">
+<path fill="url(#gold)" d="M642 960C893 895 1000 794 1212 767Q1465 735 1600 681V960Z"/>
+<path fill="url(#slope)" d="M684 960C936 887 1017 818 1228 793Q1476 759 1600 696V960Z"/>
+<path d="M726 943C895 890 991 824 1105 793" stroke="{{ deep }}" fill="none" stroke-width="3" stroke-dasharray="4 6 3 10"/>
+{% for x,y,k in [(1108,792,0.71),(1172,776,0.93),(1247,765,0.84),(1342,749,1.18)] %}
+<g transform="translate({{ x }} {{ y }})scale({{ k }})">
+  <use href="#walker"/>
+  {% if loop.index in (1,3) %}
+  <path d="M-8-46L-14-47-22-32-20-26-8-24-4-40Z" fill="{{ deep }}"/>
+  <path d="M-17-39L-9-37M-20-32L-12-30" stroke="{{ dusk }}"/>
+  {% elif loop.last %}
+  <path d="M4-52Q-16-50-27-39L-46-37-28-37-18-40Z" fill="{{ amber }}"/>
+  {% endif %}
+</g>
+{% endfor %}
+<use href="#comb" transform="translate(1516 753)rotate(-39)scale(-1.55 .56)" opacity=".47"/>
+<use href="#comb" transform="translate(1586 762)rotate(-25)scale(-1.2 .6)" opacity=".52"/>
+<use href="#dust" transform="translate(1147 797)rotate(-8)scale(1.7 .7)" color="{{ peach }}" opacity=".55"/>
+<use href="#dust" transform="translate(1006 861)rotate(-14)" color="{{ sand }}" opacity=".36"/>
+</g>
+<path d="M0 512Q186 521 355 508L552 455Q648 533 850 543L1247 508 1360 546 1565 491 1600 494V960H0Z" fill="url(#grain)" opacity=".11"/>
+</svg>

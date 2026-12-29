@@ -1,0 +1,63 @@
+/* Spice: open space and hairlines. */
+
+QGroupBox {
+    background-color: transparent;
+    border-color: {{ c.line | mix(c.outline, 0.3) }} transparent transparent transparent;
+    border-radius: 0;
+}
+
+QHeaderView::section {
+    border-right-color: {{ c.window }};
+    border-bottom-color: {{ c.line | mix(c.outline, 0.35) }};
+}
+
+/* Progress is a thin line through the middle of the bar's height. */
+{% macro thin(colour) -%}
+qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 transparent, stop: 0.38 transparent, stop: 0.381 {{ colour }},
+        stop: 0.62 {{ colour }}, stop: 0.621 transparent, stop: 1 transparent)
+{%- endmacro %}
+QProgressBar {
+    background-color: {{ thin(c.line | mix(c.outline, 0.32)) }};
+    border-radius: 0;
+}
+
+QProgressBar::chunk {
+    background-color: {{ thin(c.progress) }};
+    border-radius: 0;
+}
+
+QProgressBar::chunk:disabled {
+    background-color: {{ thin(c.stopped) }};
+}
+
+QGroupBox::title:enabled, TransferListFiltersWidget QCheckBox:enabled {
+    color: {{ c.on_select }};
+}
+
+QTabBar::tab:selected:enabled, PropertiesWidget > QPushButton:pressed:enabled {
+    color: {{ c.on_accent }};
+    background-color: {{ c.accent }};
+}
+
+QToolBar, QStatusBar {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 {{ c.raised }}, stop: 1 {{ c.window }});
+}
+
+{% if c == theme.dark %}
+QDialog, QGroupBox {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 {{ c.raised | mix(c.window, 0.68) }}, stop: 1 {{ c.window }});
+}
+QPushButton:default:enabled:!hover:!pressed {
+    border-top-color: {{ c.on_select }};
+    border-bottom-color: {{ c.warning }};
+}
+{% else %}
+/* Warm paper, with a little more light at the head of the sheet. */
+QDialog {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 {{ c.base | mix(c.window, 0.4) }}, stop: 1 {{ c.window }});
+}
+{% endif %}

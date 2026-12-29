@@ -1,0 +1,136 @@
+{# Totality. From a ridge below the keep, the crossing party watches the last bead of sun. #}
+{% set deep = c.base | mix(c.on_accent, 0.22) %}
+{% set lapis = c.raised %}
+{% set dusk = c.select %}
+{% set peach = c.accent %}
+{% set amber = c.warning | mix(lapis, 0.35) %}
+{% set sand = c.outline %}
+{% set sun = c.on_select %}
+{% set ice = c.seeding %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMax slice">
+<defs>
+{% include "themes/spice/particles.svg.j2" %}
+{% include "themes/spice/spire.svg.j2" %}
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="{{ deep }}"/><stop offset=".45" stop-color="{{ dusk | mix(deep,0.37) }}"/>
+    <stop offset=".74" stop-color="{{ sand | mix(c.checking,0.21) }}"/><stop offset=".9" stop-color="{{ peach }}"/><stop offset="1" stop-color="{{ amber }}"/>
+  </linearGradient>
+  <radialGradient id="corona">
+    <stop offset=".39" stop-color="{{ sun }}"/><stop offset=".414" stop-color="{{ peach }}"/>
+    <stop offset=".5" stop-color="{{ c.warning }}" stop-opacity=".52"/>
+    <stop offset=".77" stop-color="{{ c.warning }}" stop-opacity=".13"/>
+    <stop offset="1" stop-color="{{ c.warning }}" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="ember">
+    <stop stop-color="{{ sun }}"/><stop offset=".14" stop-color="{{ peach }}"/>
+    <stop offset=".45" stop-color="{{ c.warning }}" stop-opacity=".5"/><stop offset="1" stop-color="{{ c.warning }}" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="umbra" x1=".74" y1="1" x2=".43" y2="0">
+    <stop stop-color="{{ c.on_accent | mix(amber,0.38) }}"/><stop offset=".45" stop-color="{{ deep }}"/>
+  </linearGradient>
+  <linearGradient id="tower" x2="0" y2="1">
+    <stop stop-color="{{ lapis }}"/><stop offset=".8" stop-color="{{ deep }}"/>
+  </linearGradient>
+  <linearGradient id="veil" x2="0" y2="1">
+    <stop stop-color="{{ amber }}" stop-opacity="0"/><stop offset="1" stop-color="{{ amber }}" stop-opacity=".62"/>
+  </linearGradient>
+  <linearGradient id="lit" x1=".25" y1="0" x2=".36" y2="1">
+    <stop stop-color="{{ ice }}"/><stop offset=".08" stop-color="{{ sand }}"/>
+    <stop offset=".48" stop-color="{{ dusk }}"/><stop offset="1" stop-color="{{ lapis }}"/>
+  </linearGradient>
+  <linearGradient id="face" x1=".41" y1="0" x2=".24" y2=".85">
+    <stop stop-color="{{ dusk }}"/><stop offset="1" stop-color="{{ deep }}"/>
+  </linearGradient>
+  <linearGradient id="trail">
+    <stop stop-color="{{ ice }}" stop-opacity="0"/><stop offset="1" stop-color="{{ sun }}"/>
+  </linearGradient>
+  <pattern id="field" width="476" height="242" patternUnits="userSpaceOnUse" patternTransform="rotate(-19)">
+    <use href="#stars" opacity=".7"/>
+    <use href="#stars" transform="translate(432 207)rotate(171)scale(.65)" opacity=".5"/>
+  </pattern>
+  <g id="stake" stroke="{{ deep }}" stroke-width="3">
+    <path d="M0 0L4-79M-12 0L-17-70M-15-50L2-53"/>
+    <path d="M-10-59L-9-43H1L3-56Z" fill="{{ amber }}"/>
+  </g>
+  <path id="star" d="M0-13L1-2 9 0 1 2 0 13-1 2-9 0-1-2Z" fill="{{ sun }}"/>
+  <g id="tent">
+    <path fill="{{ deep }}" d="M-126 0Q-28-7 120 0L85 6-98 4Z"/>
+    <ellipse cy="2" cx="-28" rx="48" ry="9" fill="url(#ember)" opacity=".6"/>
+    <path d="M-132 0L-29-87 125 0M-64-53L-73-81M-29-105V0" fill="none" stroke="{{ deep }}" stroke-width="3"/>
+    <path fill="{{ deep }}" d="M-120 0Q-79-41-67-69Q-44-67-29-91Q18-37 77-35L112 0Z"/>
+    <path fill="url(#lit)" d="M-114-3Q-81-40-67-69Q-43-69-29-91L-60-28ZM-29-91Q12-39 77-35L92-19Q19-36-29-91"/>
+    <path fill="{{ amber }}" d="M-29-75Q-18-26 7-5H-56Q-41-21-29-75"/>
+    <path d="M-28-72Q-23-12-5-5H-39Z" fill="{{ peach }}"/>
+    <path d="M-28-77L-27-4M-62-63L-77-32M-19-77L50-10M68-32L82-7" stroke="{{ dusk }}" stroke-width="2"/>
+    <path d="M-27-89Q-45-64-67-68L-87-38M-30-89Q16-39 77-35" fill="none" stroke="{{ ice }}" stroke-width="1.5"/>
+    <path d="M-30-104L-47-100-72-101-51-97-65-95-30-96Z" fill="{{ peach }}"/>
+  </g>
+  <g id="watch" fill="{{ deep }}">
+    <path d="M-18 0L-10-26-15-39-7-49Q-10-62 1-64Q12-63 8-47L13-36 8-27 15 0Z"/>
+    <path d="M-6-48L-28-39-43-41-32-37-53-34-32-33-9-39Z"/>
+    <path d="M2-63Q14-60 8-47L13-36 8-26 15 0 10-2 4-27 10-36 5-47Z" fill="{{ c.warning }}"/>
+    <path d="M-6-45L0-49-7-22-12-14ZM1-48L6-44 5-35Z" fill="{{ dusk }}"/>
+  </g>
+  <path id="ripples" d="M0 0Q-134 9-294 106M-22 11Q-143 24-280 110M-43 26Q-157 44-267 116M-64 41Q-165 61-241 116M-86 58Q-152 74-218 120" fill="none" stroke="{{ ice }}"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H1600V662H0Z"/>
+<path fill="url(#field)" d="M0 0H1600V411H0Z"/>
+<use href="#star" x="505" y="179"/><use href="#star" x="915" y="298"/><use href="#star" x="1532" y="82"/>
+<path d="M347 28L706 212 697 205Z" fill="url(#trail)"/>
+<path fill="url(#trail)" d="M502 53L802 206 797 201Z"/>
+<use href="#star" x="706" y="212"/>
+<g transform="translate(1234 305)">
+  <circle r="444" fill="url(#corona)"/>
+  <circle r="183" fill="url(#umbra)" stroke="{{ sun }}" stroke-width="2"/>
+  <g transform="scale(1 -1)">
+  <path d="M-107 149A183 183 0 0 0 182-19Q174 91 89 149T-107 149" fill="{{ sun }}"/>
+  <circle cx="138" cy="120" r="104" fill="url(#ember)"/>
+  <ellipse cx="138" cy="120" rx="221" ry="5" fill="url(#ember)"/>
+  <use href="#star" transform="translate(138 120)scale(2.6)"/>
+  </g>
+</g>
+<path d="M0 538L463 510 569 460 689 462 729 512 993 532 1070 476 1111 473 1130 502 1377 525 1444 484 1468 423 1600 398V640H0Z" fill="{{ dusk }}" opacity=".64"/>
+{% include "themes/spice/citadel.svg.j2" %}
+<g fill="url(#ember)">
+  <circle cx="232" cy="19" r="17"/><circle cx="314" cy="83" r="11"/>
+  <ellipse cx="177" cy="484" rx="98" ry="35"/>
+</g>
+<path d="M27 454H124M203 309H247M205 324H240M0 402H47M143 269H164M275 408H344M233 471H304" stroke="{{ peach }}" stroke-dasharray="2 5 6 10 2 4" stroke-width="3"/>
+{# Knife edges catching the remaining light. #}
+<path fill="url(#lit)" d="M0 529Q320 487 683 548Q910 600 1600 490V960H0Z"/>
+<path fill="url(#face)" d="M0 529Q179 506 308 516Q131 538 0 696ZM683 548Q910 600 1600 490C1444 523 1463 581 1339 613L994 621Z"/>
+<path fill="url(#lit)" d="M0 668Q432 569 524 508Q666 596 1060 601L1600 555V960H0Z"/>
+<path fill="url(#face)" d="M0 668Q432 569 524 508C364 601 585 652 125 754H0Z"/>
+<path fill="url(#lit)" d="M348 820Q898 736 1184 558Q1443 656 1600 636V960H348Z"/>
+<path fill="url(#face)" d="M348 820Q898 736 1184 558C1050 657 1263 699 618 871Z"/>
+<path fill="{{ peach }}" d="M349 820Q898 736 1184 558Q935 732 349 820M0 668Q432 569 524 508Q397 586 0 668"/>
+<path fill="url(#lit)" d="M0 704L185 602Q476 760 916 784Q1268 814 1600 640V960H0Z"/>
+<path fill="url(#face)" d="M0 704L185 602C110 709 453 790 698 845L0 950Z"/>
+<g opacity=".28">
+  <use href="#ripples" transform="translate(421 599)scale(.63 .58)"/>
+  <use href="#ripples" transform="translate(1068 653)scale(.68 .52)"/>
+  <use href="#ripples" transform="translate(1594 678)scale(.72 .42)"/>
+</g>
+<path d="M0 529Q320 487 683 548Q910 600 1600 490V960H0Z" fill="url(#grain)" opacity=".18"/>
+{# Camp in the lee. The two lookouts face one fire. #}
+<path fill="url(#face)" d="M0 889Q349 804 669 819Q1010 737 1600 766V960H0Z"/>
+<use href="#tent" transform="translate(947 778)scale(.44)"/>
+<use href="#tent" transform="translate(1380 778)scale(1.06)"/>
+<use href="#tent" transform="translate(1090 783)scale(.77)"/>
+<path d="M870 780Q992 778 1092 795M1100 803Q1153 810 1210 796M1370 799Q1410 795 1521 805M981 788L1039 790" stroke="{{ sand }}" stroke-dasharray="3 6 7 4" fill="none"/>
+<ellipse cx="1240" cy="787" rx="226" ry="33" fill="url(#ember)" opacity=".8"/>
+<path d="M1145 790H1187L1117 809 1050 814ZM1288 788H1322L1445 808 1390 810Z" fill="{{ deep }}"/>
+<use href="#watch" transform="translate(1169 792)scale(1.13)"/>
+<use href="#watch" transform="translate(1305 791)scale(-.79 .79)"/>
+<use href="#stake" transform="translate(1143 790)"/>
+<circle cx="1241" cy="774" r="66" fill="url(#ember)"/>
+<path d="M1226 785Q1217 770 1236 753L1234 765Q1247 753 1241 735Q1270 771 1250 785Z" fill="{{ peach }}"/>
+<path d="M1233 785Q1226 781 1242 762L1248 784Z" fill="{{ sun }}"/>
+<path stroke="{{ deep }}" stroke-width="5" d="M1215 790L1257 782M1224 782L1262 789"/>
+<path d="M1234 728l-4-6m-4-8-1-4m-10-2-3-6m13 36-1-4m-24-46-4-2" stroke="{{ peach }}" stroke-width="2.5"/>
+<path d="M0 786Q81 749 258 731Q467 840 843 887Q1246 889 1600 794V960H0Z" fill="url(#face)"/>
+<path d="M0 786Q81 749 258 731Q184 810 669 960H0ZM873 960Q1251 903 1600 794V960Z" fill="{{ deep }}"/>
+<path fill="{{ sand }}" d="M873 960Q1251 903 1600 794Q1320 897 873 960M258 731Q467 840 843 887Q485 859 258 731"/>
+<use href="#ripples" transform="translate(314 759)scale(-1.45 .92)" opacity=".22"/>
+<use href="#dust" transform="translate(1100 849)rotate(-5)scale(1.7 .9)" color="{{ peach }}" opacity=".37"/>
+</svg>
