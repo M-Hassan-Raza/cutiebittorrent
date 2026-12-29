@@ -47,6 +47,11 @@
         min-width: 0;
     }
 
+    /* Let the category label wrap before the selected option gets an ellipsis. */
+    #useDownloadPath {
+        flex-shrink: 0;
+    }
+
     #watched_folders_tab {
         table-layout: fixed;
         width: 100%;
@@ -64,6 +69,26 @@
     #shareLimitsGrid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    /* Each time is a label, hour, literal colon and minute. Keep the pair together.
+       In 5.0 the labels are text nodes, which also occupy a grid cell. */
+    .formRow:has(> #schedule_from_hour) {
+        display: grid;
+        grid-template-columns: minmax(0, max-content) auto auto auto;
+        align-items: center;
+        justify-content: start;
+        gap: 6px 4px;
+        padding-block-end: 6px;
+        overflow-wrap: anywhere;
+    }
+{% if line == "5.0" %}
+
+    /* The 1.5em fields in 5.0 lose a digit to the usual input padding. */
+    .formRow > input[id^="schedule_"] {
+        padding-inline: 0;
+        text-align: center;
+    }
+{% endif %}
 }
 
 @media (max-width: 900px) {
@@ -104,5 +129,24 @@
     .mochaCloseButton {
         box-sizing: content-box;
         padding: 11px;
+    }
+}
+
+/* The 120px sidebar leaves room for the count below its label. Use the touch
+   padding for that second line instead of clipping the count at the edge. */
+@media (max-width: 600px) and (pointer: coarse) {
+    ul.filterList {
+        padding-inline: 2px;
+    }
+
+    ul.filterList :is(a, span.link) {
+        align-items: center;
+        box-sizing: border-box;
+        display: flex;
+        gap: 4px;
+        min-height: 44px;
+        overflow-wrap: anywhere;
+        padding: 4px 6px;
+        white-space: normal;
     }
 }
