@@ -54,6 +54,9 @@ def new(
 @app.command()
 def package(out: Out = theme.ROOT / "dist") -> None:
     """Zip each built WebUI for release, one archive per theme."""
-    for folder in sorted((out / "webui").iterdir()):
-        archive = shutil.make_archive(str(out / f"{folder.name}-webui"), "zip", folder)
+    for slug in theme.slugs():
+        folder = out / "webui" / slug
+        if missing := [line for line in sources.QBITTORRENT if not (folder / line).exists()]:
+            raise typer.BadParameter(f"{slug} is not built for {', '.join(missing)}")
+        archive = shutil.make_archive(str(out / f"{slug}-webui"), "zip", folder)
         typer.echo(Path(archive).name)

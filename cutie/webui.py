@@ -19,9 +19,19 @@ from cutie.theme import Theme
 
 def build(theme: Theme, line: str, out: Path) -> Path:
     version, source = sources.qbittorrent(line)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    # A build that fails leaves the previous one alone.
+    with tempfile.TemporaryDirectory(dir=out.parent) as staging:
+        built = Path(staging) / out.name
+        _assemble(theme, line, version, source, built)
+        if out.exists():
+            shutil.rmtree(out)
+        built.rename(out)
+    return out
+
+
+def _assemble(theme: Theme, line: str, version: str, source: Path, out: Path) -> None:
     www = source / "src" / "webui" / "www"
-    if out.exists():
-        shutil.rmtree(out)
     for part in ("public", "private"):
         shutil.copytree(www / part, out / part)
 
@@ -32,7 +42,7 @@ def build(theme: Theme, line: str, out: Path) -> Path:
     skin.mkdir()
     (skin / "skin.css").write_text(
         render_with_signature(
-            "webui/skin.css.j2",
+            "base/webui/skin.css.j2",
             theme,
             line=line,
             fonts=_fonts(theme, skin),
@@ -40,18 +50,19 @@ def build(theme: Theme, line: str, out: Path) -> Path:
         ),
         encoding="utf-8",
     )
-    (skin / "scene.svg").write_text(render(f"{theme.slug}/scene.svg.j2", theme), encoding="utf-8")
+    scene = render(f"themes/{theme.slug}/scene.svg.j2", theme)
+    (skin / "scene.svg").write_text(scene, encoding="utf-8")
     for name, colour in (("chevron", theme.palette.icon), ("chevron-off", theme.palette.faint)):
         arrow = icons.glyph(theme, "caret-down", colour, weight="bold")
         (skin / f"{name}.svg").write_text(arrow, encoding="utf-8")
     patches.link_skin(theme, out)
     patches.colour_scripts(theme, line, out / "private")
+    patches.stamp_images(out)
 
     (out / "LICENSES.txt").write_text(
         notices.text(theme, fonts=True, qbittorrent=version), encoding="utf-8"
     )
     shutil.copy(source / "COPYING.GPLv2", out)
-    return out
 
 
 def _translations(source: Path) -> Path:
@@ -61,15 +72,21 @@ def _translations(source: Path) -> Path:
     """
     target = source.with_name("translations-compiled")
     if not target.exists():
-        staging = Path(tempfile.mkdtemp(dir=source.parent))
+        with tempfile.TemporaryDirectory(dir=source.parent) as staging:
+            compiled = Path(staging) / target.name
+            compiled.mkdir()
 
-        def compile_one(ts: Path) -> None:
-            qm = staging / f"{ts.stem}.qm"
-            subprocess.run(["pyside6-lrelease", "-silent", str(ts), "-qm", str(qm)], check=True)
+            def compile_one(ts: Path) -> None:
+                qm = compiled / f"{ts.stem}.qm"
+                subprocess.run(["pyside6-lrelease", "-silent", str(ts), "-qm", str(qm)], check=True)
 
-        with ThreadPoolExecutor() as pool:
-            list(pool.map(compile_one, source.glob("webui_*.ts")))
-        staging.rename(target)
+            with ThreadPoolExecutor() as pool:
+                list(pool.map(compile_one, source.glob("webui_*.ts")))
+            try:
+                compiled.rename(target)
+            except OSError:  # another build finished them first
+                if not target.exists():
+                    raise
     return target
 
 
@@ -85,7 +102,7 @@ def _icons(theme: Theme, out: Path) -> None:
             f'<path d="M0 0h1v20H0z" fill="{c.line}"/></svg>'
         ),
         "arrow-right": icons.glyph(theme, "caret-right", c.muted, weight="bold"),
-        "spinner": render("webui/spinner.svg.j2", theme),
+        "spinner": render("base/webui/spinner.svg.j2", theme),
         "L": (
             '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18">'
             f'<path d="M7.5 0v9M7 8.5h11" stroke="{c.faint}" stroke-dasharray="1 1"/></svg>'
@@ -127,4 +144,6 @@ def _fonts(theme: Theme, skin: Path) -> str:
                 rule = re.sub(r"font-family: .*?;", f'font-family: "{font.family}";', rule)
                 rule = re.sub(r"font-display: \w+;", "font-display: fallback;", rule)
                 rules.append(re.sub(r"src: .*?;", f'src: url("{file}") format("woff2");', rule))
+        if not rules:
+            raise RuntimeError(f"{font.package} describes no fonts the way it used to")
     return "\n\n".join(rules)
