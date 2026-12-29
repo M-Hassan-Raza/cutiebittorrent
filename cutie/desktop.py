@@ -33,7 +33,7 @@ STATE_IDS = {
 def files(theme: Theme) -> dict[str, str]:
     """The unpacked theme, by path. qBittorrent can also load this folder through config.json."""
     return {
-        "stylesheet.qss": render_with_signature("desktop/stylesheet.qss.j2", theme),
+        "stylesheet.qss": render_with_signature("base/desktop/stylesheet.qss.j2", theme),
         "config.json": json.dumps({"colors": _colours(theme)}, indent=2),
         "LICENSES.txt": notices.text(theme),
         **{f"icons/{name}.svg": svg for name, svg in icons.render(theme).items()},

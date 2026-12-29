@@ -1,9 +1,10 @@
 """Jinja environment shared by the desktop and WebUI templates."""
 
 from coloraide import Color
-from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from jinja2 import FileSystemLoader, StrictUndefined
+from jinja2.sandbox import SandboxedEnvironment
 
-from cutie.theme import ROOT, THEMES, Theme
+from cutie.theme import ROOT, Theme
 
 
 def mix(colour: str, other: str, share: float) -> str:
@@ -11,8 +12,9 @@ def mix(colour: str, other: str, share: float) -> str:
     return Color(colour).mix(other, share, space="srgb").to_string(hex=True)
 
 
-_env = Environment(
-    loader=FileSystemLoader([ROOT / "base", THEMES]),
+# Sandboxed, because themes come from strangers and their templates run on whoever builds them.
+_env = SandboxedEnvironment(
+    loader=FileSystemLoader(ROOT),
     undefined=StrictUndefined,
     trim_blocks=True,
     lstrip_blocks=True,
@@ -22,7 +24,7 @@ _env.filters["mix"] = mix
 
 def render_with_signature(template: str, theme: Theme, **extra: object) -> str:
     """The shared template followed by the theme's own additions to it."""
-    own = f"{theme.slug}/{template.rsplit('/', 1)[-1]}"
+    own = f"themes/{theme.slug}/{template.rsplit('/', 1)[-1]}"
     return render(template, theme, **extra) + "\n" + render(own, theme, **extra)
 
 

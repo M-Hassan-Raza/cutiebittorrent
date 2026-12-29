@@ -5,6 +5,7 @@ is half themed.
 """
 
 import re
+from hashlib import sha256
 from pathlib import Path
 
 from cutie.theme import Theme
@@ -90,3 +91,22 @@ def replace_gifs(private: Path, drawn: dict[str, str]) -> None:
             text = path.read_text(encoding="utf-8")
             if reference.search(text):
                 path.write_text(reference.sub(r"\1.svg", text), encoding="utf-8")
+
+
+def stamp_images(out: Path) -> None:
+    """Make every image's address depend on what is in it.
+
+    Browsers keep images for a week, so after a change of theme they would show the old icons.
+    """
+
+    def stamp(reference: re.Match[str]) -> str:
+        for part in ("private", "public"):
+            image = out / part / reference[0]
+            if image.exists():
+                return f"{reference[0]}?{sha256(image.read_bytes()).hexdigest()[:8]}"
+        return reference[0]
+
+    for path in out.rglob("*"):
+        if path.suffix in (".css", ".js", ".html"):
+            text = path.read_text(encoding="utf-8")
+            path.write_text(re.sub(r"images/[\w-]+\.svg", stamp, text), encoding="utf-8")

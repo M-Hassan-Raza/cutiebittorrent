@@ -7,7 +7,7 @@ from typing import Annotated
 
 import typer
 
-from cutie import desktop, sources, theme, webui
+from cutie import desktop, release, sources, theme, webui
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 
@@ -53,7 +53,12 @@ def new(
 
 @app.command()
 def package(out: Out = theme.ROOT / "dist") -> None:
-    """Zip each built WebUI for release, one archive per theme."""
-    for folder in sorted((out / "webui").iterdir()):
-        archive = shutil.make_archive(str(out / f"{folder.name}-webui"), "zip", folder)
-        typer.echo(Path(archive).name)
+    """Turn a finished build into the files of a release: one per theme, and all in one zip."""
+    for download in release.package(out):
+        typer.echo(f"{download.name}  {download.stat().st_size / 1e6:.1f} MB")
+
+
+@app.command()
+def notes(version: Annotated[str, typer.Argument(help="Such as 1.2.0.")]) -> None:
+    """Print the notes of a release: its downloads, then what the changelog says."""
+    typer.echo(release.notes(version))
