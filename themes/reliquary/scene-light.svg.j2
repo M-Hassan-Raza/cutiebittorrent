@@ -1,0 +1,185 @@
+{# After the vigil. Morning comes through the east wall. Nothing left of the
+   procession but offerings, the last threads of smoke and a flock of doves. #}
+{% set iron = c.text | mix(c.outline,0.21) %}
+{% set red = c.accent %}
+{% set brass = c.outline %}
+{% set gilt = c.warning | mix(c.base,0.47) %}
+{% set light = c.on_accent %}
+{% set fire = c.error | mix(light,0.36) %}
+{% set blue = c.accent2 | mix(light,0.47) %}
+{% set shade = c.muted | mix(blue,0.48) %}
+{% set marble = c.window %}
+{% set honey = c.line | mix(gilt,0.44) %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMax slice">
+<defs>
+  <radialGradient id="glass">
+    <stop stop-color="{{ light }}"/><stop offset=".48" stop-color="{{ honey }}"/>
+    <stop offset=".82" stop-color="{{ light }}"/><stop offset="1" stop-color="{{ blue }}"/>
+  </radialGradient>
+  <linearGradient id="strip" x2="0" y2="1">
+    <stop stop-color="{{ blue }}"/><stop offset=".33" stop-color="{{ light }}"/>
+    <stop offset=".81" stop-color="{{ honey }}"/><stop offset="1" stop-color="{{ light }}"/>
+  </linearGradient>
+{% include "themes/reliquary/glass.svg.j2" %}
+  <linearGradient id="flute">
+    <stop stop-color="{{ honey }}"/><stop offset=".17" stop-color="{{ light }}"/>
+    <stop offset=".42" stop-color="{{ c.line }}"/><stop offset=".75" stop-color="{{ shade }}"/>
+    <stop offset="1" stop-color="{{ c.line }}"/>
+  </linearGradient>
+  <linearGradient id="apse" x2="0" y2="1">
+    <stop stop-color="{{ shade }}"/><stop offset=".6" stop-color="{{ c.line }}"/>
+    <stop offset="1" stop-color="{{ light }}"/>
+  </linearGradient>
+  <linearGradient id="paving" x2="0" y2="1">
+    <stop stop-color="{{ light }}"/><stop offset=".42" stop-color="{{ honey }}"/>
+    <stop offset="1" stop-color="{{ shade }}"/>
+  </linearGradient>
+  <linearGradient id="ray" x1=".1" y1=".3" x2=".57" y2="1">
+    <stop stop-color="{{ light }}" stop-opacity=".61"/><stop offset="1" stop-color="{{ light }}" stop-opacity=".04"/>
+  </linearGradient>
+  <radialGradient id="dawn">
+    <stop stop-color="{{ light }}"/><stop offset=".28" stop-color="{{ light }}" stop-opacity=".56"/>
+    <stop offset="1" stop-color="{{ light }}" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="runner">
+    <stop stop-color="{{ c.on_select }}"/><stop offset=".31" stop-color="{{ red }}"/>
+    <stop offset=".51" stop-color="{{ red | mix(fire,0.18) }}"/><stop offset=".94" stop-color="{{ c.on_select }}"/>
+  </linearGradient>
+  <pattern id="flecks" width="78" height="49" patternUnits="userSpaceOnUse">
+    <path stroke="{{ brass }}" stroke-width="1.5" d="M12 14h3M34 37h2M44 23h2M67 6h5M64 44h2M4 29h2"/>
+    <path stroke="{{ light }}" d="M6 22h2M34 11h5M24 38h3M60 26h6M19 8h2"/>
+  </pattern>
+  <pattern id="tiles" width="168" height="104" patternUnits="userSpaceOnUse">
+    <path stroke="{{ brass }}" stroke-width="2" fill="none" d="M0 1H168M0 53H168M84 1V53M1 53V104"/>
+  </pattern>
+  <g id="pier" stroke="{{ brass }}">
+    <path fill="url(#flute)" d="M-42 0V-760H42V0Z"/>
+    <path fill="url(#flute)" d="M-28-103V-760H26V-103Z"/>
+    <path fill="url(#flute)" d="M-12-103V-760H4V-103Z"/>
+    <path fill="{{ honey }}" d="M-56-529H56L38-497H-38ZM-59 0V-17L-41-44-33-108H33L42-44 59-17V0Z"/>
+    <path fill="{{ shade }}" d="M-38-497H38V-463L-36-487ZM-33-108H33L46-41 54-21H21L10-99Z"/>
+    <path stroke="{{ iron }}" stroke-width="5" d="M-53-524H53M-43-502H43M-58-17H58M-44-45H44M-39-108H39"/>
+    <path stroke-width="7" stroke-dasharray="3 6" d="M-47-511H48M-54-8H55"/>
+  </g>
+  <g id="bay">
+    <path fill="url(#apse)" d="M-226 411V-58Q-222-207 0-320Q222-207 226-58V411Z" stroke="{{ c.line }}" stroke-width="16"/>
+    <path fill="{{ marble }}" d="M-184 399V-60Q-180-211 0-271Q180-211 184-60V399Z" stroke="{{ brass }}" stroke-width="3"/>
+    <path d="M-212 0Q-212-224 0-299Q212-224 212 0M-174-104Q-159-196 0-257Q159-196 174-104" fill="none" stroke="{{ light }}" stroke-width="8"/>
+    <path d="M-178-85H178V389H-178Z" fill="url(#tiles)" opacity=".23"/>
+    <path d="M-93-162L0-249 93-162 0-188Z" fill="{{ c.line }}" stroke="{{ brass }}"/>
+    <circle cy="-211" r="18" stroke="{{ brass }}" fill="{{ light }}"/>
+    <path fill="{{ gilt }}" d="M0-241L5-216 20-211 5-206 0-181-5-206-20-211-5-216Z"/>
+{% for x,k in [(-148,1.36),(-88,1.1),(-29,1),(29,1),(88,1.1),(148,1.36)] %}
+    <use href="#lance" transform="translate({{ x }} 388)scale(1 {{ k }})"/>
+{% endfor %}
+    <path d="M-212 392H212M-219 402H219M-218 414H218" stroke="{{ brass }}" stroke-width="6"/>
+  </g>
+  <g id="aisle">
+    <use href="#bay"/>
+    <use href="#pier" x="-226" y="418"/>
+    <use href="#pier" x="226" y="418"/>
+  </g>
+  <g id="sash">
+    <path d="M-61-268H48Q42-71-16 30Q22 100 9 202L-16 180-25 211-50 145-61 163Z" fill="{{ red }}"/>
+    <path d="M-25-265Q8-87-24 34L-50 143-43-166M-17 31Q-1 117-13 170L-35 66Z" fill="{{ c.on_select }}"/>
+    <path fill="none" stroke="{{ gilt }}" stroke-width="4" d="M41-229Q28-52-20 31Q14 117 3 185L-18 171-27 197-46 132M-57-238V144"/>
+    <path d="M-54 19L-9 27-15 41-56 33Z" fill="{{ gilt }}"/>
+    <path d="M-11 39Q12 74 28 45V102L22 125H34L29 103" fill="none" stroke="{{ brass }}" stroke-width="4"/>
+  </g>
+  <g id="dove">
+    <path fill="{{ light }}" stroke="{{ iron }}" stroke-width="1.5" d="M-33 16L-10 1Q-33-1-41-28L-25-18-35-38Q-16-32 0-9Q4-32 35-44L23-24 37-33Q29-8 10-3Q20-7 22 0L29 2 18 5Q10 15-5 8L-22 21Z"/>
+    <path fill="{{ c.line }}" d="M-35-30L-4-8-21-26-3-15 9 1-17 9-5 3-21-6-9-5ZM8-7L26-34 18-16 29-24Z"/>
+    <circle cx="17" cy="0" r="1.6" fill="{{ iron }}"/>
+  </g>
+  <g id="stub">
+    <path d="M0-7L2 2" stroke="{{ iron }}" stroke-width="2"/>
+    <path fill="url(#flute)" d="M-9 0H9V91H-9Z"/>
+    <path d="M-9 0H9L7 19 4 4 0 10-4 7-7 31Z" fill="{{ light }}"/>
+  </g>
+  <g id="stand">
+    <use href="#stub" x="-69" y="-31"/><use href="#stub" x="-43" y="-55"/>
+    <use href="#stub" x="-19" y="-34"/><use href="#stub" x="6" y="-79"/>
+    <use href="#stub" x="31" y="-47"/><use href="#stub" x="56" y="-28"/>
+    <path d="M-96 0H91L68 26V148H-76V26Z" fill="{{ iron }}" stroke="{{ brass }}" stroke-width="4"/>
+    <path d="M-88 6H83M-75 29H67" stroke="{{ gilt }}" stroke-width="4"/>
+    <path d="M-74 17H71" stroke="{{ gilt }}" stroke-width="7" stroke-dasharray="4 9"/>
+  </g>
+  <g id="flower" fill="{{ red }}">
+    <path d="M0 0Q-27-10-22-24Q-7-27 0-17Q8-34 23-26Q29-10 0 0Z"/>
+    <path d="M0 0Q-12-23-3-29L8-28Q13-17 0 0Z" fill="{{ fire }}"/>
+    <circle cy="-7" r="4" fill="{{ gilt }}"/>
+  </g>
+  <path id="motes" d="M0 0h1M65 82h1M79 18h2M43 109h1M145 67h1M183 123h2M26 138h1M209 33h1M91 194h1" stroke="{{ light }}" stroke-width="4" stroke-linecap="round"/>
+</defs>
+<path fill="url(#apse)" d="M0 0H1600V960H0Z"/>
+<path d="M514 512Q511 197 800 21Q1089 197 1086 512" fill="{{ marble }}" stroke="{{ c.line }}" stroke-width="22"/>
+<path d="M564 368Q636 145 800 66Q964 145 1036 368" fill="none" stroke="{{ brass }}" stroke-width="4"/>
+<use href="#rose" transform="translate(800 233)scale(.68)"/>
+<path fill="url(#tiles)" opacity=".42" d="M0 0H88V657H0ZM1509 0H1600V657H1509Z"/>
+<path fill="url(#paving)" d="M0 657H1600V960H0Z"/>
+<path fill="url(#runner)" d="M673 658H927L1291 960H309Z"/>
+<path fill="none" stroke="{{ gilt }}" stroke-width="3" d="M675 658L348 960M683 658L377 960M925 658L1252 960M917 658L1223 960"/>
+<g opacity=".36" stroke="{{ iron }}" stroke-width="3">
+  <path d="M0 680H1600M0 714H1600M0 768H1600M0 843H1600M0 947H1600M800 612L-136 960M800 612L211 960M800 612L1389 960M800 612L1736 960"/>
+</g>
+{% for x in [700,900] %}
+<g transform="translate({{ x }} 490)scale(.4)">
+  <use href="#aisle"/>
+  <path d="M-276-333H-185L-197-291H-258ZM185-333H276L258-291H197Z" fill="{{ honey }}" stroke="{{ brass }}" stroke-width="5"/>
+  <use href="#{{ 'wheel' if loop.first else 'rose' }}"/>
+</g>
+{% endfor %}
+<ellipse cx="800" cy="545" rx="447" ry="227" fill="url(#dawn)"/>
+{% for x in [346,1254] %}
+<g transform="translate({{ x }} 301)">
+  <use href="#aisle"/>
+  <use href="#{{ 'rose' if loop.first else 'wheel' }}"/>
+</g>
+{% endfor %}
+<use href="#sash" transform="translate(117 224)"/>
+<use href="#sash" transform="translate(1483 194)scale(-1 1)"/>
+<use href="#sash" transform="translate(577 156)scale(.78)"/>
+<use href="#sash" transform="translate(1023 127)scale(-.78 .78)"/>
+{# The leadwork projects onto the polished stone. #}
+<path d="M0 0H1600V960H0Z" fill="url(#flecks)" opacity=".24"/>
+<g opacity=".22">
+  <use href="#rose" transform="matrix(1.33 0 .58 .44 526 887)"/>
+  <use href="#wheel" transform="matrix(1.33 0 .58 .44 1434 887)"/>
+</g>
+<g opacity=".49">
+  <ellipse cx="519" cy="882" rx="277" ry="103" fill="url(#dawn)"/>
+  <ellipse cx="1434" cy="882" rx="276" ry="101" fill="url(#dawn)"/>
+</g>
+<path d="M152 714H197L429 834H361ZM231 714H274L508 835H458ZM305 714H345L587 847H528ZM1090 714H1141L1435 868H1359ZM1170 714H1215L1512 861H1443Z" fill="url(#ray)"/>
+<path d="M195 282L503 882H633L298 217ZM326 190L666 874H727L390 184ZM1106 269L1414 867H1544L1199 205Z" fill="url(#ray)" opacity=".6"/>
+<path fill="{{ fire }}" opacity=".13" d="M176 623L204 670 398 796 367 775ZM369 646L392 626 650 808 588 786ZM1142 607L1169 667 1414 827 1351 781Z"/>
+<circle cx="322" cy="285" r="260" fill="url(#dawn)" opacity=".53"/>
+<use href="#motes" x="287" y="354"/><use href="#motes" x="433" y="528"/><use href="#motes" x="1178" y="440"/>
+<use href="#dove" transform="translate(1130 481)rotate(-24)scale(.8)"/>
+<use href="#dove" transform="translate(1261 414)rotate(-9)scale(1.32)"/>
+<use href="#dove" transform="translate(1398 266)rotate(-13)scale(.61)"/>
+<use href="#dove" transform="translate(240 380)rotate(14)scale(-1.02 1.02)"/>
+<path d="M643 797H955L1043 876 721 868Z" fill="{{ iron }}" opacity=".43"/>
+<g transform="translate(800 790)" stroke="{{ brass }}" stroke-width="3">
+  <path fill="{{ marble }}" d="M-161 11L-138-13H-113V-56H-124V-68H124V-56H113V-13H138L161 11Z"/>
+  <path fill="{{ shade }}" d="M88-13V-55H112V-13H139L159 10H125ZM-112-56H112V-46Z"/>
+  <path d="M-150 0H150M-139-12H139M-95-29H95" stroke-width="5" stroke-dasharray="3 7"/>
+  <use href="#hub" transform="translate(0 -32)scale(.66)"/>
+</g>
+<path fill="{{ honey }}" stroke="{{ brass }}" stroke-width="3" d="M640 801H960L994 832H606Z"/>
+<path fill="{{ brass }}" d="M606 832H994V841H606Z"/>
+<path fill="{{ iron }}" opacity=".3" d="M688 807L870 810 947 827 737 820Z"/>
+<g transform="translate(-18 98)">
+<path fill="{{ c.completed }}" d="M766 710Q807 676 826 688L799 709 827 710 850 688 849 704 831 715Z"/>
+<path d="M715 720L889 706M770 702L883 720M850 720L741 710" stroke="{{ c.completed }}" stroke-width="4"/>
+<use href="#flower" transform="translate(736 716)rotate(-55)"/>
+<use href="#flower" transform="translate(762 708)rotate(-11)"/>
+<use href="#flower" transform="translate(844 718)rotate(25)"/>
+<use href="#flower" transform="translate(875 711)rotate(64)"/>
+</g>
+<use href="#stand" transform="translate(118 873)scale(1.47)"/>
+<use href="#stand" transform="translate(283 945)scale(1.18)"/>
+<use href="#stand" transform="translate(1490 902)scale(1.65)"/>
+<path d="M126 748C177 709 78 668 163 584Q96 676 149 699Q159 728 126 748M1498 761Q1452 714 1514 642Q1463 715 1499 744Z" fill="{{ light }}" opacity=".76"/>
+<path fill="{{ red }}" d="M476 856q17-14 30 1-23 13-30-1M535 791q10 9 20 4-7 12-20-4M1117 795q15-14 32-10-8 19-32 10M1317 913q14-22 34-15-9 14-34 15"/>
+</svg>

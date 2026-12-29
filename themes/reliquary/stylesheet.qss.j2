@@ -1,0 +1,58 @@
+/* Reliquary: brass rules under the headers, and bars cast with a lit edge. */
+
+{% set daylight = c == theme.light %}
+{% set brass = c.outline if daylight else c.outline | mix(c.accent, 0.35) %}
+{% set shine = c.base if daylight else c.text %}
+{% set shade = c.accent_hover if daylight else c.base %}
+QToolBar, QHeaderView::section {
+    border-bottom-color: {{ brass | mix(c.window, 0.35) }};
+}
+
+QGroupBox {
+    border-color: {{ brass | mix(c.window, 0.6) }};
+}
+
+QProgressBar::chunk:enabled {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 {{ c.progress | mix(shine, 0.35) }}, stop: 0.12 {{ c.progress }},
+        stop: 0.8 {{ c.progress }}, stop: 1 {{ c.progress | mix(shade, 0.35) }});
+}
+
+QGroupBox::title:enabled, TransferListFiltersWidget QCheckBox:enabled {
+    color: {{ c.accent }};
+}
+
+QTabBar::tab:selected:enabled, PropertiesWidget > QPushButton:pressed:enabled {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+{% if daylight %}
+        stop: 0 {{ c.select | mix(c.base, 0.56) }}, stop: 1 {{ c.select }});
+{% else %}
+        stop: 0 {{ c.select }}, stop: 1 {{ c.select | mix(c.window, 0.4) }});
+{% endif %}
+    color: {{ c.on_select }};
+    border-bottom-color: {{ c.accent }};
+}
+
+QToolBar, QStatusBar, QHeaderView::section:!hover {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 {{ c.raised }}, stop: 1 {{ c.window }});
+}
+
+QDialog QPushButton:enabled:!default:!hover:!pressed:!checked {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 {{ c.raised }}, stop: 1 {{ c.window }});
+}
+
+QPushButton:default:enabled:!hover:!pressed {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+{% if daylight %}
+        stop: 0 {{ c.accent }}, stop: 1 {{ c.accent_hover }});
+    border-top-color: {{ c.accent | mix(c.base, 0.4) }};
+    border-bottom-color: {{ c.accent_hover }};
+{% else %}
+        stop: 0 {{ c.accent_hover }}, stop: 0.58 {{ c.accent }},
+        stop: 1 {{ c.accent | mix(c.on_accent, 0.14) }});
+    border-top-color: {{ c.on_select }};
+    border-bottom-color: {{ c.outline }};
+{% endif %}
+}
