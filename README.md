@@ -14,7 +14,7 @@ PRs are open too, including the vibe-coded ones. I can't judge, I'm putting outf
 
 - **Add a screenshot.** No pic, no drip.
 - **Actually run it first.** If the text is invisible, that's not minimalism.
-- **One theme per PR.** Please don't spam me lmao, I am one guy.
+- **One theme per PR.** Please don't spam me lmao, I am one person.
 - **Credit whoever you stole the palette from.** Seed back, don't leech.
 
 Something look cursed? Open an issue with a screenshot, your OS and your qBittorrent version. All screenshots are assumed to contain Linux ISOs.
