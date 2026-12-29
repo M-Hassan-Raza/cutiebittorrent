@@ -24,7 +24,7 @@ from tests.lab import lab
 from tests.lab.sheet import contact_sheet
 from tests.lab.shoot import Walk, login, walk
 from tests.lab.stray import colours_of, stray
-from tests.lab.webui_screens import open_app
+from tests.lab.webui_screens import SCREENS, open_app
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, pretty_exceptions_enable=False)
 BUILT = lab.ROOT / "dist"
@@ -103,6 +103,8 @@ def web(
     screen: Annotated[list[str] | None, typer.Option(help="Default: every screen")] = None,
 ) -> None:
     """Build a theme's WebUI, open its screens, and report everything that is wrong."""
+    if unknown := set(screen or ()) - SCREENS.keys():
+        raise typer.BadParameter(f"no screen called {', '.join(sorted(unknown))}")
     lab.need_swarm()
     worn = load(theme)
 
