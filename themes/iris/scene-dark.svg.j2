@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <linearGradient id="beam">
+    <stop stop-color="{{ c.accent | mix(c.base, 0.42) }}"/>
+    <stop offset=".05" stop-color="{{ c.select }}"/>
+    <stop offset=".35" stop-color="{{ c.hover }}"/>
+    <stop offset="1" stop-color="{{ c.base }}"/>
+  </linearGradient>
+  <path fill="{{ c.base }}" d="M0 0h1440v900H0z"/>
+  <g transform="skewX(-32)">
+    <path fill="url(#beam)" d="M1010 0h480v900h-480z"/>
+    <path stroke="{{ c.accent }}" stroke-width="2" d="M1010 0v900"/>
+  </g>
+</svg>
