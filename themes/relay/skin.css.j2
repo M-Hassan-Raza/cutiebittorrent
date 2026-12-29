@@ -1,0 +1,33 @@
+:root {
+    --ring: {{ c.accent | mix(c.base, 0.73) }};
+}
+
+body:has(#loginform) #main {
+    background-color: var(--raised);
+    border-color: var(--line);
+    box-shadow: 0 12px 40px {{ c.base.dark | alpha(0.12) }};
+}
+
+.dynamicTableFixedHeaderDiv table {
+    background-color: var(--base);
+}
+
+.dynamicTable th {
+    border-right-color: transparent;
+}
+
+.dynamicTable th:hover {
+    background-color: var(--hover);
+}
+
+.tab-menu li.selected a {
+    color: var(--accent);
+}
+
+.propertiesTabContent fieldset {
+    background-color: var(--base);
+}
+
+.propertiesTabContent .generalLabel {
+    color: var(--muted);
+}

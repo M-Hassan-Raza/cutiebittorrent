@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <radialGradient id="edge" gradientUnits="userSpaceOnUse" cx="1130" cy="1660" r="1350">
+    <stop offset=".74" stop-color="{{ c.base }}"/>
+    <stop offset=".98" stop-color="{{ c.select }}"/>
+    <stop offset="1" stop-color="{{ c.accent | mix(c.base, 0.63) }}"/>
+  </radialGradient>
+  <path fill="{{ c.window }}" d="M0 0h1440v900H0z"/>
+  <circle cx="1130" cy="1660" r="1350" fill="url(#edge)"/>
+</svg>
