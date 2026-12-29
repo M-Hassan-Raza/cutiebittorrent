@@ -1,8 +1,9 @@
 """Look at themes on the real qBittorrent: `uv run python -m tests.lab --help`.
 
-Needs Docker, Google Chrome, and for the desktop app the images described in tests/desktop.
+Needs Docker and Google Chrome. The desktop app comes in images it builds from tests/desktop.
 """
 
+import json
 import shutil
 import subprocess
 import sys
@@ -90,6 +91,24 @@ def check(theme: Annotated[list[str] | None, typer.Argument(help="Default: all")
     if failed:
         raise typer.Exit(1)
     typer.echo("Ready for a pull request. Add a screenshot!")
+
+
+@app.command()
+def affected(
+    since: Annotated[str, typer.Argument(help="A branch or commit, such as origin/main.")],
+) -> None:
+    """Print the themes a change can touch, as JSON: the ones it edits, or all if it is shared."""
+    changed = subprocess.run(
+        ["git", "diff", "--name-only", f"{since}...HEAD"],
+        cwd=lab.ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.splitlines()
+    code = [Path(file) for file in changed if not file.endswith((".md", ".webp"))]
+    own = {file.parts[1] for file in code if file.parts[0] == "themes"}
+    shared = any(file.parts[0] != "themes" for file in code)
+    typer.echo(json.dumps([slug for slug in slugs() if shared or slug in own]))
 
 
 @app.command()

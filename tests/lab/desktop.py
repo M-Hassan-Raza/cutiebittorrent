@@ -5,8 +5,15 @@ from pathlib import Path
 
 from tests.lab import lab
 
-IMAGE = "cutie-desktop"
-VERSIONS = ("4.6.4", "5.0.2", "5.1.4", "5.2.1", "5.3.2")
+# Every version we test, and the Linux release that ships it.
+VERSIONS = {
+    "4.6.4": "alpine:3.20",
+    "5.0.2": "alpine:3.21",
+    "5.1.4": "alpine:3.23",
+    "5.2.1": "alpine:3.24",
+    "5.3.2": "debian:sid",
+}
+RECIPES = lab.ROOT / "tests" / "desktop"
 # What the probe has to have found in every version. It walks more, but this must never go missing.
 REQUIRED = {
     *(f"details-{tab}" for tab in ("general", "trackers", "peers", "http-sources", "content")),
@@ -37,6 +44,17 @@ REQUIRED = {
 }
 
 
+def _image(version: str) -> str:
+    """An image with that version of the app, built the first time it is needed."""
+    image = f"cutie-desktop:{version}"
+    if not lab.docker("images", "-q", image):
+        system, _, release = VERSIONS[version].partition(":")
+        recipe = str(RECIPES / f"Dockerfile.{system}")
+        tag = ("-t", image, "--build-arg", f"RELEASE={release}")
+        lab.docker("build", *tag, "-f", recipe, str(RECIPES))
+    return image
+
+
 def photograph(
     version: str, out: Path, theme: Path | None = None, *, scheme: str = "light", limit: int = 400
 ) -> list[Path]:
@@ -55,12 +73,16 @@ def photograph(
             if theme
             else ()
         ),
-        *("--entrypoint", "sh", f"{IMAGE}:{version}"),
+        *("--entrypoint", "sh", _image(version)),
         *("-c", "mkdir -p /data && sh /fixtures/client.sh /data && exec sh /probe/run.sh"),
     )
     try:
         client = lab.connect(name)
         lab.until(lambda: client.app.version, f"{name} did not start")
+        if client.app.version != f"v{version}":
+            raise RuntimeError(
+                f"{VERSIONS[version]} now ships {client.app.version}: update VERSIONS in {__file__}"
+            )
         lab.populate(client)
         (out / "go").touch()
         lab.until((out / "done").exists, f"{name} never finished its walk", limit)
