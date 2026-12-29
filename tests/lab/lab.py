@@ -8,6 +8,7 @@ import time
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
+from urllib.request import urlopen
 from uuid import uuid4
 
 import qbittorrentapi
@@ -16,7 +17,8 @@ from tests.lab import fixtures
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "tests" / "shots" / "fixtures"
-NETWORK = "cutie-lab"
+PREFIX = "cutie-lab-"  # on every container, so the lab never touches anyone else's
+NETWORK = f"{PREFIX}network"
 NOX = "qbittorrentofficial/qbittorrent-nox"
 NOX_VERSIONS = {"5.0": "5.0.5-1", "5.1": "5.1.4-2", "5.2": "5.2.4-1", "5.3": "5.3.2-1"}
 
@@ -59,16 +61,30 @@ def until(ready: Callable[[], object], what: str, seconds: float = 60) -> None:
         try:
             if ready():
                 return
-        except (qbittorrentapi.APIConnectionError, qbittorrentapi.HTTPError):
+        except (qbittorrentapi.APIConnectionError, qbittorrentapi.HTTPError, OSError):
             pass
         time.sleep(0.4)
     raise TimeoutError(what)
 
 
+def start(name: str, *args: str) -> None:
+    """Run a container of the lab. Its name marks it as ours, for when `down` removes it."""
+    network = ("--network", NETWORK, "--network-alias", name)
+    docker("run", "-d", "--name", f"{PREFIX}{name}", *network, *args)
+
+
+def remove(name: str) -> None:
+    docker("rm", "-f", "-v", f"{PREFIX}{name}", check=False)
+
+
+def connect(name: str) -> qbittorrentapi.Client:
+    address = docker("port", f"{PREFIX}{name}", "8080").splitlines()[0]
+    return qbittorrentapi.Client(host=f"http://{address}")
+
+
 def nox(
     name: str,
     version: str,
-    port: int | None,
     script: str,
     *,
     tracker: bool = False,
@@ -80,16 +96,10 @@ def nox(
     config = CONFIG.format(
         tracker=str(tracker).lower(), open=str(not login).lower(), themed=str(themed).lower()
     )
-    docker("rm", "-f", name, check=False)
-    docker(
-        "run",
-        "-d",
-        "--name",
+    start(
         name,
-        "--network",
-        NETWORK,
         "-p",
-        f"127.0.0.1:{port or ''}:8080",
+        "127.0.0.1::8080",
         "-e",
         "QBT_LEGAL_NOTICE=confirm",
         "-e",
@@ -107,9 +117,10 @@ def nox(
         '&& echo "$LAB_CONFIG" > /config/qBittorrent/config/qBittorrent.conf '
         f"&& sh /fixtures/{script} /data && chmod -R 777 /data /config && exec /entrypoint.sh",
     )
-    address = docker("port", name, "8080").splitlines()[0]
-    client = qbittorrentapi.Client(host=f"http://{address}")
-    if not login:
+    client = connect(name)
+    if login:
+        until(lambda: "loginform" in urlopen(client.host).read().decode(), f"{name} has no login")
+    else:
         until(lambda: client.app.version, f"{name} did not start")
     return client
 
@@ -125,7 +136,7 @@ def need_swarm() -> None:
             "No Docker? See https://docs.docker.com/get-started/get-docker/"
         ) from None
     running = docker("ps", "--format", "{{.Names}}", "--filter", f"network={NETWORK}").split()
-    if not {"seeder", "feeds"} <= set(running):
+    if not {f"{PREFIX}seeder", f"{PREFIX}feeds"} <= set(running):
         start_swarm()
 
 
@@ -133,14 +144,10 @@ def start_swarm() -> None:
     """The seeder (which is also the tracker) and a web server for the RSS feed."""
     fixtures.write(FIXTURES)
     docker("network", "create", NETWORK, check=False)
-    docker("rm", "-f", "feeds", check=False)
-    docker(
-        "run",
-        "-d",
-        "--name",
+    for name in ("feeds", "seeder"):
+        remove(name)
+    start(
         "feeds",
-        "--network",
-        NETWORK,
         "-v",
         f"{FIXTURES}:/www:ro",
         "alpine:3.23",
@@ -149,7 +156,7 @@ def start_swarm() -> None:
         "busybox-extras httpd -f -p 80 -h /www || "
         "(apk add -q busybox-extras && busybox-extras httpd -f -p 80 -h /www)",
     )
-    seeder = nox("seeder", "5.3.2-1", 18999, "seeder.sh", tracker=True)
+    seeder = nox("seeder", NOX_VERSIONS["5.3"], "seeder.sh", tracker=True)
     for index, torrent in enumerate(fixtures.TORRENTS):
         if torrent.seeded:
             add(seeder, index, is_skip_checking=True)
@@ -161,9 +168,8 @@ def add(client: qbittorrentapi.Client, index: int, **options: object) -> None:
 
 def populate(client: qbittorrentapi.Client) -> None:
     """Give a client the whole collection, connected to the seeder."""
-    address = docker(
-        "inspect", "-f", "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}", "seeder"
-    )
+    where = "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}"
+    address = docker("inspect", "-f", where, f"{PREFIX}seeder")
     for category in {t.category for t in fixtures.TORRENTS if t.category}:
         client.torrents_create_category(name=category)
     for index, torrent in enumerate(fixtures.TORRENTS):
@@ -185,9 +191,16 @@ def populate(client: qbittorrentapi.Client) -> None:
     until(checked, "torrents never finished checking", 90)
     hashes = {t.name: t.hash for t in client.torrents_info()}
     client.torrents_stop([hashes[t.name] for t in fixtures.TORRENTS if t.stopped])
-    client.torrents_add_peers(
-        peers=[f"{address}:6881"], torrent_hashes=[hashes[t.name] for t in fixtures.TORRENTS]
-    )
+    seeded = {t.name for t in fixtures.TORRENTS if t.downloads}
+
+    def connected() -> bool:
+        # Both sides may dial at once and hang up on each other, and then wait a minute.
+        alone = [t.hash for t in client.torrents_info() if t.name in seeded and not t.num_seeds]
+        if alone:
+            client.torrents_add_peers(peers=[f"{address}:6881"], torrent_hashes=alone)
+        return not alone
+
+    until(connected, "torrents never found the seeder", 90)
     client.app_set_preferences(
         {"rss_processing_enabled": True, "rss_auto_downloading_enabled": True}
     )
@@ -206,9 +219,9 @@ def populate(client: qbittorrentapi.Client) -> None:
 
 
 def tear_down() -> None:
-    names = docker("ps", "-aq", "--filter", f"network={NETWORK}").split()
+    names = docker("ps", "-aq", "--filter", f"network={NETWORK}", "--filter", f"name=^{PREFIX}")
     if names:
-        docker("rm", "-f", *names)
+        docker("rm", "-f", "-v", *names.split())
     docker("network", "rm", NETWORK, check=False)
 
 
@@ -225,7 +238,6 @@ def web_client(line: str, webui: Path, *, login: bool = False) -> Iterator[str]:
         client = nox(
             name,
             NOX_VERSIONS[line],
-            None,
             "client.sh",
             mounts=(f"{webui}:/webui:ro",),
             login=login,
@@ -235,4 +247,4 @@ def web_client(line: str, webui: Path, *, login: bool = False) -> Iterator[str]:
             populate(client)
         yield client.host
     finally:
-        docker("rm", "-f", "-v", name, check=False)
+        remove(name)
