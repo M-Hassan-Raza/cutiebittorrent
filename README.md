@@ -25,6 +25,9 @@ qBittorrent is built with Qt, and Qt is pronounced "cute", so really this was in
 <td width="50%" valign="top"><img src="docs/oathbound.webp" alt="Oathbound: login page and main window, light and dark"><br><b>Oathbound</b><br>Bone linen, worn bronze and a moonlit watch on the cloister wall.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/oathbound-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/oathbound-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/oathbound-webui.zip">WebUI</a></td>
 <td width="50%" valign="top"><img src="docs/reliquary.webp" alt="Reliquary: login page and main window, light and dark"><br><b>Reliquary</b><br>Daybreak on alabaster and wine-red silk, candlelight on black iron and gold.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/reliquary-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/reliquary-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/reliquary-webui.zip">WebUI</a></td>
 </tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/scrap-mob.webp" alt="Scrap Mob: login page and main window, light and dark"><br><b>Scrap Mob</b><br>Acid green paint, yellow checks and a scrapyard on caterpillar tracks.<br><b>Download:</b> Desktop app, <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/scrap-mob-light.qbtheme">light</a> or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/scrap-mob-dark.qbtheme">dark</a>, or <a href="https://github.com/M-Hassan-Raza/cutiebittorrent/releases/latest/download/scrap-mob-webui.zip">WebUI</a></td>
+</tr>
 </table>
 
 ### Inspired by Mad Max

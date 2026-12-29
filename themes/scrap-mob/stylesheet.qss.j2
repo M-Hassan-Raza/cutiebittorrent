@@ -1,0 +1,20 @@
+TransferListFiltersWidget QCheckBox:enabled, QGroupBox::title:enabled {
+    color: {{ c.accent2 }};
+    font-weight: 700;
+}
+
+QTabBar::tab:top:selected, PropertiesWidget > QPushButton:pressed {
+    background-color: {{ c.accent }};
+    border-color: {{ c.accent }};
+    color: {{ c.on_accent }};
+}
+
+QToolBar {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 {{ c.raised }}, stop: 0.94 {{ c.window }},
+        stop: 0.95 {{ c.line }}, stop: 1 {{ c.line }});
+}
+
+QPushButton:default:enabled:!hover {
+    border-bottom-color: {{ c.accent | mix(c.on_accent, 0.24) }};
+}

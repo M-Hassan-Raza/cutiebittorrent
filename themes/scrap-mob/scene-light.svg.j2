@@ -1,0 +1,40 @@
+{% extends "themes/scrap-mob/scene-dark.svg.j2" %}
+{% block sky %}
+<stop stop-color="{{ c.completed | mix(c.raised, 0.58) }}"/><stop offset=".14" stop-color="{{ c.completed | mix(c.raised, 0.72) }}"/><stop offset=".52" stop-color="{{ hot }}"/><stop offset=".75" stop-color="{{ yolk }}"/><stop offset="1" stop-color="{{ tin }}"/>
+{% endblock %}
+{% block hour %}
+<circle cx="1214" cy="308" r="230" fill="{{ hot }}"/>
+<path d="M0 374L950 275L338 359L613 353L0 430M809 185L1600 64V99L1058 155L1191 157" fill="{{ hot }}"/>
+<path d="M0 474L200 406L514 530L778 459L1074 544L1136 492L1222 464L1357 527L1600 355V687H0" fill="{{ ochre }}"/>
+<g fill="none" stroke="{{ steel }}">
+<path d="M1411 623V225H1470V619L1411 560L1470 501L1411 442L1470 383L1411 324L1470 265M1148 276L1434 171L1581 296H1148Z" stroke-width="12"/>
+<path d="M1182 297V443L1203 463Q1187 502 1163 464M1235 296V376L1256 394Q1244 431 1216 397" stroke-width="6"/>
+</g>
+<path d="M1194 292L1221 252L1266 293L1291 222L1357 292L1396 193M1477 219L1506 292L1512 245M1423 312V595" stroke="{{ steel }}" stroke-width="6" fill="none"/>
+<use href="#wheel" transform="translate(1235 416) scale(.34)"/>
+<path d="M1100 532L1212 471L1326 531L1389 486L1385 518L1472 493L1596 421V542L1445 616L1168 573Z" fill="{{ ochre | mix(tin, 0.66) }}"/>
+<path d="M1396 218H1481V311H1396Z" fill="{{ yolk }}" stroke="{{ tar }}" stroke-width="9"/><path d="M1409 235H1466V271H1409Z" fill="{{ steel }}"/>
+{% endblock %}
+{% block engine %}
+<g fill="{{ steel }}"><use href="#cloud" transform="translate(-154 -277) scale(.65)"/><use href="#cloud" transform="translate(-90 -342) scale(.57)"/></g>
+<path d="M-124-355L-254-432L-188-359L-214-317L-125-301" fill="{{ tin }}" opacity=".48"/>
+{% endblock %}
+{% block race %}
+<g fill="{{ steel | mix(yolk, 0.57) }}">
+<use href="#cloud" transform="translate(1178 712) scale(.65 .34)"/>
+<use href="#cloud" transform="translate(1461 854) scale(1.4 .55)"/>
+</g>
+<use href="#buggy" transform="translate(1385 776) rotate(-12) scale(.98)"/>
+<use href="#buggy" transform="translate(972 681) rotate(-8) scale(.4)"/>
+<path d="M1332 868L1564 815L1423 880L941 914Z" fill="{{ tar }}"/>
+{% endblock %}
+{% block headlights %}
+<path d="M-40 1L5 34L19 38L-25 6M194 9L182 37L200 34L212 5" fill="{{ hot }}"/>
+{% endblock %}
+
+{% block crew %}
+<path d="M153-151L205-201L194-248L230-256L259-170L194-105Z" fill="{{ lime }}" stroke="{{ tar }}" stroke-width="9"/>
+<path d="M252-153L179-303L142-314L121-377L163-348L181-354L188-401L223-342L208-315L279-164Z" fill="{{ tin }}" stroke="{{ tar }}" stroke-width="8"/>
+<path d="M199-259L229-269L254-235L216-212L192-222L180-243Z" fill="{{ moss }}" stroke="{{ tar }}" stroke-width="7"/>
+<path d="M190-227L224-244M194-218L230-235M157-325L191-331M222-270L205-313" stroke="{{ tar }}" stroke-width="4"/>
+{% endblock %}
