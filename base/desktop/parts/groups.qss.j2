@@ -1,0 +1,31 @@
+/* Group boxes */
+
+QGroupBox {
+    background-color: {{ c.window | mix(c.raised, 0.5) }};
+    border: 1px solid {{ c.line }};
+    border-radius: {{ look.radius }}px;
+    margin-top: 22px;
+    padding: 8px 6px 6px 6px;
+    font-weight: 600;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    color: {{ c.text }};
+    padding: 2px 4px;
+    left: 2px;
+}
+
+QGroupBox::title:disabled {
+    color: {{ c.faint }};
+}
+
+QGroupBox::indicator {
+    margin-right: 3px;
+}
+
+/* A group nested in a group reads as one card, not a box in a box. */
+QGroupBox QGroupBox {
+    background-color: transparent;
+}

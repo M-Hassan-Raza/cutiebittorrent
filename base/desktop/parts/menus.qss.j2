@@ -1,0 +1,63 @@
+/* Menus. Entries with three states, such as tags, are a widget class of qBittorrent's own. */
+
+QMenuBar {
+    background-color: {{ c.window }};
+    color: {{ c.text }};
+    padding: 2px 4px;
+}
+
+QMenuBar::item {
+    background-color: transparent;
+    padding: 5px 9px;
+    border-radius: {{ [look.radius, 4] | min }}px;
+}
+
+QMenuBar::item:selected, QMenuBar::item:pressed {
+    background-color: {{ c.hover }};
+    color: {{ c.on_select }};
+}
+
+QMenu {
+    background-color: {{ c.raised }};
+    color: {{ c.text }};
+    border: 1px solid {{ c.outline | mix(c.raised, 0.45) }};
+    padding: 5px;
+}
+
+QMenu::item, TriStateWidget::item {
+    padding: 6px 26px 6px 10px;
+    border-radius: {{ [look.radius, 4] | min }}px;
+}
+
+QMenu::item:selected, TriStateWidget::item:selected {
+    background-color: {{ c.select }};
+    color: {{ c.on_select }};
+}
+
+QMenu::item:disabled, TriStateWidget::item:disabled {
+    background-color: transparent;
+    color: {{ c.faint }};
+}
+
+QMenu::icon {
+    padding-left: 8px;
+}
+
+QMenu::separator {
+    height: 1px;
+    background-color: {{ c.line }};
+    margin: 5px 8px;
+}
+
+QMenu::indicator, TriStateWidget::indicator {
+    width: 14px;
+    height: 14px;
+    margin-left: 6px;
+}
+
+QMenu::right-arrow {
+    image: url(:/uitheme/controls/arrow-right.svg);
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+}

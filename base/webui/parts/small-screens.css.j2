@@ -1,0 +1,46 @@
+/* Phones and tablets. Upstream has no layout for them, but almost everything it does can fit. */
+
+@media (max-width: 600px) {
+    #desktop {
+        min-width: 0;
+    }
+
+    #filtersColumn {
+        max-width: 120px;
+    }
+}
+
+@media (max-width: 900px) {
+    #desktopFooter td.speedLabel {
+        min-width: 0;
+        white-space: nowrap;
+    }
+}
+
+/* Fingers need about 44px, whatever the size of the screen. */
+@media (pointer: coarse) {
+    :is(input, select, textarea):not([type="checkbox"], [type="radio"], [type="range"]) {
+        font-size: 16px;
+    }
+
+    .mochaToolButton {
+        box-sizing: content-box;
+        margin-right: 0;
+        padding: 10px;
+    }
+
+    :is(#desktopNavbar > ul > li > a, #mainWindowTabs .tab-menu li a, ul.filterList span.link) {
+        padding-block: 12px;
+    }
+
+    .mochaControls {
+        right: 0;
+        top: 0;
+        width: auto;
+    }
+
+    .mochaCloseButton {
+        box-sizing: content-box;
+        padding: 11px;
+    }
+}

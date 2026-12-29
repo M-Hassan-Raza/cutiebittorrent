@@ -1,0 +1,135 @@
+/* Text and number inputs */
+
+QLineEdit, QAbstractSpinBox, QComboBox, QTextEdit, QPlainTextEdit {
+    background-color: {{ c.base }};
+    color: {{ c.text }};
+    border: 1px solid {{ c.outline }};
+    border-radius: {{ [look.radius, 8] | min }}px;
+    selection-background-color: {{ c.accent }};
+    selection-color: {{ c.on_accent }};
+}
+
+QLineEdit {
+    lineedit-clear-button-icon: url(:/uitheme/controls/close.svg);
+    padding: 4px 7px;
+}
+
+QTextEdit, QPlainTextEdit {
+    padding: 4px;
+}
+
+QLineEdit:focus, QAbstractSpinBox:focus, QComboBox:focus, QTextEdit:focus, QPlainTextEdit:focus {
+    border-color: {{ c.accent }};
+}
+
+QLineEdit:disabled, QAbstractSpinBox:disabled, QComboBox:disabled, QTextEdit:disabled,
+QPlainTextEdit:disabled {
+    background-color: {{ c.window | mix(c.raised, 0.5) }};
+    color: {{ c.faint }};
+    border-color: {{ c.line }};
+}
+
+QLineEdit[readOnly="true"], QTextEdit[readOnly="true"], QPlainTextEdit[readOnly="true"] {
+    border-color: {{ c.line }};
+}
+
+/* Editors inside another control must not draw a second frame. */
+QAbstractSpinBox QLineEdit, QComboBox QLineEdit {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+}
+
+QAbstractSpinBox {
+    padding: 4px 22px 4px 7px;
+}
+
+QAbstractSpinBox::up-button, QAbstractSpinBox::down-button {
+    subcontrol-origin: border;
+    background-color: transparent;
+    border: none;
+    width: 20px;
+}
+
+QAbstractSpinBox::up-button {
+    subcontrol-position: top right;
+    margin: 2px 2px 0 0;
+}
+
+QAbstractSpinBox::down-button {
+    subcontrol-position: bottom right;
+    margin: 0 2px 2px 0;
+}
+
+QAbstractSpinBox::up-button:hover, QAbstractSpinBox::down-button:hover {
+    background-color: {{ c.hover }};
+    border-radius: {{ [look.radius, 3] | min }}px;
+}
+
+QAbstractSpinBox::up-arrow {
+    image: url(:/uitheme/controls/arrow-up.svg);
+    width: 9px;
+    height: 9px;
+}
+
+QAbstractSpinBox::down-arrow {
+    image: url(:/uitheme/controls/arrow-down.svg);
+    width: 9px;
+    height: 9px;
+}
+
+QAbstractSpinBox::up-arrow:disabled, QAbstractSpinBox::up-arrow:off {
+    image: url(:/uitheme/controls/arrow-up-off.svg);
+}
+
+QAbstractSpinBox::down-arrow:disabled, QAbstractSpinBox::down-arrow:off {
+    image: url(:/uitheme/controls/arrow-down-off.svg);
+}
+
+QComboBox {
+    padding: 4px 24px 4px 8px;
+}
+
+QComboBox:hover {
+    border-color: {{ c.accent }};
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: center right;
+    border: none;
+    width: 22px;
+}
+
+QComboBox::down-arrow {
+    image: url(:/uitheme/controls/arrow-down.svg);
+    width: 10px;
+    height: 10px;
+}
+
+QComboBox::down-arrow:disabled {
+    image: url(:/uitheme/controls/arrow-down-off.svg);
+}
+
+/* A list, not the menu that some styles show instead: that one ignores the colours below. */
+QComboBox {
+    combobox-popup: 0;
+}
+
+QComboBox QAbstractItemView {
+    background-color: {{ c.raised }};
+    color: {{ c.text }};
+    border: 1px solid {{ c.outline }};
+    border-radius: 0;
+    padding: 3px;
+    selection-background-color: {{ c.select }};
+    selection-color: {{ c.on_select }};
+}
+
+/* Editors that sit in a table row have only the row's height to work with. */
+AdvancedSettings QAbstractSpinBox, AdvancedSettings QComboBox, AdvancedSettings QLineEdit,
+TorrentContentWidget QComboBox {
+    border-color: transparent;
+    padding-top: 0;
+    padding-bottom: 0;
+}

@@ -1,0 +1,31 @@
+/* Check boxes and radio buttons */
+
+QCheckBox, QRadioButton {
+    spacing: 7px;
+    padding: 2px 0;
+}
+
+QCheckBox::indicator, QRadioButton::indicator, QGroupBox::indicator, QMenu::indicator,
+QAbstractItemView::indicator {
+    width: 14px;
+    height: 14px;
+}
+
+{% for view in ["QCheckBox", "QGroupBox", "QMenu", "TriStateWidget", "QAbstractItemView"] %}
+{{ view }}::indicator:unchecked { image: url(:/uitheme/controls/check-off.svg); }
+{{ view }}::indicator:unchecked:hover { image: url(:/uitheme/controls/check-hover.svg); }
+{{ view }}::indicator:checked { image: url(:/uitheme/controls/check-on.svg); }
+{{ view }}::indicator:indeterminate { image: url(:/uitheme/controls/check-mixed.svg); }
+{{ view }}::indicator:unchecked:disabled { image: url(:/uitheme/controls/check-off-disabled.svg); }
+{{ view }}::indicator:checked:disabled { image: url(:/uitheme/controls/check-on-disabled.svg); }
+{{ view }}::indicator:indeterminate:disabled { image: url(:/uitheme/controls/check-mixed-disabled.svg); }
+{% endfor %}
+
+{% for view in ["QRadioButton", "QMenu"] %}
+{% set state = ":exclusive" if view == "QMenu" else "" %}
+{{ view }}::indicator{{ state }}:unchecked { image: url(:/uitheme/controls/radio-off.svg); }
+{{ view }}::indicator{{ state }}:unchecked:hover { image: url(:/uitheme/controls/radio-hover.svg); }
+{{ view }}::indicator{{ state }}:checked { image: url(:/uitheme/controls/radio-on.svg); }
+{{ view }}::indicator{{ state }}:unchecked:disabled { image: url(:/uitheme/controls/radio-off-disabled.svg); }
+{{ view }}::indicator{{ state }}:checked:disabled { image: url(:/uitheme/controls/radio-on-disabled.svg); }
+{% endfor %}

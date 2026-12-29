@@ -1,0 +1,221 @@
+/* Form controls */
+
+input[type="search"],
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="datetime-local"],
+textarea,
+select {
+    background-color: var(--base);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-control);
+    color: var(--text);
+    padding: 3px 7px;
+}
+
+/* One height, 26px, for everything that can share a row. It is upstream's own, and its dialogs are
+   sized to hold exactly that. */
+:is(input, button, select):not([type="checkbox"], [type="radio"], [type="range"]) {
+    line-height: 18px;
+}
+
+/* Browsers put their own arrow hard against the edge, in their own colour. `:where` keeps this as
+   weak as a plain `select`, so the places where upstream sizes one differently still can. */
+select:where(:not([multiple])),
+.vsb-main button {
+    appearance: none;
+    background: var(--base) url("chevron.svg?v={{ theme.slug }}") right 8px center / 10px no-repeat;
+    padding: 3px 8px;
+    text-overflow: ellipsis;
+}
+
+/* Whatever the size, the arrow needs its room. */
+select:not([multiple]) {
+    padding-right: 26px;
+}
+
+input[type="range"] {
+    accent-color: var(--accent);
+}
+
+textarea:read-only {
+    background-color: var(--soft);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+:is(input, textarea, select):not([type="checkbox"], [type="radio"], [type="range"]):focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--ring);
+    outline: none;
+}
+
+:is(input, textarea, select):disabled {
+    background-color: var(--soft);
+    border-color: var(--line);
+    color: var(--faint);
+}
+
+select:disabled:not([multiple]) {
+    background-image: url("chevron-off.svg?v={{ theme.slug }}");
+}
+
+input[type="button"],
+input[type="submit"],
+input::file-selector-button,
+button:not(.categoryToggle) {
+    background-color: var(--raised);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-control);
+    color: var(--text);
+    font-weight: 500;
+    padding: 3px 14px;
+    transition:
+        background-color 0.12s,
+        border-color 0.12s;
+}
+
+:is(input[type="button"], input[type="submit"], button:not(.categoryToggle)):hover:not(:disabled) {
+    background-color: var(--hover);
+    border-color: var(--accent);
+}
+
+:is(input[type="button"], input[type="submit"], button:not(.categoryToggle)):active:not(:disabled) {
+    background-color: var(--select);
+    color: var(--on-select);
+}
+
+:is(input[type="button"], input[type="submit"], button:not(.categoryToggle)):disabled {
+    background-color: var(--soft);
+    border-color: var(--line);
+    color: var(--faint);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    appearance: none;
+    background: var(--base) center / 100% no-repeat;
+    border: 1px solid var(--outline);
+    flex-shrink: 0;
+    height: 15px;
+    vertical-align: -6px; /* upstream's 3px margin counts towards the baseline */
+    width: 15px;
+}
+
+input[type="checkbox"] {
+    border-radius: {{ [look.radius, 4] | min }}px;
+}
+
+input[type="radio"] {
+    border-radius: 50%;
+}
+
+input[type="radio"] {
+    margin-bottom: 3px !important; /* the page sets it inline, which lifts the button off its line */
+}
+
+input[type="radio"] + label {
+    margin-left: 3px;
+}
+
+:is(input[type="checkbox"], input[type="radio"]):hover:not(:disabled) {
+    border-color: var(--accent);
+}
+
+:is(input[type="checkbox"], input[type="radio"]):is(:checked, :indeterminate) {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+{% set ink = c.on_accent | replace("#", "%23") %}
+input[type="checkbox"]:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.3 6 9.8l4.6-5.2' fill='none' stroke='{{ ink }}' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+input[type="checkbox"]:indeterminate {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7h6' stroke='{{ ink }}' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+input[type="radio"]:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Ccircle cx='7' cy='7' r='2.9' fill='{{ ink }}'/%3E%3C/svg%3E");
+}
+
+:is(input[type="checkbox"], input[type="radio"]):disabled {
+    background-color: var(--soft);
+    border-color: {{ c.outline | mix(c.window, 0.5) }};
+}
+
+:is(input[type="checkbox"], input[type="radio"]):disabled:is(:checked, :indeterminate) {
+    background-color: var(--faint);
+}
+
+fieldset,
+fieldset.settings {
+    background-color: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin: 6px 2px;
+    padding: 4px 10px 8px;
+}
+
+fieldset fieldset {
+    background-color: transparent;
+}
+
+fieldset.settings legend {
+    color: var(--text);
+    font-weight: 600;
+    margin-left: 0;
+    padding: 2px 6px;
+}
+
+hr {
+    background-color: var(--line);
+}
+
+pre {
+    background-color: var(--base);
+    border-color: var(--line);
+    border-radius: var(--radius-small);
+    color: var(--text);
+}
+
+/* A text field with a drop-down laid over it: the pair has one frame. */
+.select-watched-folder-editable {
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-control);
+    height: 24px;
+    overflow: hidden;
+}
+
+.select-watched-folder-editable :is(input[type="text"], select) {
+    border: none;
+    border-radius: 0;
+    box-sizing: border-box;
+    height: 100%;
+}
+
+/* The log's level picker is a button dressed as a drop-down, so it gets the same arrow. */
+.vsb-main button {
+    padding: 3px 26px 3px 8px;
+}
+
+.vsb-main .caret {
+    display: none;
+}
+
+/* High-contrast modes drop our tick marks and focus rings, so hand both back to the system. */
+@media (forced-colors: active) {
+    :is(input[type="checkbox"], input[type="radio"], select:not([multiple])) {
+        appearance: auto;
+    }
+
+    :is(input, textarea, select):focus {
+        outline: 2px solid Highlight;
+    }
+}

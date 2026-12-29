@@ -1,0 +1,96 @@
+/* Windows and containers */
+
+/* macOS leaves the main window's own background to the system, so its content needs one too. */
+QMainWindow, QMainWindow > QWidget#centralWidget, QDialog, QMessageBox, QStackedWidget {
+    background-color: {{ c.window }};
+    color: {{ c.text }};
+}
+
+QScrollArea, QScrollArea > QWidget > QWidget, QAbstractScrollArea::corner {
+    background-color: transparent;
+    border: none;
+}
+
+QLabel, QCheckBox, QRadioButton {
+    background-color: transparent;
+    color: {{ c.text }};
+}
+
+QLabel:disabled, QCheckBox:disabled, QRadioButton:disabled, QGroupBox:disabled {
+    color: {{ c.faint }};
+}
+
+/* The panel in the banned and allowed IP dialogs */
+.QFrame[frameShape="2"] {
+    background-color: {{ c.base }};
+    border: 1px solid {{ c.line }};
+}
+
+/* Horizontal and vertical rules */
+QFrame[frameShape="4"], QFrame[frameShape="5"] {
+    background-color: {{ c.line }};
+    border: none;
+}
+
+QFrame[frameShape="4"] {
+    max-height: 1px;
+}
+
+QFrame[frameShape="5"] {
+    max-width: 1px;
+}
+
+/* A palette only reaches the focused window, so what qBittorrent paints from it needs saying here
+   too, or it turns to the system's colours whenever a dialog opens. */
+PropertiesWidget {
+    background-color: {{ c.window }};
+    /* Its tabs. Closed at startup, qBittorrent gives it a height from before they were laid out. */
+    min-height: 2em;
+}
+
+SpeedPlotView {
+    background-color: {{ c.base }};
+    color: {{ c.text }};
+    border: none;
+}
+
+/* Before 5.2 the pieces bars had no colours of their own to set. */
+PiecesBar {
+    background-color: {{ c.line }};
+    selection-background-color: {{ c.progress }};
+}
+
+/* Icons that Qt would otherwise take from the system */
+QMessageBox {
+    messagebox-critical-icon: url(:/uitheme/icons/error.svg);
+    messagebox-information-icon: url(:/uitheme/icons/help-about.svg);
+    messagebox-question-icon: url(:/uitheme/icons/help-about.svg);
+    messagebox-warning-icon: url(:/uitheme/icons/dialog-warning.svg);
+}
+
+QDialogButtonBox {
+    dialogbuttonbox-buttons-have-icons: 0;
+}
+
+QToolTip {
+    background-color: {{ c.raised }};
+    color: {{ c.text }};
+    border: 1px solid {{ c.outline }};
+    padding: 4px 6px;
+}
+
+QSplitter::handle {
+    background-color: {{ c.line }};
+}
+
+QSplitter::handle:horizontal {
+    width: 1px;
+}
+
+QSplitter::handle:vertical {
+    height: 1px;
+}
+
+QSplitter::handle:hover {
+    background-color: {{ c.outline }};
+}

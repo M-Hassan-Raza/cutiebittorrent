@@ -1,0 +1,74 @@
+/* Type */
+
+body,
+#desktopFooter {
+    font-family: var(--font);
+    line-height: calc(18 / 13); /* fonts disagree on what is normal, and upstream sizes for 18px */
+}
+
+body {
+    background-color: var(--window);
+    color: var(--text);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3,
+h4,
+legend,
+.filterTitle,
+.tab-menu,
+.dynamicTable th {
+    font-family: var(--font-heading);
+    font-weight: 600;
+{% if look.headings == "caps" %}
+    letter-spacing: 0.04em;
+{% endif %}
+}
+
+{% if look.headings == "caps" %}
+.filterTitle,
+.tab-menu,
+.dynamicTable th,
+fieldset legend {
+    text-transform: uppercase;
+}
+{% else %}
+.filterTitle {
+    text-transform: none;
+}
+{% endif %}
+
+a {
+    color: var(--accent);
+}
+
+p a:hover,
+td a:hover,
+label a:hover {
+    color: var(--accent-hover);
+}
+
+#noscript {
+    color: var(--error);
+}
+
+::selection {
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+{% if look.headings == "caps" %}
+
+/* Spaced capitals suit alphabets that have them, and break joined or stacked scripts. */
+:root:is(:lang(ar), :lang(fa), :lang(he), :lang(th), :lang(ka), :lang(hi)) * {
+    letter-spacing: normal;
+    text-transform: none;
+}
+{% endif %}

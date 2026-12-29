@@ -1,0 +1,66 @@
+/* Toolbar */
+
+QToolBar {
+    background-color: {{ c.window }};
+    border: none;
+    border-bottom: 1px solid {{ c.line }};
+    padding: 4px 6px;
+    spacing: 3px;
+}
+
+QToolBar::separator {
+    background-color: {{ c.line }};
+    width: 1px;
+    margin: 5px 5px;
+}
+
+/* On macOS qBittorrent draws the separators itself, as widgets one pixel wide. */
+QToolBar > QWidget[maximumWidth="1"] {
+    background-color: {{ c.line }};
+}
+
+QToolButton {
+    background-color: transparent;
+    color: {{ c.text }};
+    border: 1px solid transparent;
+    border-radius: {{ [look.radius, 8] | min }}px;
+    padding: 4px;
+}
+
+QToolButton:hover {
+    background-color: {{ c.hover }};
+}
+
+QToolButton:pressed, QToolButton:checked {
+    background-color: {{ c.select }};
+    color: {{ c.on_select }};
+}
+
+QToolButton:disabled {
+    color: {{ c.faint }};
+}
+
+QToolButton[popupMode="1"] {
+    padding-right: 16px;
+}
+
+QToolButton::menu-button {
+    border: none;
+    width: 14px;
+}
+
+QToolButton::menu-indicator {
+    image: none;
+}
+
+/* What a toolbar shows when the window is too narrow for it */
+QToolButton#qt_toolbar_ext_button {
+    qproperty-icon: url(:/uitheme/controls/arrow-right.svg);
+    padding: 0;
+}
+
+QToolButton::menu-arrow {
+    image: url(:/uitheme/controls/arrow-down.svg);
+    width: 10px;
+    height: 10px;
+}

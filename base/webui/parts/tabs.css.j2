@@ -1,0 +1,45 @@
+/* Tabs */
+
+.tab-menu {
+    font-size: 12px;
+}
+
+.tab-menu li a,
+.tab-menu li:hover a,
+.tab-menu li.selected a {
+    background-color: transparent;
+    color: var(--muted);
+    margin-left: 2px;
+{% if look.tabs == "underline" %}
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    padding: 4px 8px 3px;
+{% elif look.tabs == "pill" %}
+    border-radius: 999px;
+    margin-block: 2px;
+    padding: 3px 8px;
+{% else %}
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+    padding: 3px 7px;
+{% endif %}
+}
+
+.tab-menu li:hover a {
+    background-color: var(--hover);
+    color: var(--text);
+}
+
+.tab-menu li.selected a {
+{% if look.tabs == "underline" %}
+    border-bottom-color: var(--accent);
+    color: var(--text);
+{% elif look.tabs == "pill" %}
+    background-color: var(--select);
+    color: var(--on-select);
+{% else %}
+    background-color: var(--raised);
+    border-color: var(--outline);
+    color: var(--text);
+{% endif %}
+}

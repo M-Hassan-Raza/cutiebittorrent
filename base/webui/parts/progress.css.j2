@@ -1,0 +1,71 @@
+/* Progress bars. Upstream colours them from its own properties, so each row can retune them.
+   Unfinished torrents get a solid bar in their state's colour, with the number in the list's
+   background colour. Finished ones get a tint: they are full, and need the least attention. */
+
+{% set rows = [
+    ("stalled", ["StalledDL"], ["stalledDL"]),
+    ("queued", ["Queued"], ["queued"]),
+    ("checking", ["Checking", "Moving"], ["force-recheck", "set-location"]),
+    ("stopped", ["StoppedDL"], ["stopped"]),
+    ("error", ["Error"], ["error"]),
+    ("seeding", ["Uploading", "StalledUP"], ["upload", "stalledUP"]),
+    ("completed", ["StoppedUP"], ["checked-completed"]),
+] %}
+{% for colour, classes, images in rows %}
+{# 5.1 and later name the state in a class; 5.0 only in the icon's address. #}
+#transferList tr:has(
+    {%- if line == "5.0" -%}
+        {%- for image in images %}img.stateIcon[src$="/{{ image }}.svg"]{{ ", " if not loop.last }}{% endfor -%}
+    {%- else -%}
+        {%- for class in classes %}.state{{ class }}{{ ", " if not loop.last }}{% endfor -%}
+    {%- endif -%}
+) {
+{% if colour in ("seeding", "completed") %}
+    --bar: {{ c[colour] | mix(c.base, 0.72) }};
+    --bar-ink: var(--text);
+{% else %}
+    --bar: var(--{{ colour }});
+    --bar-ink: var(--base);
+{% endif %}
+}
+
+{% endfor %}
+{% set bar = ".progressbar_wrapper" if line in ("5.0", "5.1") else "progress-bar" %}
+{{ bar }} {
+{% if look.progress == "striped" %}
+    --bar-fill: repeating-linear-gradient(
+        115deg,
+        var(--bar, var(--progress)) 0 7px,
+        color-mix(in srgb, var(--bar, var(--progress)), {{ "white" if theme.mode == "dark" else "black" }} 22%) 7px 14px
+    );
+{% elif look.progress == "segmented" %}
+    --bar-fill: repeating-linear-gradient(
+        90deg,
+        var(--bar, var(--progress)) 0 5px,
+        color-mix(in srgb, var(--bar, var(--progress)), var(--base) 38%) 5px 6.5px
+    );
+{% else %}
+    --bar-fill: var(--bar, var(--progress));
+{% endif %}
+
+    --color-background-blue: var(--bar-fill);
+    --color-background-default: var(--track);
+    --color-border-default: transparent;
+    --color-text-default: var(--text);
+    --color-text-white: var(--bar-ink, var(--on-progress));
+
+    border-radius: {{ [look.radius, 7] | min }}px;
+    font-size: 11px;
+    font-weight: 600;
+    overflow: hidden;
+}
+
+{% if line in ("5.0", "5.1") %}
+#progress > div {
+{% else %}
+:is(pieces-bar, availability-bar) {
+{% endif %}
+    background-color: var(--track);
+    border-radius: {{ [look.radius, 5] | min }}px;
+    overflow: hidden;
+}
