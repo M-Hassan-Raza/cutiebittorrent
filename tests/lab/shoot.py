@@ -8,7 +8,7 @@ from pathlib import Path
 from playwright.sync_api import Browser, Page, Response, sync_playwright
 
 from cutie.sources import QBITTORRENT
-from tests.lab.audit import cut_off, overflowing, sideways, unreadable
+from tests.lab.audit import axe, cut_off, overflowing, sideways, unreadable
 from tests.lab.stray import stray
 from tests.lab.webui_screens import DEVICES, SCREENS, open_app
 
@@ -43,6 +43,7 @@ def walk(target: Walk, only: Sequence[str] = ()) -> dict[str, list[str]]:
     if not names:
         return {"nothing": [f"{target.line} has none of the screens asked for"]}
     shares = [names[i::WORKERS] for i in range(WORKERS)]
+    axe()  # downloaded here, or the workers would read it while another is still unpacking it
     # A worker per browser, killed at the limit: one stuck page must not stall the whole run.
     with multiprocessing.Pool(WORKERS) as pool:
         parts = pool.starmap_async(_walk_some, [(target, share) for share in shares])
