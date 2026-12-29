@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from playwright.sync_api import Locator, Page
+from playwright.sync_api import Locator, Page, expect
 
 from tests.lab import fixtures
 
@@ -34,9 +34,12 @@ DEVICES = {
 class Screen:
     show: Callable[[Page], None]
     since: str = "5.0"  # the release line that introduced it
-    until: str = "5.3"  # and the last one that still has it
+    until: str | None = None  # the last one that still had it, if it is gone
     device: str = "desktop"  # one of DEVICES
     fits_since: str = "5.0"  # the first line whose own dialog is tall enough for its form
+
+    def exists_in(self, line: str) -> bool:
+        return self.since <= line and (self.until is None or line <= self.until)
 
 
 def open_app(page: Page, url: str) -> None:
@@ -62,6 +65,35 @@ def _click(selector: str, settle: int = SETTLE) -> Callable[[Page], None]:
     return show
 
 
+def _dialog(selector: str, settle: int = SETTLE) -> Callable[[Page], None]:
+    """What a menu entry or button opens."""
+
+    def show(page: Page) -> None:
+        _click(selector, settle)(page)
+        _wait_for_dialog(page)
+
+    return show
+
+
+def _wait_for_dialog(page: Page) -> None:
+    page.locator(".mocha:visible").first.wait_for()
+    page.wait_for_timeout(SETTLE)
+
+
+def _tab(selector: str) -> Callable[[Page], None]:
+    def show(page: Page) -> None:
+        _click(selector)(page)
+        page.locator(f"{selector}.selected").wait_for()
+
+    return show
+
+
+def _peers(page: Page) -> None:
+    _details("Peers")(page)
+    # Peers that hang up on each other wait a minute before they try again.
+    page.locator("#torrentPeersTableDiv tr:visible td").first.wait_for(timeout=75_000)
+
+
 def _details(tab: str) -> Callable[[Page], None]:
     def show(page: Page) -> None:
         torrent(page).click()
@@ -75,9 +107,8 @@ def _details(tab: str) -> Callable[[Page], None]:
 
 def _settings(tab: str) -> Callable[[Page], None]:
     def show(page: Page) -> None:
-        _click("#preferencesLink", 900)(page)
-        page.locator(f"#Pref{tab}Link").click()
-        page.wait_for_timeout(SETTLE)
+        _dialog("#preferencesLink", 900)(page)
+        _tab(f"#Pref{tab}Link")(page)
 
     return show
 
@@ -101,8 +132,7 @@ def _torrent_menu(page: Page) -> None:
 def _torrent_action(action: str) -> Callable[[Page], None]:
     def show(page: Page) -> None:
         torrent(page).click(button="right")
-        page.locator(f"#torrentsTableMenu a[href='#{action}']").first.dispatch_event("click")
-        page.wait_for_timeout(900)
+        _dialog(f"#torrentsTableMenu a[href='#{action}']", 900)(page)
 
     return show
 
@@ -116,11 +146,10 @@ def _menu(
         if before:
             before(page)
         page.locator(target).locator("visible=true").last.click(button="right")
+        page.locator(".contextMenu:visible").first.wait_for()
         page.wait_for_timeout(SETTLE)
         if action:
-            entry = page.locator(f".contextMenu a[href$='#{action}']:visible").first
-            entry.dispatch_event("click")
-            page.wait_for_timeout(900)
+            _dialog(f".contextMenu a[href$='#{action}']:visible", 900)(page)
 
     return show
 
@@ -147,7 +176,7 @@ def _filters(page: Page) -> None:
 
 def _no_matches(page: Page) -> None:
     page.locator("#torrentsFilterInput").fill("nothing is called this")
-    page.wait_for_timeout(1200)
+    expect(page.locator("#torrentsTableDiv tbody tr:visible")).to_have_count(0)
 
 
 def _offline(page: Page) -> None:
@@ -157,8 +186,8 @@ def _offline(page: Page) -> None:
 
 def _about(tab: str) -> Callable[[Page], None]:
     def show(page: Page) -> None:
-        _click("#aboutLink", 900)(page)
-        _click(f"#about{tab}Link")(page)
+        _dialog("#aboutLink", 900)(page)
+        _tab(f"#about{tab}Link")(page)
 
     return show
 
@@ -177,6 +206,7 @@ def _add_file(page: Page) -> None:
     file = {"name": "movie.torrent", "mimeType": "application/x-bittorrent", "buffer": metainfo}
     page.locator("#fileselectLink").set_input_files(file)
     page.wait_for_timeout(2000)
+    _wait_for_dialog(page)
 
 
 def _install_plugin(page: Page) -> None:
@@ -235,7 +265,7 @@ def _log(page: Page) -> None:
 SCREENS: dict[str, Screen] = {
     "details-general": Screen(_details("General")),
     "details-trackers": Screen(_details("Trackers")),
-    "details-peers": Screen(_details("Peers")),
+    "details-peers": Screen(_peers),
     "details-sources": Screen(_details("WebSeeds")),
     "details-content": Screen(_details("Files")),
     **{f"navbar-{name}": Screen(_navbar(i)) for i, name in enumerate(("file", "edit", "view"))},
@@ -251,7 +281,7 @@ SCREENS: dict[str, Screen] = {
     "menu-tag": Screen(_menu("#tagFilterList li:nth-child(3)")),
     "menu-tracker-filter": Screen(_menu("#trackerFilterList li:nth-child(3)", before=_filters)),
     "menu-tracker": Screen(_menu("#torrentTrackersTableDiv tr", before=_details("Trackers"))),
-    "menu-peer": Screen(_menu("#torrentPeersTableDiv tr", before=_details("Peers"))),
+    "menu-peer": Screen(_menu("#torrentPeersTableDiv tr", before=_peers)),
     "menu-file": Screen(_menu("#torrentFilesTableDiv tr", before=_files_of_folder)),
     "sidebar-end": Screen(_filters),
     "details-content-folders": Screen(_files_of_folder),
@@ -263,25 +293,23 @@ SCREENS: dict[str, Screen] = {
     "dialog-edit-tracker": Screen(
         _menu("#torrentTrackersTableDiv tr", "EditTracker", before=_details("Trackers"))
     ),
-    "dialog-add-peer": Screen(
-        _menu("#torrentPeersTableDiv tr", "addPeer", before=_details("Peers"))
-    ),
+    "dialog-add-peer": Screen(_menu("#torrentPeersTableDiv tr", "addPeer", before=_peers)),
     "dialog-rename-file": Screen(
         _menu("#torrentFilesTableDiv tr", "Rename", before=_files_of_folder)
     ),
     "dialog-new-category": Screen(_menu("#categoryFilterList li:nth-child(3)", "createCategory")),
     "dialog-recheck": Screen(_torrent_action("forceRecheck"), since="5.2"),
     "dialog-upload-limit": Screen(_torrent_action("uploadLimit")),
-    "dialog-global-limits": Screen(_click("#DlInfos", 900)),
-    "dialog-upload": Screen(_click("#uploadLink", 900), until="5.1", fits_since="5.2"),
+    "dialog-global-limits": Screen(_dialog("#DlInfos", 900)),
+    "dialog-upload": Screen(_dialog("#uploadLink", 900), until="5.1", fits_since="5.2"),
     "dialog-add-file": Screen(_add_file, since="5.2", fits_since="5.4"),
     "dialog-about-license": Screen(_about("License")),
     "dialog-about-software": Screen(_about("SoftwareUsed")),
-    "dialog-add-link": Screen(_click("#downloadLink", 900), fits_since="5.2"),
-    "dialog-statistics": Screen(_click("#StatisticsLink", 700)),
-    "dialog-about": Screen(_click("#aboutLink", 700)),
-    "dialog-cookies": Screen(_click("#manageCookiesLink", 700), since="5.1"),
-    "dialog-creator": Screen(_click("#torrentCreatorLink", 900), since="5.2"),
+    "dialog-add-link": Screen(_dialog("#downloadLink", 900), fits_since="5.2"),
+    "dialog-statistics": Screen(_dialog("#StatisticsLink", 700)),
+    "dialog-about": Screen(_dialog("#aboutLink", 700)),
+    "dialog-cookies": Screen(_dialog("#manageCookiesLink", 700), since="5.1"),
+    "dialog-creator": Screen(_dialog("#torrentCreatorLink", 900), since="5.2"),
     "dialog-delete": Screen(_torrent_action("delete")),
     "dialog-rename": Screen(_torrent_action("rename")),
     "dialog-location": Screen(_torrent_action("setLocation")),
@@ -318,7 +346,7 @@ SCREENS: dict[str, Screen] = {
             "list": lambda page: None,
             "menu": _menu("#torrentsTableDiv tr.selected"),
             "settings": _settings("Downloads"),
-            "add-link": _click("#downloadLink", 900),
+            "add-link": _dialog("#downloadLink", 900),
             "category": _menu("#categoryFilterList li:nth-child(3)", "editCategory"),
         }.items()
     },
