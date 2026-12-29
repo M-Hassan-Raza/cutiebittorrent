@@ -5,8 +5,8 @@
     <ellipse cx="-20" cy="6" rx="138" ry="14" fill="{{ c.accent2 | mix(c.window, 0.12) }}" opacity="0.5"/>
     <path d="M-110 0C-122-74-66-128 0-128S122-74 110 0C106 10-106 10-110 0Z" fill="{{ fill }}"/>
     {# Rice dough lets some light through, so the side away from the sun stays soft. #}
-    <path d="M-110 0C-122-74-66-128 0-128C-58-104-84-50-62-14C-30 4 44 2 109-8L110 0C106 10-106 10-110 0Z" fill="{{ shade }}" opacity="0.55"/>
-    <path d="M-110 0C-114-30-110-54-98-76C-94-36-74-14-30-8S70-4 110-12V0C106 10-106 10-110 0Z" fill="{{ shade }}" opacity="0.7"/>
+    <path d="M-110 0C-122-74-66-128 0-128C-58-104-84-50-62-14C-30 4 44 2 109-8L110 0C106 10-106 10-110 0Z" fill="{{ shade | mix(fill, 0.45) }}"/>
+    <path d="M-110 0C-114-30-110-54-98-76C-94-36-74-14-30-8S70-4 110-12V0C106 10-106 10-110 0Z" fill="{{ shade | mix(fill, 0.14) }}"/>
     <path d="M8-127C70-125 120-74 110-4C104-64 68-108 8-127Z" fill="{{ c.raised }}" opacity="0.85"/>
     <ellipse cx="48" cy="-94" rx="23" ry="9" fill="{{ c.raised }}" transform="rotate(34 48 -94)"/>
     <circle cx="77" cy="-66" r="5" fill="{{ c.raised }}"/>
