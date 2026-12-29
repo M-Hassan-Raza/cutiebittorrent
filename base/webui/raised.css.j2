@@ -1,0 +1,9 @@
+{# Ordinary raised surfaces, including buttons in standalone dialog documents.
+   Leave buttons with their own icons, arrows or login treatment alone. #}
+#desktopNavbar li ul,
+.contextMenu,
+.contextMenu li ul,
+.vsb-menu,
+:is(button, input[type="button"], input[type="submit"]):enabled:not(:hover, :active, :focus):where(
+    :not(.vsb-main button, .categoryToggle, .imageButton, [aria-label], #loginButton)
+)
