@@ -14,11 +14,12 @@ from tests.lab.webui_screens import DEVICES, SCREENS, open_app
 
 WORKERS = 2
 TIME_LIMIT = 480  # seconds, for a whole walk
-# Requests that are meant to fail, or fail in stock qBittorrent too, and in which lines.
+# Requests and scripts that are meant to fail, or fail in stock qBittorrent too, and in which lines.
 REFUSED = (
     ("auth/login", tuple(QBITTORRENT)),  # the wrong password on purpose
     ("hash=undefined", tuple(QBITTORRENT)),  # after a right click on a column heading
     ("getFreeSpaceAtPath", ("5.2",)),  # asked for a release too early: qBittorrent issue 24989
+    ("reading 'nodeName'", ("5.0",)),  # a right click beside the RSS feeds; fixed in 5.1
 )
 
 
@@ -67,11 +68,15 @@ def _listen(page: Page, line: str) -> set[str]:
     problems: set[str] = set()
     refused = [text for text, lines in REFUSED if line in lines]
 
-    def answered(response: Response) -> None:
-        if response.status >= 400 and not any(text in response.url for text in refused):
-            problems.add(f"{response.status} {response.url}")
+    def failed(problem: str) -> None:
+        if not any(text in problem for text in refused):
+            problems.add(problem)
 
-    page.on("pageerror", lambda error: problems.add(f"script error: {error}"))
+    def answered(response: Response) -> None:
+        if response.status >= 400:
+            failed(f"{response.status} {response.url}")
+
+    page.on("pageerror", lambda error: failed(f"script error: {error}"))
     page.on("response", answered)
     return problems
 
