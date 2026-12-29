@@ -1,0 +1,79 @@
+/* Bathhouse: red lacquer edges whatever opens over the page, and where you are is lit like a
+   paper lantern. */
+
+body {
+    --shadow: light-dark({{ theme.light.text | alpha(0.19) }}, {{ theme.dark.base | mix(theme.dark.on_accent, 0.5) | alpha(0.6) }});
+}
+
+.mocha,
+#desktopNavbar li ul,
+.contextMenu,
+.contextMenu li ul,
+.vsb-menu,
+body:has(#loginform) #main {
+    border-color: {{ c.select | mix(c.error, 0.4) }};
+}
+
+#main #loginButton {
+    box-shadow: 0 0 16px {{ c.accent | alpha(0.302) }};
+}
+
+{# Rows in any other state set a flat colour of their own in --bar. #}
+{{ ".progressbar_wrapper" if line in ("5.0", "5.1") else "progress-bar" }} {
+    --bar-fill: var(--bar, linear-gradient(90deg, var(--warning), var(--progress) 60%));
+}
+
+/* Give the SVG the viewport so the ferry can move into frame on phones. */
+body:has(#loginform) {
+    background-size: 100% 100%;
+}
+
+body:has(#loginform) #main {
+    background: linear-gradient({{ c.raised | alpha(0.961) }}, {{ c.window | alpha(0.98) }} 46%, {{ c.base | alpha(0.98) }});
+    box-shadow: inset 0 0 0 4px var(--window), inset 0 0 0 5px {{ c.accent | alpha(0.314) }}, 0 20px 60px var(--shadow);
+}
+
+.filterTitle,
+fieldset legend,
+fieldset.settings legend {
+    color: {{ c.queued }};
+}
+
+.tab-menu li.selected a,
+ul.filterList li.selectedFilter > :is(a, span.link) {
+    background-image: linear-gradient({{ c.error | alpha(0.188) }}, transparent 42%, {{ c.base | alpha(0.188) }});
+    box-shadow: inset 0 1px {{ c.warning | alpha(0.549) }}, inset 0 -1px {{ c.error | alpha(0.502) }};
+}
+
+#mochaToolbar,
+.mochaTitlebar {
+    background-image: repeating-linear-gradient(0deg, transparent 0 3px, {{ c.queued | alpha(0.02) }} 3px 4px),
+        linear-gradient({{ c.raised | mix(c.window, 0.4) }}, var(--window));
+    box-shadow: inset 0 1px {{ c.queued | alpha(0.267) }};
+}
+
+{% include "base/webui/raised.css.j2" %} {
+    border-top-color: {{ c.select | mix(c.error, 0.4) | mix(c.queued, 0.45) }};
+    background-image: linear-gradient({{ c.queued | alpha(0.078) }}, transparent 32%, {{ c.base | alpha(0.4) }});
+}
+
+/* Morning paper picks up contact shadows in the folds, no light from below. */
+:root:not(.dark) .tab-menu li.selected a,
+:root:not(.dark) ul.filterList li.selectedFilter > :is(a, span.link) {
+    background-image: linear-gradient({{ c.base | alpha(0.52) }}, transparent 42%, {{ c.queued | alpha(0.06) }});
+    box-shadow: inset 0 1px var(--base), inset 0 -1px {{ c.accent | alpha(0.32) }};
+}
+
+:root:not(.dark) :is(.filterTitle, fieldset legend, fieldset.settings legend) {
+    color: var(--accent2);
+}
+
+@media (prefers-color-scheme: light) {
+    body:has(#loginform) #main {
+        background: repeating-linear-gradient(95deg, transparent 0 4px, {{ c.queued | alpha(0.026) }} 4px 5px), var(--window);
+        box-shadow: inset 0 0 0 5px var(--base), inset 0 0 0 6px var(--line), 6px 14px 32px {{ c.text | alpha(0.22) }};
+    }
+    #main #loginButton {
+        box-shadow: inset 0 -2px {{ c.accent_hover }};
+    }
+}
