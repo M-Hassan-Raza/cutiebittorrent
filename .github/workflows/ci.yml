@@ -24,6 +24,7 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run cutie build
+      - run: sudo apt-get install -qq libegl1 libgl1 libxkbcommon0 libdbus-1-3 libfontconfig1 # for Qt
       - run: uv run pytest
 
   # What the desktop app looks like where Qt uses the system's own style.
