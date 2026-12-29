@@ -1,0 +1,43 @@
+/* A cool wash at the waterline, brass on the active tab. */
+#mochaToolbar, .mochaTitlebar, #desktopFooterWrapper {
+    background-image: linear-gradient(var(--window), {{ c.window | mix(c.accent, 0.07) }});
+}
+
+.filterTitle, :is(fieldset, fieldset.settings) legend, .dynamicTable th.sorted {
+    color: var(--accent);
+}
+
+.tab-menu li.selected a {
+    background-color: var(--select);
+    border-bottom-color: var(--accent2);
+    border-radius: var(--radius-small) var(--radius-small) 0 0;
+    color: var(--on-select);
+}
+
+ul.filterList :is(a, span.link) {
+    border-radius: 18px;
+}
+
+body:has(#loginform) #main {
+    background-color: {{ c.window | alpha(0.97) }};
+    background-image: linear-gradient(158deg, {{ c.raised | alpha(0.85) }}, transparent 54%);
+    border-color: {{ c.window | mix(c.accent, 0.43) }};
+    border-radius: 88px 88px 12px 12px;
+}
+
+#main h1 {
+    color: var(--accent);
+    font-size: 23px;
+}
+
+#main #loginButton {
+    border-radius: 24px;
+}
+
+@media (min-aspect-ratio: 16/9) {
+    body:has(#loginform) { background-position: center 51%; }
+}
+
+@media (max-aspect-ratio: 1) {
+    body:has(#loginform) { background-position: 16% bottom; }
+}

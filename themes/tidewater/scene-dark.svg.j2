@@ -1,0 +1,128 @@
+{# Basalt columns, aqueduct and citadel, from the ferry crossing. #}
+{% macro coast(rock, shade, grass, foam, panes) %}
+<defs>
+  <linearGradient id="basalt" x2=".18" y2="1">
+    <stop stop-color="{{ grass }}"/><stop offset=".18" stop-color="{{ rock }}"/>
+    <stop offset=".84" stop-color="{{ shade }}"/><stop offset="1" stop-color="{{ foam | mix(shade, 0.77) }}"/>
+  </linearGradient>
+  <pattern id="vents" width="14" height="41" patternUnits="userSpaceOnUse">
+    <path fill="{{ panes }}" d="M0 0h3v17H0zM7 1h3v12H7zM7 25h3v4H7z"/>
+  </pattern>
+  <pattern id="swells" patternTransform="skewX(-37)" width="241" height="54" patternUnits="userSpaceOnUse">
+    <path fill="{{ foam }}" d="M4 8l36-3 29 2-21 1-7 2ZM139 14l60-3 38 2-57 1-10 3ZM66 33l39-4 39 1-21 3 54 2-84 1ZM6 41l39-3-19 4ZM158 49l28-2 38 2-29 1Z"/>
+    <path fill="{{ rock }}" d="M16 16l39 3 27-2 27 3-41 3ZM184 30l45-5-17 5ZM44 46l94 1-51 5Z"/>
+  </pattern>
+  <pattern id="wash" width="347" height="83" patternTransform="skewX(42)" patternUnits="userSpaceOnUse">
+    <path fill="{{ foam }}" d="M15 13l76-5 50 1-62 2 20 2ZM169 36l116-6-44 5 70 1-47 3ZM40 50l93-7-30 4 77 3-43 1-32-2ZM191 77l32-3 37 4-41-1ZM294 16l43-3-21 4Z"/>
+    <path fill="{{ shade }}" d="M10 28l147-8-107 11 116-1-94 5ZM83 77l117-10-35 6 96-3-97 6Z"/>
+  </pattern>
+  <g id="keep">
+    <path fill="{{ rock }}" d="M-38 0l9-185 17-11 4-48 20 21 7 34 13 4L44 0Z"/>
+    <path fill="{{ shade }}" d="M5-185l27 0L44 0H1ZM-8-244l20 21 7 34-12-3Z"/>
+    <path fill="url(#vents)" d="M-24-168H-1V-42H-24Z"/>
+    <path stroke="{{ rock }}" d="M-8-220v-82M-3-204v-67M14-213v-49"/>
+    <path stroke="{{ grass }}" d="M3-181L1-38M8-180L11-60M16-181L23-43M-31-176l63-1"/>
+    <path stroke="{{ panes }}" stroke-width="2" stroke-dasharray="9 4 2 3" d="M-27-182h56"/>
+    <path fill="{{ rock }}" stroke="{{ grass }}" stroke-width="1.5" d="M-24-146h24M-28-100H0M-32-69H0M-31-189L7-201 30-188"/>
+    <path fill="{{ grass }}" d="M-8-244l2 48-6 1Z"/>
+  </g>
+  <g id="spray" fill="{{ foam }}">
+    <path d="M-114 0l45-5-41-4q51-5 60-29l6 10q-8-21 32-49-14 15-9 31l10-9q-10 32 22 34l9-10q1 13 43 17l-26 5 71 5-89 3 28 6-104-6-84 7Z"/>
+    <path opacity=".7" d="M-63-13q10-55 71-86-60 42-25 88ZM-8-12q-18-31 14-54-17 28 23 52Z"/>
+    <path fill="none" stroke="{{ foam }}" stroke-width="5" stroke-dasharray="2 10 4 8 2 6" d="M-66-28q22-66 89-82M-51-4q-10-103 104-64"/>
+  </g>
+  <path id="crack" d="M0 0l-6 32-9 7-12 62 14-48 7-4ZM9 2L3 64 1 51l-16 82 22-78Z"/>
+  <g id="beacon">
+    <path fill="{{ rock }}" d="M1321 581l24-150h33l20 155ZM1332 435v-8h58v8ZM1333 395l29-27 27 27ZM1340 395h43v33h-43Z"/>
+    <path fill="{{ foam }}" d="M1343 405h36v14h-36Z"/>
+    <path fill="none" stroke="{{ rock }}" stroke-width="2" d="M1362 389v-48M1332 432v-16h8M1390 432v-16h-8M1352 405v14M1370 405v14"/>
+    <path fill="{{ panes }}" d="M1356 465h5v10h-5ZM1353 525h5v10h-5Z"/>
+  </g>
+  <path id="gull" d="M-27-4Q-11-12 0-2Q13-17 27-12Q14-12 1 4Q-11-7-27-4"/>
+</defs>
+<path fill="url(#swells)" opacity=".31" d="M0 617h1600v284H0Z"/>
+<path fill="url(#wash)" opacity=".56" d="M0 620h1600v280H0Z"/>
+<path fill="{{ shade }}" d="M0 222l31 31 47 116 89 36 120 144-30 127H0Z"/>
+<g fill="{{ rock }}">
+  <path d="M0 202l49 70 75 172L0 406ZM0 311H281v24q-48-2-48 91h-15q0-88-50-88t-51 90h-19q0-89-53-89Z"/>
+  <path stroke="{{ rock }}" stroke-width="4" d="M0 301H232"/>
+  <path stroke="{{ rock }}" stroke-dasharray="2 7" stroke-width="14" d="M0 306H232"/>
+  <path d="M175 406l32-146 75-23 19-58 75 7 19 72 80 51 16 119Z"/>
+</g>
+<use href="#keep" transform="translate(245 359) scale(.73)"/>
+<use href="#keep" transform="translate(316 368) scale(1.09)"/>
+<use href="#keep" transform="translate(372 358) scale(.85)"/>
+<use href="#keep" transform="translate(431 385) scale(.62)"/>
+<path fill="{{ shade }}" d="M149 417l23-109 83-4 26 14 113-6 42 33 50-8 42 96Z"/>
+<path fill="{{ rock }}" d="M150 410l22-102 62 7-7 68ZM267 400l13-82 95 7 4 63ZM445 353l41-16 9 55-57 9Z"/>
+<path fill="url(#vents)" d="M180 333h36v50h-36zM289 330h66v38h-66zM382 327l43 21v31h-43Z"/>
+<path fill="url(#basalt)" d="M0 334l55 58 99 5 47-29 45 5 47-14 52 16 53-1 24 12 73-11 51 47-21 34 16 27-2 63 20 29-8 29 58 60-83 20-140 3-84 28L0 732Z"/>
+<path fill="{{ rock }}" d="M0 354l97 63 43-10-24 127 48-140 31-6-8 61 38-65 25 18-28 68-8 68 75-167 68 21-29 71-6 56-43 145-61 22-14 29L0 749ZM416 391l-26 141 29-46 27-90ZM479 389l-6 87 27-61Z"/>
+<path fill="{{ grass }}" d="M0 324l79 66 57 8 78-36 32 11 46-18 56 18 56-3 42 18 49-18 53 52-42-13-12 7-29-20-41 3-34-10-78-1-33-12-33 12-51-8-86 43-56-5Z"/>
+<path fill="{{ shade }}" d="M62 706l52-217-8 87 42-121-16 110 44-33-38 122 36-29-11 57ZM256 682l63-219-26 160 57-136-28 138 13-8-30 57ZM404 673l54-201-9 97 29-43-1 68-44 83Z"/>
+<g fill="{{ grass }}" opacity=".43">
+{% for x,y,z in [(66,413,1.2),(85,451,0.63),(116,503,1.2),(195,385,0.84),(268,413,1.63),(325,393,0.9),(423,400,1.21),(511,432,0.77),(492,490,1.07)] %}
+  <use href="#crack" transform="translate({{ x }} {{ y }}) scale({{ z }})"/>
+{% endfor %}
+</g>
+<path fill="{{ foam }}" opacity=".6" d="M365 383q-19 40-9 94l-24 156-10 40 44-5-4-51 6-141-2-40 9-53Z"/>
+<path fill="{{ foam }}" opacity=".7" d="M365 387l-6 76-26 199 9-8 22-185 1-44 5-37Z"/>
+<use href="#spray" transform="translate(362 680) scale(.74 .38)" opacity=".72"/>
+<use href="#spray" transform="translate(564 667) scale(.93 .65)" opacity=".91"/>
+<path fill="{{ rock }}" d="M0 808l65-69 46-6 31-54 65-17 72 75 67-19 28 26 36-3 31 26-212 26Z"/>
+<path fill="{{ shade }}" d="M97 735l84-45 26-28 45 66-53-13-23 13ZM279 737l67-19 22 24Z"/>
+<use href="#spray" transform="translate(267 756) scale(1.32 .91)"/>
+<path fill="{{ foam }}" opacity=".7" d="M0 804l245-31 122 3-34 6 100 2-144 6 29-10-80 8ZM357 687l142-7 60 4-45 1 92 6Z"/>
+{% endmacro %}
+
+{% set rock,shade,grass,foam,lamp = c.base,c.line,c.accent2 | mix(c.select,0.74),c.text,c.accent2 %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+  <linearGradient id="weather" x2="0" y2="1">
+    <stop stop-color="{{ rock }}"/><stop offset=".44" stop-color="{{ c.select }}"/>
+    <stop offset=".64" stop-color="{{ c.icon }}"/><stop offset=".68" stop-color="{{ lamp }}"/>
+    <stop offset=".686" stop-color="{{ c.select }}"/><stop offset=".78" stop-color="{{ c.outline }}"/><stop offset="1" stop-color="{{ c.on_accent }}"/>
+  </linearGradient>
+  <radialGradient id="lamp">
+    <stop stop-color="{{ lamp }}"/><stop offset=".18" stop-color="{{ lamp }}" stop-opacity=".5"/><stop offset="1" stop-color="{{ lamp }}" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="beam">
+    <stop stop-color="{{ foam }}" stop-opacity="0"/><stop offset="1" stop-color="{{ lamp }}" stop-opacity=".68"/>
+  </linearGradient>
+  <pattern id="rain" patternTransform="skewX(-6) skewY(11)" width="191" height="187" patternUnits="userSpaceOnUse">
+    <path stroke="{{ foam }}" opacity=".25" d="M17 12l-7 31M125 27l-5 21M81 76l-8 34M154 103l-5 24M50 127l-10 49M108 145l-4 19M177 43l-4 19M60 2l-3 12M23 89l-3 13M182 164l-2 9"/>
+  </pattern>
+</defs>
+<path fill="url(#weather)" d="M0 0h1600v900H0Z"/>
+<path fill="{{ rock }}" opacity=".45" d="M0 0h1600v189q-64 71-212 66-61 43-206 15-98 27-230-4-123 43-311 3-133 8-230-97L0 123Z"/>
+<path fill="{{ shade }}" opacity=".67" d="M0 10q250 72 321 17 143 86 238 29 153 50 207-5 181 68 280-19l250-32H0ZM1600 165q-145 93-262 84-108 68-298 44-55 35-171 21 105 52 274 31 117 41 260-1 93 14 197-11Z"/>
+<path fill="{{ c.select }}" opacity=".53" d="M802 555q170 2 258-33 65-22 175-1l183 10-200 7 75 9ZM505 285l461 63-229 227-302 9Z"/>
+<ellipse cx="1110" cy="589" rx="289" ry="94" opacity=".84" fill="url(#lamp)"/>
+<path fill="{{ shade }}" d="M0 410l212 7 132 52 138 11 86 87 120 23 62 28H0ZM1024 617l63-12 101-31 76-9 64-41 95 14 110-106 67 34v152Z"/>
+{{ coast(rock,shade,grass,foam,lamp) }}
+<g fill="url(#lamp)" opacity=".36">
+  <ellipse cx="312" cy="196" rx="82" ry="129"/>
+  <ellipse cx="328" cy="344" rx="100" ry="47"/>
+</g>
+{# Last light on the reef. #}
+<path fill="{{ rock }}" d="M1121 713l72-17 32-43 64-9 47-86 89-66 29-14 73 42 73-81v310Z"/>
+<path fill="{{ shade }}" d="M1193 696l142-75 48-84 71-59-73 119-11 66 101-72-36 59 165-115v184Z"/>
+<use href="#beacon"/>
+<path fill="{{ foam }}" d="M1343 439h9l-18 119Z"/>
+<path fill="url(#beam)" d="M705 342l652 62v14L761 564Z"/>
+<circle cx="1360" cy="411" r="91" fill="url(#lamp)"/>
+<circle cx="1360" cy="411" r="14" fill="{{ foam }}"/>
+<path fill="{{ rock }}" d="M1287 645l26-73 46-11 30 13 60-10 18 15-75 20-48-7Z"/>
+<use href="#spray" transform="translate(1285 695) scale(-1 .75)"/>
+<use href="#spray" transform="translate(1517 725) scale(-1.8 1.22)"/>
+<path fill="{{ lamp }}" d="M1309 731l108-4-51 5 34 6-67 3 29-5ZM1256 769l144-8-53 6 82 2-106 6ZM1290 801l99-5-43 6 15 4ZM1238 852l135-7-43 9Z"/>
+<g transform="translate(1067 725)" fill="{{ rock }}">
+  <path d="M-103-21H94L65 0H-71ZM-44-25l25-20h49l13 24ZM-2-33v-101h3v111Z"/>
+  <path fill="{{ c.muted }}" d="M-6-129l-72 101h67ZM6-107q61 44 63 77H6Z"/>
+  <path stroke="{{ lamp }}" stroke-width="4" stroke-dasharray="7 4" d="M-53-14h83"/>
+  <path fill="{{ foam }}" d="M-108-9l50 10L-207 4l86-5ZM58 1l51-17-22 13 45 5Z"/>
+</g>
+<path fill="{{ c.on_accent }}" opacity=".54" d="M964 731l137-4-40 6 77 2-66 5 32 4-97-3ZM1046 748l53 2-41 4Z"/>
+<path fill="{{ lamp }}" d="M1019 739l49 2-12 3-39-1ZM1045 754l36 2-16 2Z"/>
+<path fill="url(#rain)" d="M0 0h1600v900H0Z"/>
+</svg>

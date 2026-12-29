@@ -1,0 +1,56 @@
+{# The rain has lifted. With the tide out, the mail fleet can clear the headland. #}
+{% from "themes/" ~ theme.slug ~ "/scene-dark.svg.j2" import coast with context %}
+{% set rock,shade,grass,foam = c.text,c.icon,c.seeding | mix(c.select,0.43),c.raised %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+  <linearGradient id="morning" x2="0" y2="1">
+    <stop stop-color="{{ c.outline }}"/><stop offset=".53" stop-color="{{ c.select }}"/>
+    <stop offset=".685" stop-color="{{ foam }}"/><stop offset=".686" stop-color="{{ c.select }}"/>
+    <stop offset=".8" stop-color="{{ c.accent2 | mix(c.select,0.96) }}"/><stop offset="1" stop-color="{{ shade }}"/>
+  </linearGradient>
+  <radialGradient id="sunlight">
+    <stop stop-color="{{ foam }}"/><stop offset=".38" stop-color="{{ foam }}" stop-opacity=".76"/><stop offset="1" stop-color="{{ foam }}" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="silk" x2="1" y2=".1">
+    <stop stop-color="{{ c.accent2 }}"/><stop offset=".62" stop-color="{{ c.warning | mix(foam,0.36) }}"/><stop offset="1" stop-color="{{ c.warning | mix(foam,0.72) }}"/>
+  </linearGradient>
+  <radialGradient id="mist">
+    <stop stop-color="{{ foam }}" stop-opacity=".46"/><stop offset="1" stop-color="{{ foam }}" stop-opacity="0"/>
+  </radialGradient>
+  <g id="ship">
+    <path fill="{{ rock }}" d="M-142-43Q-34-22 136-47L96 0H-101Z"/>
+    <path fill="none" stroke="{{ rock }}" stroke-width="2" d="M-137-34L-6-302 126-41M-5-34v-308M38-53v-151M-5-292L136-46-137-38"/>
+    <path fill="url(#silk)" d="M-9-298Q-21-144-123-53L-9-67ZM-1-277Q86-210 120-70L1-51Q31-136-1-277Z"/>
+    <path fill="{{ foam }}" d="M-11-301q13-19 48-2l28 4q-66 2-76 23ZM-10-233q-26 114-81 174l17-1q51-75 64-173ZM17-250q72 68 85 182l-8 2Q79-172 17-250Z"/>
+    <path fill="none" stroke="{{ foam }}" stroke-width="3" d="M-124-34Q-27-14 121-38"/>
+    <path stroke="{{ c.outline }}" stroke-width="5" stroke-dasharray="6 8" d="M-90-18H91"/>
+    <path fill="{{ foam }}" d="M-146-34l78 28 161-2-8-9 29 6-11 7 63 6H-87l-113 8 86-19Z"/>
+    <path fill="{{ c.accent2 }}" opacity=".38" d="M-90 16l198-5-103 9 88 2-122 6ZM-49 38l130-6-19 7 42 2-113 3ZM-20 55l94-7-37 7 22 9-143 7 59-8-29-5Z"/>
+  </g>
+</defs>
+<path fill="url(#morning)" d="M0 0h1600v900H0Z"/>
+<path fill="{{ foam }}" opacity=".62" d="M0 0q100 163 315 102 112 72 265 41 231 55 399-47L798 221 546 338 0 294ZM823 360q57-71 242-45 96-82 243-51 71-55 125-40 90-60 167-43v281l-388-51Z"/>
+<circle cx="1155" cy="227" r="375" fill="url(#sunlight)"/>
+<circle cx="1155" cy="227" r="77" fill="{{ foam }}"/>
+<path fill="{{ foam }}" opacity=".39" d="M1090 165L0 396V602ZM1152 211L476 649H167ZM1190 221L926 642h184Z"/>
+<path fill="{{ c.outline }}" opacity=".74" d="M0 331l291 80 91-31 118 126 72 16 153 96H0ZM976 616l119-42 46-43 109-9 155-136 43 31 152-152v352Z"/>
+{{ coast(rock,shade,grass,foam,c.outline) }}
+<ellipse cx="534" cy="589" rx="530" ry="88" fill="url(#mist)"/>
+<path fill="{{ shade }}" d="M1121 704l72-32 36-42 60-7 47-86 89-66 29-14 73 42 73-81v293Z"/>
+<path fill="{{ grass }}" d="M1193 672l142-75 48-84 71-59-73 119-11 66 101-72-36 59 165-115v184Z"/>
+<use href="#beacon"/>
+<path fill="{{ foam }}" d="M1345 439h9l-17 119h-11Z"/>
+<path fill="{{ grass }}" d="M1276 611l46-44 26-6 46 15 41-16-38 41Z"/>
+<use href="#ship" transform="translate(1028 645) scale(.16)"/>
+<use href="#ship" transform="translate(1467 742) scale(.58)"/>
+<use href="#ship" transform="translate(1198 786) rotate(-3) scale(1.17)"/>
+<g fill="{{ rock }}">
+{% for x,y,z in [(458,163,1.2),(518,141,0.85),(563,182,0.63),(610,164,0.44),(1070,332,0.95),(1011,363,0.55),(1021,314,0.41),(1320,173,1.1),(1390,133,0.73)] %}
+  <use href="#gull" transform="translate({{ x }} {{ y }}) scale({{ z }})"/>
+{% endfor %}
+</g>
+<path fill="{{ rock }}" d="M0 741l77-26 29 49 89 19 117 75 124 6 127 36H0Z"/>
+<path fill="{{ grass }}" d="M0 729l82-20 33 52 118 34 78 63-117-35-64 22L0 799Z"/>
+<path fill="{{ rock }}" d="M0 739q29 44 23 65 3-56 14-89l-3 79 27-51-17 69q75-74 127-70-92 28-122 84ZM117 855l41-51-10 36q53-44 119-37-67 8-91 38l70-9-66 28Z"/>
+<path fill="{{ foam }}" d="M61 759l7-9 7 9-6 5ZM198 796l6-7 7 9-7 4ZM125 780l5-4 6 5-6 5Z"/>
+</svg>
