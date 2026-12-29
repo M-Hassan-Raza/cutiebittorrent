@@ -18,7 +18,6 @@ Out = Annotated[Path, typer.Option(help="Output folder.")]
 @app.command()
 def build(slugs: Slugs = None, out: Out = theme.ROOT / "dist", line: str | None = None) -> None:
     """Build themes into OUT: <slug>.qbtheme and webui/<slug>/<qBittorrent line>/."""
-    out.mkdir(parents=True, exist_ok=True)
     for slug in slugs or theme.slugs():
         spec = theme.load(slug)
         desktop.build(spec, out)
