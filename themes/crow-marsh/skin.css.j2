@@ -1,0 +1,133 @@
+/* Crow Marsh: still water under everything, and one lantern that shows where you are. At night the crow
+   sits by the sidebar. In the morning it has gone to the door with a key, and left the lantern on its post. */
+
+{% macro picture(width, height) %}
+{% set drawing %}
+<svg xmlns='http://www.w3.org/2000/svg' width='{{ width }}' height='{{ height }}' viewBox='0 0 {{ width }} {{ height }}' style='color-scheme:light dark'>{{ caller() }}</svg>
+{% endset %}
+url("data:image/svg+xml,{{ drawing | trim | urlencode }}")
+{%- endmacro %}
+{% set crow = "M12 13L24 8Q28 0 37 1 46 3 48 12 56 21 67 32L99 62 94 66 80 59Q70 65 59 63L56 74H54L53 64H51L47 75H45L47 62Q38 55 33 44 28 34 29 22L20 17Z" %}
+{% set feather = c.outline | mix(c.accent2, 0.4) %}
+{# Crows are black at any hour, but the darkest colour is not called the same in both palettes. #}
+{% set ink = "light-dark(" ~ theme.light.text ~ ", " ~ theme.dark.on_progress ~ ")" %}
+:root {
+    --shadow: light-dark({{ theme.light.text | alpha(0.2) }}, {{ theme.dark.on_progress | alpha(0.65) }});
+    --ripples: {% call picture(180, 48) %}
+<g fill='{{ c.outline }}' fill-opacity='.13'><path d='M8 6q26-2 52 0-26 2-52 0ZM96 11q34-2 68 0-34 2-68 0ZM40 19q18-1.6 36 0-18 1.6-36 0ZM122 25q20-1.6 40 0-20 1.6-40 0ZM4 31q32-2 64 0-32 2-64 0ZM84 37q22-1.6 44 0-22 1.6-44 0ZM136 44q18-1.6 36 0-18 1.6-36 0ZM26 45q14-1.4 28 0-14 1.4-28 0Z'/></g>
+{% endcall %};
+    {# A light over water: the same light again underneath, in shorter and shorter pieces. #}
+    --lantern:
+        linear-gradient(var(--accent) 0 0) center bottom 4px / calc(100% - 20px) 2px no-repeat,
+        linear-gradient({{ c.accent | alpha(0.702) }} 0 0) center bottom 2px / 44% 1px no-repeat,
+        linear-gradient({{ c.accent | alpha(0.502) }} 0 0) center bottom / 20% 1px no-repeat;
+}
+
+/* Water lies under frames and empty space. Never under a list or a form. */
+#desktopHeader,
+#desktopFooterWrapper,
+.panel-header,
+.mochaTitlebar {
+    background-image: var(--ripples);
+}
+
+#desktopNavbar,
+#mochaToolbar {
+    background-color: transparent;
+}
+
+/* Clear water behind the words on the login card. */
+body:has(#loginform) #main {
+    background-image: linear-gradient(transparent, var(--window) 34% 78%, transparent), var(--ripples);
+}
+
+/* The heading face is wide, and eight tabs have to fit across the options. */
+.tab-menu a {
+    font-family: var(--font);
+}
+
+/* Rushes at the foot of the sidebar, and somebody keeping an eye on things. */
+#Filters_pad {
+    --post: {% call picture(70, 116) %}
+<path fill='{{ c.muted | mix(c.window, 0.45) }}' d='M30 116L31 63 34 57 38 61 41 58 43 116Z'/><path stroke='{{ c.raised }}' stroke-width='1.2' d='M31 64L30 116'/><path stroke='{{ c.muted }}' stroke-opacity='.5' d='M35 66L36 112M39 74V100'/><g fill='none' stroke='{{ c.icon }}' stroke-width='1.6'><path d='M37 70H20V74'/><path d='M15.500 80Q20 72 24.500 80' stroke-width='1.2'/></g><path fill='{{ c.raised }}' fill-opacity='.8' stroke='{{ c.icon }}' stroke-width='1.2' d='M15.500 81H24.500L26 95H14Z'/><path stroke='{{ c.icon }}' stroke-width='1.2' d='M20 90V94'/><path fill='{{ c.icon }}' d='M14 81L20 77 26 81ZM13 95H27V97.500H13Z'/>
+{% endcall %};
+
+    background-image:
+        var(--post),
+        {% call picture(240, 70) %}
+<g fill='light-dark({{ theme.light.outline | mix(theme.light.window, 0.62) }}, {{ theme.dark.base | mix(theme.dark.window, 0.35) }})'><path d='M0 62Q60 56 120 60T240 62V70H0Z'/><path d='M8 70Q9 40 15 22 13 42 13 70ZM19 70Q19 48 16 36 22 50 23 70ZM30 70Q32 34 41 12 36 40 35 70ZM44 70Q45 50 52 40 48 54 48 70ZM88 70Q89 46 84 30 92 46 92 70ZM98 70Q100 30 110 8 104 36 103 70ZM110 70Q111 50 118 34 115 54 115 70ZM124 70Q125 54 121 44 128 56 128 70ZM160 70Q161 44 168 26 165 48 165 70ZM172 70Q173 38 170 18 177 40 177 70ZM184 70Q186 48 194 38 189 54 188 70ZM214 70Q215 44 222 20 219 46 219 70ZM226 70Q227 54 233 46 230 58 230 70Z'/></g>
+{% endcall %};
+    background-position:
+        right 22px bottom,
+        left bottom;
+    background-repeat: no-repeat, repeat-x;
+    height: auto;
+    min-height: 100%;
+}
+
+/* Keeps the picture below the last filter, never behind it. */
+#Filters_pad::after {
+    content: "";
+    display: block;
+    height: 116px;
+}
+
+:root.dark #Filters_pad {
+    --post: {% call picture(70, 116) %}
+<path fill='{{ c.base }}' d='M30 116L31 63 34 57 38 61 41 58 43 116Z'/><path stroke='{{ feather }}' stroke-width='.8' stroke-opacity='.6' d='M31 64L30 116'/><g transform='translate(8 20)scale(.52)'><path fill='{{ feather }}' d='{{ crow }}' transform='translate(-1.8-1.8)'/><path fill='{{ c.base }}' d='{{ crow }}'/></g>
+{% endcall %};
+}
+
+.tab-menu li.selected a {
+    background: var(--lantern);
+    border-bottom-color: transparent;
+}
+
+ul.filterList li.selectedFilter > :is(a, span.link),
+ul.filterList li.selectedFilter > :is(a, span.link):hover {
+    background-image: radial-gradient(64px 34px at 16px 50%, light-dark({{ theme.light.raised | alpha(0.75) }}, {{ theme.dark.accent | alpha(0.3) }}), transparent);
+}
+
+/* Mist lies low. */
+fieldset,
+fieldset.settings {
+    background-image: linear-gradient(transparent 40%, {{ c.raised }});
+}
+
+fieldset fieldset {
+    background-image: none;
+}
+
+.dynamicTable th {
+    background-image: linear-gradient(transparent 30%, {{ c.raised | alpha(0.8) }});
+}
+
+/* Bars stand in the water, with their reflection below. */
+{{ ".progressbar_wrapper" if line in ("5.0", "5.1") else "progress-bar" }} {
+    --mirror: color-mix(in srgb, var(--bar, var(--progress)), var(--base) 58%);
+    --bar-fill: linear-gradient(var(--bar, var(--progress)) 0 9.5px, var(--base) 9.5px 10.5px, var(--mirror) 10.5px);
+
+    border-radius: 3px;
+}
+
+/* It has the best view of the door. */
+body:has(#loginform) #main {
+    position: relative;
+}
+
+body:has(#loginform) #main::before {
+    background: {% call picture(112, 78) %}
+<path fill='{{ feather }}' d='{{ crow }}' transform='translate(-1.6-1.2)'/><path fill='{{ ink }}' d='{{ crow }}'/><path fill='none' stroke='light-dark({{ theme.light.outline }}, {{ theme.dark.select }})' stroke-width='1.2' d='M62 34Q66 48 84 57M54 40Q62 54 80 62M41 32Q44 50 58 62'/><circle cx='33' cy='9' r='1.7' fill='light-dark({{ theme.light.raised }}, {{ theme.dark.accent }})'/><g fill='none' stroke='light-dark({{ theme.light.accent }}, transparent)' stroke-width='2.4'><circle cx='10' cy='24' r='5'/><path d='M10 29V46M10 44H16M10 39H15'/></g>
+{% endcall %} center / contain no-repeat;
+    bottom: calc(100% - 3px);
+    content: "";
+    height: 42px;
+    pointer-events: none;
+    position: absolute;
+    right: 34px;
+    width: 60px;
+}
+
+#main #loginButton {
+    box-shadow: 0 0 26px {{ c.accent | alpha(0.22) }};
+}
