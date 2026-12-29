@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <linearGradient id="air" x2="0" y2="1">
+    <stop stop-color="{{ c.accent2 | mix(c.window, 0.78) }}"/>
+    <stop offset=".58" stop-color="{{ c.raised }}"/>
+    <stop offset=".582" stop-color="{{ c.line }}"/>
+    <stop offset="1" stop-color="{{ c.window }}"/>
+  </linearGradient>
+  <path fill="url(#air)" d="M0 0h1440v900H0z"/>
+  <circle cx="1080" cy="450" r="58" fill="{{ c.warning | mix(c.raised, 0.60) }}"/>
+  <path fill="{{ c.accent2 | mix(c.window, 0.58) }}" d="M0 382Q171 395 292 452T674 524H0z"/>
+  <path fill="{{ c.accent | mix(c.window, 0.48) }}" d="M1440 462Q1340 467 1250 496T870 540h570z"/>
+</svg>
